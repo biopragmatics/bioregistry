@@ -56,7 +56,13 @@ def lint() -> None:
             resource.publications = sorted(resource.publications)
             for publication in resource.publications:
                 if publication.doi:
-                    publication.doi = publication.doi.lower()
+                    publication.doi = publication.doi.strip().lower()
+                if publication.pubmed:
+                    publication.pubmed = publication.pubmed.strip()
+                if publication.pmc:
+                    publication.pmc = publication.pmc.strip().upper()
+                if publication.arxiv:
+                    publication.arxiv = publication.arxiv.strip()
 
         for provider in resource.providers or []:
             if provider.publications:
