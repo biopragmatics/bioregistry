@@ -56,7 +56,7 @@ class TestPandasUtils(unittest.TestCase):
         brpd.identifiers_to_curies(
             df, column="identifier", prefix_column="prefix", normalize_prefixes_=False
         )
-        processed_rows: list[tuple[str, str] | tuple[None, None]] = [
+        processed_rows: list[tuple[str, str] | tuple[float, float]] = [
             ("go", "go:0000001"),
             ("GO", "GO:0000002"),
             ("xxx", "xxx:yyy"),
