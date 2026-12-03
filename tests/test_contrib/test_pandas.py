@@ -22,20 +22,31 @@ class TestPandasUtils(unittest.TestCase):
         ]
         self.columns = ["prefix", "identifier"]
         self.df = pd.DataFrame(self.rows, columns=self.columns)
+        for column in self.columns:
+            self.df[column] = self.df[column].astype("string")
+        self.assert_df_types(self.df)
+
+    def assert_df_types(self, df: pd.DataFrame) -> None:
+        """Assert the types are correct."""
+        self.assertIsInstance(df['prefix'].dtype, pd.StringDtype)
+        self.assertIsInstance(df['identifier'].dtype, pd.StringDtype)
 
     def test_validate_prefixes(self) -> None:
         """Test normalizing prefixes."""
         columns: list[str | int] = ["prefix", 0]
         for column in columns:  # test both indexing techniques work
             res = brpd.validate_prefixes(self.df, column)
+            self.assertIsInstance(res.dtype, pd.BooleanDtype)
             self.assertEqual([True, False, True, True, False], list(res))
 
     def test_normalize_prefixes(self) -> None:
         """Test validating prefixes."""
         brpd.normalize_prefixes(self.df, "prefix")
+        self.assert_df_types(self.df)
         self.assertEqual(["go", "go", "go", "go", np.nan], list(self.df["prefix"]))
 
         res = brpd.validate_prefixes(self.df, "prefix")
+        self.assertIsInstance(res.dtype, pd.BooleanDtype)
         self.assertEqual([True, True, True, True, np.nan], list(res))
 
     def test_validate_identifiers(self) -> None:
@@ -72,6 +83,7 @@ class TestPandasUtils(unittest.TestCase):
             ("go", "go:0000002"),
             (np.nan, np.nan),
         ]
+        self.assert_df_types(df)
         self.assertEqual(processed_rows, [tuple(row) for row in df.values])
 
     def test_validate_curies(self) -> None:
@@ -87,4 +99,5 @@ class TestPandasUtils(unittest.TestCase):
         columns = ["curie"]
         df = pd.DataFrame(rows, columns=columns)
         res = brpd.validate_curies(df, 0)
+        self.assertIsInstance(res.dtype, pd.BooleanDtype)
         self.assertEqual([False, True, False, False, False, False], list(res))
