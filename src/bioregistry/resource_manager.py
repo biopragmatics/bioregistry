@@ -1240,7 +1240,7 @@ class Manager:
         return converter
 
     def get_reverse_prefix_map(self, *, include_prefixes: bool = False) -> Mapping[str, str]:
-        """Get a reverse prefix map, pointing to canonical prefixes."""
+        """Get a reverse prefix map, including variants with and without embedded namespaces."""
         rv: dict[str, str] = {
             "http://purl.obolibrary.org/obo/": "obo",
             "https://purl.obolibrary.org/obo/": "obo",
@@ -1267,6 +1267,20 @@ class Manager:
             if not resource.get_uri_prefix():
                 for pp in record_accumulator._iterate_prefix_prefix(resource):
                     rv[pp] = resource.prefix
+
+        for record in converter.records:
+            resource = self.registry[record.prefix]
+            if banana := resource.get_banana():
+                embedded = banana + resource.get_banana_peel()
+                for uri_prefix in (record.uri_prefix, *record.uri_prefix_synonyms):
+                    if uri_prefix.endswith(embedded):
+                        alias = uri_prefix.removesuffix(embedded)
+                    elif uri_prefix.endswith(("/", "#")):
+                        alias = uri_prefix + embedded
+                    else:
+                        continue
+                    if alias:
+                        rv.setdefault(alias, record.prefix)
 
         return rv
 

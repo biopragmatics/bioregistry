@@ -25,6 +25,37 @@ class TestValidation(unittest.TestCase):
         """Set up the test case with a reusable reverse prefix map."""
         cls.rpm = bioregistry.manager.get_reverse_prefix_map()
 
+    def test_reverse_prefix_map_with_embedded_namespace(self) -> None:
+        manager = bioregistry.Manager(
+            registry={
+                "one": bioregistry.Resource(
+                    prefix="one",
+                    uri_format="https://example.org/one/$1",
+                    banana="LOCAL",
+                    banana_peel="-",
+                ),
+                "two": bioregistry.Resource(
+                    prefix="two",
+                    uri_format="https://example.org/two/LOCAL-$1",
+                    banana="LOCAL",
+                    banana_peel="-",
+                ),
+                "plain": bioregistry.Resource(
+                    prefix="plain", uri_format="https://example.org/plain/$1"
+                ),
+            },
+            metaregistry={},
+            collections={},
+            contexts={},
+        )
+        rpm = manager.get_reverse_prefix_map()
+        self.assertEqual("one", rpm["https://example.org/one/"])
+        self.assertEqual("one", rpm["https://example.org/one/LOCAL-"])
+        self.assertEqual("two", rpm["https://example.org/two/"])
+        self.assertEqual("two", rpm["https://example.org/two/LOCAL-"])
+        self.assertEqual("plain", rpm["https://example.org/plain/"])
+        self.assertNotIn("https://example.org/plain/LOCAL-", rpm)
+
     def test_validate_jsonld_exceptions(self) -> None:
         """Test errors when validating JSON-LD."""
         with self.assertRaises(TypeError):
