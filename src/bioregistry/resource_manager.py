@@ -1269,18 +1269,16 @@ class Manager:
                     rv[pp] = resource.prefix
 
         for record in converter.records:
-            resource = self.registry[record.prefix]
-            if banana := resource.get_banana():
+            resource = self.registry.get(record.prefix)
+            if resource is not None and (banana := resource.get_banana()):
                 embedded = banana + resource.get_banana_peel()
                 for uri_prefix in (record.uri_prefix, *record.uri_prefix_synonyms):
-                    if uri_prefix.endswith(embedded):
+                    if uri_prefix.endswith(("/", "#")):
+                        rv.setdefault(uri_prefix + embedded, record.prefix)
+                    elif uri_prefix.endswith(embedded):
                         alias = uri_prefix.removesuffix(embedded)
-                    elif uri_prefix.endswith(("/", "#")):
-                        alias = uri_prefix + embedded
-                    else:
-                        continue
-                    if alias:
-                        rv.setdefault(alias, record.prefix)
+                        if alias.endswith(("/", "#")):
+                            rv.setdefault(alias, record.prefix)
 
         return rv
 

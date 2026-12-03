@@ -43,6 +43,18 @@ class TestValidation(unittest.TestCase):
                 "plain": bioregistry.Resource(
                     prefix="plain", uri_format="https://example.org/plain/$1"
                 ),
+                "fragment": bioregistry.Resource(
+                    prefix="fragment",
+                    uri_format="https://example.org/resource#LOCAL-$1",
+                    banana="LOCAL",
+                    banana_peel="-",
+                ),
+                "segment": bioregistry.Resource(
+                    prefix="segment",
+                    uri_format="https://example.org/partialLOCAL-$1",
+                    banana="LOCAL",
+                    banana_peel="-",
+                ),
             },
             metaregistry={},
             collections={},
@@ -55,6 +67,9 @@ class TestValidation(unittest.TestCase):
         self.assertEqual("two", rpm["https://example.org/two/LOCAL-"])
         self.assertEqual("plain", rpm["https://example.org/plain/"])
         self.assertNotIn("https://example.org/plain/LOCAL-", rpm)
+        self.assertEqual("fragment", rpm["https://example.org/resource#"])
+        self.assertEqual("segment", rpm["https://example.org/partialLOCAL-"])
+        self.assertNotIn("https://example.org/partial", rpm)
 
     def test_validate_jsonld_exceptions(self) -> None:
         """Test errors when validating JSON-LD."""
