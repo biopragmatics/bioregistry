@@ -81,6 +81,7 @@ SCHEMA_TURTLE_PATH = EXPORT_RDF / "schema.ttl"
 SCHEMA_JSONLD_PATH = EXPORT_RDF / "schema.jsonld"
 RDF_TURTLE_PATH = EXPORT_RDF / "bioregistry.ttl"
 RDF_JSONLD_PATH = EXPORT_RDF / "bioregistry.jsonld"
+JSKOS_PATH = EXPORT_DIRECTORY / "bioregistry.jskos.json"
 
 EXPORT_SSSOM = EXPORT_DIRECTORY.joinpath("sssom")
 SSSOM_PATH = EXPORT_SSSOM / "bioregistry.sssom.tsv"

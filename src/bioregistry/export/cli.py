@@ -4,9 +4,16 @@ import click
 
 
 @click.command()
+@click.option("--jskos", is_flag=True, help="Export only the JSKOS concept scheme.")
 @click.pass_context
-def export(ctx: click.Context) -> None:
+def export(ctx: click.Context, jskos: bool) -> None:
     """Export as SSSOM, RDF, TSV, and other formats."""
+    if jskos:
+        from .jskos_export import export_jskos
+
+        export_jskos()
+        return
+
     from .prefix_maps import generate_contexts
     from .rdf_export import export_rdf
     from .sssom_export import export_sssom
