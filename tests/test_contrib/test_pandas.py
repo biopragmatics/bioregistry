@@ -93,13 +93,22 @@ class TestPandasUtils(unittest.TestCase):
         brpd.identifiers_to_curies(
             df, column="identifier", prefix_column="prefix", normalize_prefixes_=True
         )
-        processed_rows = [
-            ("go", "go:0000001"),
-            ("go", "go:0000002"),
-            (np.nan, np.nan),
-        ]
-        self.assert_df_types(df)
-        self.assertEqual(processed_rows, [tuple(row) for row in df.values])
+        assert_series_equal(
+            pd.Series(["go", "go", np.nan], dtype="string", name="prefix"),
+            df["prefix"],
+            check_dtype=True,  # Check dtypes
+            check_names=True,  # Check Series names
+            check_index=True,  # Check indexes
+            check_exact=True,  # Exact value comparison
+        )
+        assert_series_equal(
+            pd.Series(["go:0000001", "go:0000002", np.nan], dtype="string", name="identifier"),
+            df["identifier"],
+            check_dtype=True,  # Check dtypes
+            check_names=True,  # Check Series names
+            check_index=True,  # Check indexes
+            check_exact=True,  # Exact value comparison
+        )
 
     def test_validate_curies(self) -> None:
         """Test validating CURIEs."""

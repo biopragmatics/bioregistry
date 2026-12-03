@@ -419,7 +419,7 @@ def identifiers_to_curies(
             normalize_prefixes(df=df, column=prefix_column)
         df[target_column] = _multi_column_map(
             df, [prefix_column, column], bioregistry.curie_to_str, use_tqdm=use_tqdm
-        )
+        ).astype("string")
 
 
 def identifiers_to_iris(
