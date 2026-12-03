@@ -26,7 +26,7 @@ def get_spdx_ids() -> set[str]:
         import pyobo
     except ImportError:
         return set()
-    return pyobo.get_ids("spdx")  # type:ignore[no-any-return]
+    return pyobo.get_ids("spdx")
 
 
 SEEN: set[str] = set()
