@@ -4,6 +4,7 @@ import unittest
 
 import numpy as np
 import pandas as pd
+from pandas.testing import assert_series_equal
 
 import bioregistry.pandas as brpd
 
@@ -28,8 +29,8 @@ class TestPandasUtils(unittest.TestCase):
 
     def assert_df_types(self, df: pd.DataFrame) -> None:
         """Assert the types are correct."""
-        self.assertIsInstance(df['prefix'].dtype, pd.StringDtype)
-        self.assertIsInstance(df['identifier'].dtype, pd.StringDtype)
+        self.assertIsInstance(df["prefix"].dtype, pd.StringDtype)
+        self.assertIsInstance(df["identifier"].dtype, pd.StringDtype)
 
     def test_validate_prefixes(self) -> None:
         """Test normalizing prefixes."""
@@ -43,11 +44,25 @@ class TestPandasUtils(unittest.TestCase):
         """Test validating prefixes."""
         brpd.normalize_prefixes(self.df, "prefix")
         self.assert_df_types(self.df)
-        self.assertEqual(["go", "go", "go", "go", np.nan], list(self.df["prefix"]))
+        expected = pd.Series(["go", "go", "go", "go", np.nan], dtype="string", name="prefix")
+        assert_series_equal(
+            self.df["prefix"],
+            expected,
+            check_dtype=True,  # Check dtypes
+            check_names=True,  # Check Series names
+            check_index=True,  # Check indexes
+            check_exact=True,  # Exact value comparison
+        )
 
         res = brpd.validate_prefixes(self.df, "prefix")
-        self.assertIsInstance(res.dtype, pd.BooleanDtype)
-        self.assertEqual([True, True, True, True, np.nan], list(res))
+        assert_series_equal(
+            res,
+            pd.Series([True, True, True, True, np.nan], dtype="boolean", name="prefix"),
+            check_dtype=True,  # Check dtypes
+            check_names=True,  # Check Series names
+            check_index=True,  # Check indexes
+            check_exact=True,  # Exact value comparison
+        )
 
     def test_validate_identifiers(self) -> None:
         """Test validating identifiers."""

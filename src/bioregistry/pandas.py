@@ -84,7 +84,9 @@ def normalize_prefixes(
     column = _norm_column(df, column)
     if target_column is None:
         target_column = column
-    df[target_column] = df[column].map(bioregistry.normalize_prefix, na_action="ignore")
+    df[target_column] = (
+        df[column].map(bioregistry.normalize_prefix, na_action="ignore").astype("string")
+    )
 
 
 def normalize_curies(
@@ -123,7 +125,9 @@ def normalize_curies(
     column = _norm_column(df, column)
     if target_column is None:
         target_column = column
-    df[target_column] = df[column].map(bioregistry.normalize_curie, na_action="ignore")
+    df[target_column] = (
+        df[column].map(bioregistry.normalize_curie, na_action="ignore").astype("string")
+    )
 
 
 def validate_prefixes(
@@ -154,7 +158,11 @@ def validate_prefixes(
         invalid_prefix_df = df[~idx]
     """
     column = _norm_column(df, column)
-    results = df[column].map(lambda x: bioregistry.normalize_prefix(x) == x, na_action="ignore")
+    results = (
+        df[column]
+        .map(lambda x: bioregistry.normalize_prefix(x) == x, na_action="ignore")
+        .astype("boolean")
+    )
     if target_column:
         df[target_column] = results
     return results
@@ -190,7 +198,7 @@ def summarize_prefix_validation(df: pd.DataFrame, idx: pd.Series[str]) -> None:
 
 def validate_curies(
     df: pd.DataFrame, column: int | str, *, target_column: str | None = None
-) -> pd.Series[str]:
+) -> pd.Series[bool]:
     """Validate CURIEs in a given column.
 
     :param df: A DataFrame
@@ -216,15 +224,15 @@ def validate_curies(
         invalid_go_df = df[~idx]
     """
     column = _norm_column(df, column)
-    results = df[column].map(bioregistry.is_valid_curie, na_action="ignore")
+    results = df[column].map(bioregistry.is_valid_curie, na_action="ignore").astype("boolean")
     if target_column:
         df[target_column] = results
-    return cast("pd.Series[str]", results)
+    return results
 
 
 def summarize_curie_validation(df: pd.DataFrame, idx: pd.Series[str]) -> None:
     """Provide a summary of CURIE validation."""
-    count = (~idx).sum()
+    count: int = (~idx).sum()
     unique = sorted(df[~idx][0].unique())
     print(  # noqa:T201
         f"{count:,} of {len(df.index):,} ({count / len(df.index):.0%})",
@@ -312,14 +320,11 @@ def validate_identifiers(
         # pandas has its own internal notion of none's,
         # so even though this should be a pd.Series[bool | None],
         # we squash it down
-        results = cast(
-            "pd.Series[bool]",
-            _multi_column_map(
-                df,
-                [cast(str, prefix_column), column],
-                _validate_lambda,
-                use_tqdm=use_tqdm,
-            ),
+        results = _multi_column_map(
+            df,
+            [cast(str, prefix_column), column],
+            _validate_lambda,
+            use_tqdm=use_tqdm,
         )
     if target_column:
         df[target_column] = results
@@ -338,12 +343,10 @@ def _help_validate_identifiers(df: pd.DataFrame, column: str, prefix: str) -> pd
             f"Can't validate identifiers for {prefix} because it has no pattern in the Bioregistry"
         )
     pattern_re = re.compile(pattern)
-    return cast(
-        pd.Series[bool],
-        df[column].map(
-            lambda s: bool(pattern_re.fullmatch(s)),
-            na_action="ignore",
-        ),
+    return (
+        df[column]
+        .map(lambda s: bool(pattern_re.fullmatch(s)), na_action="ignore")
+        .astype("boolean")
     )
 
 
@@ -403,9 +406,12 @@ def identifiers_to_curies(
         if norm_prefix is None:
             raise ValueError
 
-        df.loc[target_column] = df[column].map(
-            functools.partial(bioregistry.curie_to_str, prefix=norm_prefix),
-            na_action="ignore",
+        df[target_column] = (
+            df[column]
+            .map(
+                functools.partial(bioregistry.curie_to_str, prefix=norm_prefix), na_action="ignore"
+            )
+            .astype("string")
         )
     elif prefix_column is not None:
         prefix_column = _norm_column(df, prefix_column)
@@ -464,8 +470,10 @@ def identifiers_to_iris(
         norm_prefix = bioregistry.normalize_prefix(prefix)
         if norm_prefix is None:
             raise ValueError
-        df[target_column or column] = df[column].map(
-            functools.partial(bioregistry.get_iri, prefix=norm_prefix), na_action="ignore"
+        df[target_column or column] = (
+            df[column]
+            .map(functools.partial(bioregistry.get_iri, prefix=norm_prefix), na_action="ignore")
+            .astype("string")
         )
     else:  # prefix_column is not None
         prefix_column = _norm_column(df, prefix_column)
@@ -505,7 +513,9 @@ def curies_to_iris(
     .. seealso:: :func:`iris_to_curies`
     """
     column = _norm_column(df, column)
-    df[target_column or column] = df[column].map(bioregistry.get_iri, na_action="ignore")
+    df[target_column or column] = (
+        df[column].map(bioregistry.get_iri, na_action="ignore").astype("string")
+    )
 
 
 def curies_to_identifiers(
@@ -575,4 +585,6 @@ def iris_to_curies(
     .. seealso:: :func:`curies_to_iris`
     """
     column = _norm_column(df, column)
-    df[target_column or column] = df[column].map(bioregistry.curie_from_iri, na_action="ignore")
+    df[target_column or column] = (
+        df[column].map(bioregistry.curie_from_iri, na_action="ignore").astype("string")
+    )
