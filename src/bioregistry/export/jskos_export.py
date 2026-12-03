@@ -21,11 +21,11 @@ JSKOS_CONTEXT = "https://gbv.github.io/jskos/context.json"
 def get_jskos(manager: Manager) -> dict[str, Any]:
     """Build a JSKOS concept scheme with a concept for each canonical prefix."""
     if sys.version_info < (3, 12):
-        raise click.ClickException("JSKOS export requires Python 3.12 or later.")
+        raise RuntimeError("JSKOS export requires Python 3.12 or later.")
     try:
         from jskos import KOS, Concept
     except ImportError as e:
-        raise click.ClickException("Install bioregistry[jskos] to enable JSKOS export.") from e
+        raise ImportError("Install bioregistry[jskos] to enable JSKOS export.") from e
 
     prefixes = sorted(manager.registry)
     scheme = KOS(
@@ -63,6 +63,9 @@ def get_jskos(manager: Manager) -> dict[str, Any]:
 
 def export_jskos() -> None:
     """Write the JSKOS concept scheme to the export directory."""
-    payload = get_jskos(default_manager)
+    try:
+        payload = get_jskos(default_manager)
+    except (ImportError, RuntimeError) as e:
+        raise click.ClickException(str(e)) from e
     JSKOS_PATH.parent.mkdir(parents=True, exist_ok=True)
     JSKOS_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
