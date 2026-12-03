@@ -2,6 +2,7 @@
 
 import unittest
 
+import numpy as np
 import pandas as pd
 
 import bioregistry.pandas as brpd
@@ -32,10 +33,10 @@ class TestPandasUtils(unittest.TestCase):
     def test_normalize_prefixes(self) -> None:
         """Test validating prefixes."""
         brpd.normalize_prefixes(self.df, "prefix")
-        self.assertEqual(["go", "go", "go", "go", None], list(self.df["prefix"]))
+        self.assertEqual(["go", "go", "go", "go", np.nan], list(self.df["prefix"]))
 
         res = brpd.validate_prefixes(self.df, "prefix")
-        self.assertEqual([True, True, True, True, None], list(res))
+        self.assertEqual([True, True, True, True, np.nan], list(res))
 
     def test_validate_identifiers(self) -> None:
         """Test validating identifiers."""
@@ -69,7 +70,7 @@ class TestPandasUtils(unittest.TestCase):
         processed_rows = [
             ("go", "go:0000001"),
             ("go", "go:0000002"),
-            (None, None),
+            (np.nan, np.nan),
         ]
         self.assertEqual(processed_rows, [tuple(row) for row in df.values])
 
