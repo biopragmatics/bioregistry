@@ -7,7 +7,7 @@ from tabulate import tabulate
 
 from bioregistry import Manager
 from bioregistry.schema.struct import CollectionAnnotation
-from bioregistry.validate.utils import get_sparql_shacl_prefix_map, get_virtuoso_prefix_map
+from bioregistry.validate.io import get_sparql_shacl_prefix_map, get_virtuoso_prefix_map
 
 CONFIGURATIONS = [
     ("0000048", "https://sparql.wikipathways.org/sparql", True),

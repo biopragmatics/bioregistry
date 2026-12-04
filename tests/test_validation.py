@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from typing import ClassVar
 
 import bioregistry
-from bioregistry.validate.utils import Message, validate_jsonld
+from bioregistry.validate import Message, validate_jsonld
 
 TEST_CONTEXT = {
     "@context": {
