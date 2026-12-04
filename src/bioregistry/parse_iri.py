@@ -24,11 +24,17 @@ __all__ = [
 
 
 @lru_cache(2)
-def get_default_converter(*, stubs: bool = False) -> curies.Converter:
+def get_default_converter(*, stubs: bool = False, wrap: bool = False) -> curies.Converter:
     """Get a converter from this manager."""
     if stubs:
-        return manager.get_converter(stubs=True)
-    return manager.converter
+        rv = manager.get_converter(stubs=True)
+    else:
+        rv = manager.converter
+    if wrap:
+        import curies_processing
+
+        rv = curies_processing.wrap(rv)
+    return rv
 
 
 @lru_cache(2)

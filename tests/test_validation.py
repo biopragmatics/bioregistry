@@ -1,11 +1,8 @@
 """Test for validation utilities."""
 
 import unittest
-from collections.abc import Mapping
-from typing import ClassVar
 
-import bioregistry
-from bioregistry.validate.utils import Message, validate_jsonld
+from bioregistry.validate import Diagnostic, validate_jsonld
 
 TEST_CONTEXT = {
     "@context": {
@@ -18,13 +15,6 @@ TEST_CONTEXT = {
 class TestValidation(unittest.TestCase):
     """Test case for validation utilities."""
 
-    rpm: ClassVar[Mapping[str, str]]
-
-    @classmethod
-    def setUpClass(cls) -> None:
-        """Set up the test case with a reusable reverse prefix map."""
-        cls.rpm = bioregistry.manager.get_reverse_prefix_map()
-
     def test_validate_jsonld_exceptions(self) -> None:
         """Test errors when validating JSON-LD."""
         with self.assertRaises(TypeError):
@@ -36,17 +26,17 @@ class TestValidation(unittest.TestCase):
 
     def test_validate_jsonld(self) -> None:
         """Test validating JSON-LD."""
-        messages = validate_jsonld(TEST_CONTEXT, strict=True, rpm=self.rpm)
+        messages = validate_jsonld(TEST_CONTEXT, unnormalized_severity="error", use_preferred=False)
         self.assert_messages_equal(
             [
-                Message(
+                Diagnostic(
                     prefix="GO",
                     uri_prefix="https://purl.obolibrary.org/obo/GO_",
-                    solution="Switch to standard prefix: go",
+                    solution="Switch to prefix: go",
                     error="non-standard CURIE prefix",
                     level="error",
                 ),
-                Message(
+                Diagnostic(
                     prefix="nope",
                     uri_prefix="https://example.org/nope/",
                     error="unknown CURIE prefix",
@@ -58,17 +48,19 @@ class TestValidation(unittest.TestCase):
 
     def test_json_ld_non_strict(self) -> None:
         """Test non-strict validation of JSON-LD."""
-        messages = validate_jsonld(TEST_CONTEXT, strict=False, rpm=self.rpm)
+        messages = validate_jsonld(
+            TEST_CONTEXT, unnormalized_severity="warning", use_preferred=False
+        )
         self.assert_messages_equal(
             [
-                Message(
+                Diagnostic(
                     prefix="GO",
                     uri_prefix="https://purl.obolibrary.org/obo/GO_",
-                    solution="Switch to standard prefix: go",
+                    solution="Switch to prefix: go",
                     error="non-standard CURIE prefix",
                     level="warning",
                 ),
-                Message(
+                Diagnostic(
                     prefix="nope",
                     uri_prefix="https://example.org/nope/",
                     error="unknown CURIE prefix",
@@ -78,7 +70,7 @@ class TestValidation(unittest.TestCase):
             messages,
         )
 
-    def assert_messages_equal(self, expected: list[Message], actual: list[Message]) -> None:
+    def assert_messages_equal(self, expected: list[Diagnostic], actual: list[Diagnostic]) -> None:
         """Assert a list of messages are equal by dumping them from Pydantic to dicts first."""
         self.assertEqual(
             [m.model_dump() for m in expected],

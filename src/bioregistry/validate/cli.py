@@ -40,12 +40,16 @@ def jsonld(
     location: str, relax: bool, use_preferred: bool, context: str | None, tablefmt: str | None
 ) -> None:
     """Validate a JSON-LD file."""
-    from .utils import click_write_messages, validate_jsonld
+    from .io import validate_jsonld
+    from .utils import print_diagnostics
 
     messages = validate_jsonld(
-        location, strict=not relax, use_preferred=use_preferred, context=context
+        location,
+        unnormalized_severity="warning" if relax else "error",
+        use_preferred=use_preferred,
+        context=context,
     )
-    click_write_messages(messages, tablefmt=tablefmt)
+    print_diagnostics(messages, tablefmt=tablefmt)
 
 
 @validate.command(name="ttl")
@@ -78,12 +82,16 @@ def validate_turtle(
     See follow-up discussion on improving the chemotion-kg using this feedback in
     https://github.com/ISE-FIZKarlsruhe/chemotion-kg/issues/2
     """
-    from .utils import click_write_messages, validate_ttl
+    from .io import validate_ttl
+    from .utils import print_diagnostics
 
     messages = validate_ttl(
-        location, strict=not relax, use_preferred=use_preferred, context=context
+        location,
+        unnormalized_severity="warning" if relax else "error",
+        use_preferred=use_preferred,
+        context=context,
     )
-    click_write_messages(messages, tablefmt=tablefmt)
+    print_diagnostics(messages, tablefmt=tablefmt)
 
 
 @validate.command(name="virtuoso")
@@ -96,12 +104,16 @@ def validate_virtuoso(
     url: str, relax: bool, use_preferred: bool, context: str | None, tablefmt: str | None
 ) -> None:
     """Validate prefixes in a Virtuoso SPARQL server."""
-    from .utils import click_write_messages, validate_virtuoso
+    from .io import validate_virtuoso
+    from .utils import print_diagnostics
 
     messages = validate_virtuoso(
-        url, strict=not relax, use_preferred=use_preferred, context=context
+        url,
+        unnormalized_severity="warning" if relax else "error",
+        use_preferred=use_preferred,
+        context=context,
     )
-    click_write_messages(messages, tablefmt=tablefmt)
+    print_diagnostics(messages, tablefmt=tablefmt)
 
 
 @validate.command(name="linkml")
@@ -114,7 +126,13 @@ def validate_linkml(
     url: str, relax: bool, use_preferred: bool, context: str | None, tablefmt: str | None
 ) -> None:
     """Validate prefixes in a LinkMK YAML configuration."""
-    from .utils import click_write_messages, validate_linkml
+    from .io import validate_linkml
+    from .utils import print_diagnostics
 
-    messages = validate_linkml(url, strict=not relax, use_preferred=use_preferred, context=context)
-    click_write_messages(messages, tablefmt=tablefmt)
+    messages = validate_linkml(
+        url,
+        unnormalized_severity="warning" if relax else "error",
+        use_preferred=use_preferred,
+        context=context,
+    )
+    print_diagnostics(messages, tablefmt=tablefmt)

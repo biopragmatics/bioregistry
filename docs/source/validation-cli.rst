@@ -184,3 +184,4 @@ Reference
 .. automodapi:: bioregistry.validate
     :no-heading:
     :no-main-docstr:
+    :no-inheritance-diagram:
