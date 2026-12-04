@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Iterable, Mapping
 from pathlib import Path
+from textwrap import dedent
 from typing import IO, Literal, NotRequired, TypeAlias, TypedDict, Unpack, cast
 
 import click
@@ -15,10 +16,12 @@ __all__ = [
     "Inputs",
     "Message",
     "Severity",
+    "ValidateKwargs",
     "click_write_messages",
     "format_messages",
     "get_linkml_prefix_map",
     "get_virtuoso_prefix_map",
+    "iter_messages",
     "tabulate_messages",
     "validate_jsonld",
     "validate_linkml",
@@ -113,7 +116,7 @@ def _get_suggestions(
     return suggestions
 
 
-def _get_all_messages_pure(
+def iter_messages(
     converter: curies.Converter,
     inputs: Inputs,
     *,
@@ -210,18 +213,18 @@ def _get_message(
 
 
 #: The SPARQL query to run to get namespace declarations
-SHACL_SPARQL_QUERY = """\
-PREFIX sh: <http://www.w3.org/ns/shacl#>
-
-SELECT DISTINCT ?prefix ?namespace
-WHERE {
-    ?shapesGraph sh:declare [
-        sh:prefix ?prefix ;
-        sh:namespace ?namespace
-    ] .
-}
-ORDER BY ?prefix
-"""
+SHACL_SPARQL_QUERY = dedent("""\
+    PREFIX sh: <http://www.w3.org/ns/shacl#>
+    
+    SELECT DISTINCT ?prefix ?namespace
+    WHERE {
+        ?shapesGraph sh:declare [
+            sh:prefix ?prefix ;
+            sh:namespace ?namespace
+        ] .
+    }
+    ORDER BY ?prefix
+""")
 
 
 def get_sparql_shacl_prefix_map(endpoint: str) -> dict[str, str]:
@@ -339,7 +342,7 @@ def validate_prefix_map(
 ) -> list[Message]:
     """Validate a prefix map."""
     inputs: Inputs = ((k, v, None) for k, v in prefix_map.items())
-    return list(_get_all_messages_pure(inputs=inputs, converter=converter, **kwargs))
+    return list(iter_messages(inputs=inputs, converter=converter, **kwargs))
 
 
 def validate_jsonld(
@@ -355,7 +358,7 @@ def validate_ttl(
     converter: curies.Converter, url: str, **kwargs: Unpack[ValidateKwargs]
 ) -> list[Message]:
     """Validate a remote Turtle file."""
-    return list(_get_all_messages_pure(converter=converter, inputs=_get_ttl_inputs(url), **kwargs))
+    return list(iter_messages(converter=converter, inputs=_get_ttl_inputs(url), **kwargs))
 
 
 def validate_virtuoso(
