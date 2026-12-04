@@ -27,18 +27,15 @@ __all__ = [
 class ValidateKwargs(utils.ValidateKwargs):
     """Keyword arguments for validators, passed to :func:`_get_all_messages`."""
 
-    converter: NotRequired[Converter | None]
     use_preferred: NotRequired[bool]
     context: NotRequired[str | Context | None]
 
 
 def _process_kwargs(**kwargs: Unpack[ValidateKwargs]) -> tuple[Converter, utils.ValidateKwargs]:
-    converter = kwargs.pop("converter", None)
-    if converter is None:
-        converter = _get_converter(
-            context=kwargs.pop("context", None),
-            use_preferred=kwargs.get("use_preferred", False),
-        )
+    converter = _get_converter(
+        context=kwargs.pop("context", None),
+        use_preferred=kwargs.pop("use_preferred", False),
+    )
     return converter, kwargs
 
 
@@ -86,7 +83,15 @@ def _get_converter(
 
 
 def validate_virtuoso(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Message]:
-    """Validate a Virtuoso SPARQL endpoint's prefix map."""
+    """Validate a Virtuoso SPARQL endpoint's prefix map.
+
+    :param url: The URL to the Virtuoso SPARQL endpoint.
+    :param context: A Bioregistry context, such as ``obo``. If not provided, uses the
+        default context.
+    :param use_preferred: If true, use preferred CURIE prefixes
+
+    :returns: A list of diagnostic messages
+    """
     converter, inner_kwargs = _process_kwargs(**kwargs)
     return utils.validate_virtuoso(converter, url, **inner_kwargs)
 
@@ -94,7 +99,16 @@ def validate_virtuoso(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Messag
 def validate_prefix_map(
     prefix_map: dict[str, str], **kwargs: Unpack[ValidateKwargs]
 ) -> list[Message]:
-    """Validate a prefix map."""
+    """Validate a prefix map.
+
+    :param prefix_map: A prefix map whose keys are CURIE prefixes and values are URI
+        prefixes
+    :param context: A Bioregistry context, such as ``obo``. If not provided, uses the
+        default context.
+    :param use_preferred: If true, use preferred CURIE prefixes
+
+    :returns: A list of diagnostic messages
+    """
     converter, inner_kwargs = _process_kwargs(**kwargs)
     return utils.validate_prefix_map(converter, prefix_map, **inner_kwargs)
 
@@ -102,13 +116,30 @@ def validate_prefix_map(
 def validate_jsonld(
     obj: str | Mapping[str, Mapping[str, str]], **kwargs: Unpack[ValidateKwargs]
 ) -> list[Message]:
-    """Validate a JSON-LD object."""
+    """Validate a JSON-LD object.
+
+    :param obj: The path or URL to a JSON-LD document, or a dictionary containing a
+        JSON-LD document
+    :param context: A Bioregistry context, such as ``obo``. If not provided, uses the
+        default context.
+    :param use_preferred: If true, use preferred CURIE prefixes
+
+    :returns: A list of diagnostic messages
+    """
     converter, inner_kwargs = _process_kwargs(**kwargs)
     return utils.validate_jsonld(converter, obj, **inner_kwargs)
 
 
 def validate_ttl(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Message]:
-    """Validate a remote Turtle file."""
+    """Validate a remote Turtle file.
+
+    :param url: The URL to a remote turtle file
+    :param context: A Bioregistry context, such as ``obo``. If not provided, uses the
+        default context.
+    :param use_preferred: If true, use preferred CURIE prefixes
+
+    :returns: A list of diagnostic messages
+    """
     converter, inner_kwargs = _process_kwargs(**kwargs)
     return utils.validate_ttl(converter, url, **inner_kwargs)
 
@@ -116,6 +147,14 @@ def validate_ttl(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Message]:
 def validate_linkml(
     path_or_url: str | Path | IO[str], **kwargs: Unpack[ValidateKwargs]
 ) -> list[Message]:
-    """Validate a LinkML YAML configuration's prefix map."""
+    """Validate a LinkML YAML configuration's prefix map.
+
+    :param path_or_url: The path or URL to a LinkML schema YAML
+    :param context: A Bioregistry context, such as ``obo``. If not provided, uses the
+        default context.
+    :param use_preferred: If true, use preferred CURIE prefixes
+
+    :returns: A list of diagnostic messages
+    """
     converter, inner_kwargs = _process_kwargs(**kwargs)
     return utils.validate_linkml(converter, path_or_url, **inner_kwargs)

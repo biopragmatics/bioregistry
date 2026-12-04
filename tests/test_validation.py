@@ -1,11 +1,7 @@
 """Test for validation utilities."""
 
 import unittest
-from typing import ClassVar
 
-import curies
-
-import bioregistry
 from bioregistry.validate import Message, validate_jsonld
 
 TEST_CONTEXT = {
@@ -19,13 +15,6 @@ TEST_CONTEXT = {
 class TestValidation(unittest.TestCase):
     """Test case for validation utilities."""
 
-    converter: ClassVar[curies.Converter]
-
-    @classmethod
-    def setUpClass(cls) -> None:
-        """Set up the test case with a reusable reverse prefix map."""
-        cls.converter = bioregistry.get_default_converter()
-
     def test_validate_jsonld_exceptions(self) -> None:
         """Test errors when validating JSON-LD."""
         with self.assertRaises(TypeError):
@@ -37,9 +26,7 @@ class TestValidation(unittest.TestCase):
 
     def test_validate_jsonld(self) -> None:
         """Test validating JSON-LD."""
-        messages = validate_jsonld(
-            TEST_CONTEXT, unnormalized_severity="error", converter=self.converter
-        )
+        messages = validate_jsonld(TEST_CONTEXT, unnormalized_severity="error", use_preferred=False)
         self.assert_messages_equal(
             [
                 Message(
@@ -62,7 +49,7 @@ class TestValidation(unittest.TestCase):
     def test_json_ld_non_strict(self) -> None:
         """Test non-strict validation of JSON-LD."""
         messages = validate_jsonld(
-            TEST_CONTEXT, unnormalized_severity="warning", converter=self.converter
+            TEST_CONTEXT, unnormalized_severity="warning", use_preferred=False
         )
         self.assert_messages_equal(
             [
