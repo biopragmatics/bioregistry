@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from typing import TYPE_CHECKING, Literal, NotRequired
 
 import click
@@ -20,7 +21,6 @@ __all__ = [
     "format_messages",
     "tabulate_messages",
 ]
-
 
 Severity = Literal["warning", "error"]
 
@@ -117,7 +117,7 @@ def _get_suggestions(
 
 
 def _get_all_messages(
-    inputs: list[tuple[str, str, int | None]],
+    inputs: Iterable[tuple[str, str, int | None]],
     *,
     context: str | Context | None = None,
     use_preferred: bool = False,
@@ -128,76 +128,84 @@ def _get_all_messages(
     """Get messages for the given inputs."""
     if converter is None:
         converter = _get_converter(context=context, use_preferred=use_preferred, manager=manager)
-    return _get_all_messages_pure(
-        inputs, converter=converter, unnormalized_severity=unnormalized_severity
+    return list(
+        _get_all_messages_pure(
+            inputs, converter=converter, unnormalized_severity=unnormalized_severity
+        )
     )
 
 
 def _get_all_messages_pure(
-    inputs: list[tuple[str, str, int | None]],
+    inputs: Iterable[tuple[str, str, int | None]],
     *,
     converter: curies.Converter,
     unnormalized_severity: Severity | None = None,
-) -> list[Message]:
+) -> Iterable[Message]:
     """Get messages for the given inputs."""
     # TODO need to implement URI prefix normalization and errors
-    messages: list[Message] = []
     for curie_prefix, uri_prefix, line_number in inputs:
         if curie_prefix in converter.get_prefixes():
-            suggestions = _get_suggestions(converter, uri_prefix)
-            if not suggestions:
-                messages.append(
-                    Message(
-                        line=line_number,
-                        prefix=curie_prefix,
-                        uri_prefix=uri_prefix,
-                        error="unknown CURIE prefix",
-                        level="error",
-                    )
-                )
-            else:
-                if isinstance(suggestions, curies.Record):
-                    solution = (
-                        f"Switch to CURIE prefix {suggestions.prefix}, inferred from URI prefix"
-                    )
-                    level = "warning"
-                else:
-                    level = "error"
-                    if len(suggestions) == 1:
-                        solution = f"Consider switching to the more specific CURIE/URI prefix pair {suggestions[0].prefix}: `{suggestions[0].uri_prefix}`"
-                    else:
-                        solution = "Consider switching one of these more specific CURIE/URI prefix pairs:\n\n"
-                        for suggestion in suggestions:
-                            solution += f"  {suggestion.prefix}: `{suggestion.uri_prefix}`\n"
-                messages.append(
-                    Message(
-                        line=line_number,
-                        prefix=curie_prefix,
-                        uri_prefix=uri_prefix,
-                        error="unknown CURIE prefix",
-                        solution=solution,
-                        level=level,
-                    )
-                )
-
-        else:
-            if message := _get_message(
-                curie_prefix,
-                uri_prefix,
-                converter,
-                unnormalized_severity=unnormalized_severity,
+            yield _get_suggestion_message(
+                curie_prefix=curie_prefix,
+                uri_prefix=uri_prefix,
+                converter=converter,
                 line_number=line_number,
-            ):
-                messages.append(message)
+            )
+        elif message := _get_message(
+            curie_prefix,
+            uri_prefix,
+            converter=converter,
+            unnormalized_severity=unnormalized_severity,
+            line_number=line_number,
+        ):
+            yield message
 
-    return messages
+
+def _get_suggestion_message(
+    curie_prefix: str,
+    uri_prefix: str,
+    *,
+    converter: curies.Converter,
+    line_number: int | None = None,
+) -> Message:
+    suggestions = _get_suggestions(converter, uri_prefix)
+    if not suggestions:
+        return Message(
+            line=line_number,
+            prefix=curie_prefix,
+            uri_prefix=uri_prefix,
+            error="unknown CURIE prefix",
+            level="error",
+        )
+    else:
+        if isinstance(suggestions, curies.Record):
+            solution = f"Switch to CURIE prefix {suggestions.prefix}, inferred from URI prefix"
+            level = "warning"
+        else:
+            level = "error"
+            if len(suggestions) == 1:
+                solution = f"Consider switching to the more specific CURIE/URI prefix pair {suggestions[0].prefix}: `{suggestions[0].uri_prefix}`"
+            else:
+                solution = (
+                    "Consider switching one of these more specific CURIE/URI prefix pairs:\n\n"
+                )
+                for suggestion in suggestions:
+                    solution += f"  {suggestion.prefix}: `{suggestion.uri_prefix}`\n"
+        return Message(
+            line=line_number,
+            prefix=curie_prefix,
+            uri_prefix=uri_prefix,
+            error="unknown CURIE prefix",
+            solution=solution,
+            level=level,
+        )
 
 
 def _get_message(
     curie_prefix: str,
     uri_prefix: str,
-    converter: curies.Converter,
     *,
+    converter: curies.Converter,
     unnormalized_severity: Severity | None = None,
     line_number: int | None = None,
 ) -> Message | None:
