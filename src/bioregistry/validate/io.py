@@ -32,9 +32,7 @@ class ValidateKwargs(utils.ValidateKwargs):
     context: NotRequired[str | Context | None]
 
 
-def _process_kwargs(
-    **kwargs: Unpack[ValidateKwargs]
-) -> tuple[Converter, utils.ValidateKwargs]:
+def _process_kwargs(**kwargs: Unpack[ValidateKwargs]) -> tuple[Converter, utils.ValidateKwargs]:
     converter = kwargs.pop("converter", None)
     if converter is None:
         converter = _get_converter(
@@ -102,8 +100,7 @@ def validate_prefix_map(
 
 
 def validate_jsonld(
-    obj: str | Mapping[str, Mapping[str, str]],
-    **kwargs: Unpack[ValidateKwargs]
+    obj: str | Mapping[str, Mapping[str, str]], **kwargs: Unpack[ValidateKwargs]
 ) -> list[Message]:
     """Validate a JSON-LD object."""
     converter, inner_kwargs = _process_kwargs(**kwargs)
