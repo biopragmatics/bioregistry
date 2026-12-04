@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable
 from pathlib import Path
-from typing import IO, TYPE_CHECKING, NotRequired, Unpack
+from typing import IO, TYPE_CHECKING, Any, NotRequired, Unpack
 
+import curies.validate
 from curies import Converter
-
-from . import utils
-from .utils import Diagnostic, Inputs, Severity
+from curies.api import LocationOr
+from curies.validate.utils import Diagnostic, Input, Severity
 
 if TYPE_CHECKING:
     from bioregistry import Context, Manager
@@ -24,14 +24,16 @@ __all__ = [
 ]
 
 
-class ValidateKwargs(utils.ValidateKwargs):
+class ValidateKwargs(curies.validate.ValidateKwargs):
     """Keyword arguments for validators, passed to :func:`get_diagnostics`."""
 
     use_preferred: NotRequired[bool]
     context: NotRequired[str | Context | None]
 
 
-def _process_kwargs(**kwargs: Unpack[ValidateKwargs]) -> tuple[Converter, utils.ValidateKwargs]:
+def _process_kwargs(
+    **kwargs: Unpack[ValidateKwargs],
+) -> tuple[Converter, curies.validate.ValidateKwargs]:
     converter = _get_converter(
         context=kwargs.pop("context", None),
         use_preferred=kwargs.pop("use_preferred", False),
@@ -40,7 +42,7 @@ def _process_kwargs(**kwargs: Unpack[ValidateKwargs]) -> tuple[Converter, utils.
 
 
 def get_diagnostics(
-    inputs: Inputs,
+    inputs: Iterable[Input],
     *,
     context: str | Context | None = None,
     use_preferred: bool = False,
@@ -52,7 +54,7 @@ def get_diagnostics(
     if converter is None:
         converter = _get_converter(context=context, use_preferred=use_preferred, manager=manager)
     return list(
-        utils.iter_diagnostics(
+        curies.validate.iter_diagnostics(
             converter=converter, inputs=inputs, unnormalized_severity=unnormalized_severity
         )
     )
@@ -93,7 +95,7 @@ def validate_virtuoso(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Diagno
     :returns: A list of diagnostics
     """
     converter, inner_kwargs = _process_kwargs(**kwargs)
-    return utils.validate_virtuoso(converter, url, **inner_kwargs)
+    return curies.validate.validate_virtuoso(converter, url, **inner_kwargs)
 
 
 def validate_prefix_map(
@@ -110,11 +112,11 @@ def validate_prefix_map(
     :returns: A list of diagnostics
     """
     converter, inner_kwargs = _process_kwargs(**kwargs)
-    return utils.validate_prefix_map(converter, prefix_map, **inner_kwargs)
+    return curies.validate.validate_prefix_map(converter, prefix_map, **inner_kwargs)
 
 
 def validate_jsonld(
-    obj: str | Mapping[str, Mapping[str, str]], **kwargs: Unpack[ValidateKwargs]
+    obj: LocationOr[dict[str, Any]], **kwargs: Unpack[ValidateKwargs]
 ) -> list[Diagnostic]:
     """Validate a JSON-LD object.
 
@@ -127,7 +129,7 @@ def validate_jsonld(
     :returns: A list of diagnostics
     """
     converter, inner_kwargs = _process_kwargs(**kwargs)
-    return utils.validate_jsonld(converter, obj, **inner_kwargs)
+    return curies.validate.validate_jsonld(converter, obj, **inner_kwargs)
 
 
 def validate_ttl(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Diagnostic]:
@@ -141,7 +143,7 @@ def validate_ttl(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Diagnostic]
     :returns: A list of diagnostics
     """
     converter, inner_kwargs = _process_kwargs(**kwargs)
-    return utils.validate_ttl(converter, url, **inner_kwargs)
+    return curies.validate.validate_ttl(converter, url, **inner_kwargs)
 
 
 def validate_linkml(
@@ -157,4 +159,4 @@ def validate_linkml(
     :returns: A list of diagnostics
     """
     converter, inner_kwargs = _process_kwargs(**kwargs)
-    return utils.validate_linkml(converter, path_or_url, **inner_kwargs)
+    return curies.validate.validate_linkml(converter, path_or_url, **inner_kwargs)
