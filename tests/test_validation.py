@@ -37,7 +37,9 @@ class TestValidation(unittest.TestCase):
 
     def test_validate_jsonld(self) -> None:
         """Test validating JSON-LD."""
-        messages = validate_jsonld(TEST_CONTEXT, strict=True, converter=self.converter)
+        messages = validate_jsonld(
+            TEST_CONTEXT, unnormalized_severity="error", converter=self.converter
+        )
         self.assert_messages_equal(
             [
                 Message(
@@ -59,7 +61,9 @@ class TestValidation(unittest.TestCase):
 
     def test_json_ld_non_strict(self) -> None:
         """Test non-strict validation of JSON-LD."""
-        messages = validate_jsonld(TEST_CONTEXT, strict=False, converter=self.converter)
+        messages = validate_jsonld(
+            TEST_CONTEXT, unnormalized_severity="warning", converter=self.converter
+        )
         self.assert_messages_equal(
             [
                 Message(

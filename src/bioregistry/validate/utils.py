@@ -10,16 +10,19 @@ from pydantic import BaseModel
 from typing_extensions import TypedDict
 
 if TYPE_CHECKING:
-
     from bioregistry import Context, Manager
 
 __all__ = [
     "Message",
+    "Severity",
     "ValidateKwargs",
     "click_write_messages",
     "format_messages",
     "tabulate_messages",
 ]
+
+
+Severity = Literal["warning", "error"]
 
 
 class Message(BaseModel):
@@ -30,7 +33,7 @@ class Message(BaseModel):
     error: str
     solution: str | None = None
     line: int | None = None
-    level: Literal["warning", "error"]
+    level: Severity
 
 
 LEVEL_TO_COLOR = {
@@ -96,7 +99,7 @@ class ValidateKwargs(TypedDict):
     converter: NotRequired[curies.Converter | None]
     use_preferred: NotRequired[bool]
     context: NotRequired[str | Context | None]
-    strict: NotRequired[bool]
+    unnormalized_severity: NotRequired[Severity | None]
 
 
 def _get_suggestions(
@@ -118,7 +121,7 @@ def _get_all_messages(
     *,
     context: str | Context | None = None,
     use_preferred: bool = False,
-    strict: bool = False,
+    unnormalized_severity: Severity | None = None,
     manager: Manager | None = None,
     converter: curies.Converter | None = None,
 ) -> list[Message]:
@@ -128,14 +131,16 @@ def _get_all_messages(
     if converter is None:
         converter = _get_converter(context=context, use_preferred=use_preferred, manager=manager)
 
-    return _get_all_messages_pure(inputs, converter=converter, strict=strict)
+    return _get_all_messages_pure(
+        inputs, converter=converter, unnormalized_severity=unnormalized_severity
+    )
 
 
 def _get_all_messages_pure(
     inputs: list[tuple[str, str, int | None]],
     *,
     converter: curies.Converter,
-    strict: bool = False,
+    unnormalized_severity: Severity | None = None,
 ) -> list[Message]:
     """Get messages for the given inputs."""
     # TODO need to implement URI prefix normalization and errors
@@ -180,7 +185,11 @@ def _get_all_messages_pure(
 
         else:
             if message := _get_message(
-                curie_prefix, uri_prefix, converter, strict=strict, line_number=line_number
+                curie_prefix,
+                uri_prefix,
+                converter,
+                unnormalized_severity=unnormalized_severity,
+                line_number=line_number,
             ):
                 messages.append(message)
 
@@ -192,7 +201,7 @@ def _get_message(
     uri_prefix: str,
     converter: curies.Converter,
     *,
-    strict: bool = False,
+    unnormalized_severity: Severity | None = None,
     line_number: int | None = None,
 ) -> Message | None:
     norm_prefix = converter.standardize_prefix(curie_prefix, strict=False, passthrough=False)
@@ -210,7 +219,7 @@ def _get_message(
             uri_prefix=uri_prefix,
             error="non-standard CURIE prefix",
             solution=f"Switch to prefix: {norm_prefix}",
-            level="error" if strict else "warning",
+            level=unnormalized_severity or "warning",
             line=line_number,
         )
     else:

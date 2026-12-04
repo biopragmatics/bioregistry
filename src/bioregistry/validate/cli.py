@@ -44,7 +44,10 @@ def jsonld(
     from .utils import click_write_messages
 
     messages = validate_jsonld(
-        location, strict=not relax, use_preferred=use_preferred, context=context
+        location,
+        unnormalized_severity="warning" if relax else "error",
+        use_preferred=use_preferred,
+        context=context,
     )
     click_write_messages(messages, tablefmt=tablefmt)
 
@@ -83,7 +86,10 @@ def validate_turtle(
     from .utils import click_write_messages
 
     messages = validate_ttl(
-        location, strict=not relax, use_preferred=use_preferred, context=context
+        location,
+        unnormalized_severity="warning" if relax else "error",
+        use_preferred=use_preferred,
+        context=context,
     )
     click_write_messages(messages, tablefmt=tablefmt)
 
@@ -102,7 +108,10 @@ def validate_virtuoso(
     from .utils import click_write_messages
 
     messages = validate_virtuoso(
-        url, strict=not relax, use_preferred=use_preferred, context=context
+        url,
+        unnormalized_severity="warning" if relax else "error",
+        use_preferred=use_preferred,
+        context=context,
     )
     click_write_messages(messages, tablefmt=tablefmt)
 
@@ -120,5 +129,10 @@ def validate_linkml(
     from .io import validate_linkml
     from .utils import click_write_messages
 
-    messages = validate_linkml(url, strict=not relax, use_preferred=use_preferred, context=context)
+    messages = validate_linkml(
+        url,
+        unnormalized_severity="warning" if relax else "error",
+        use_preferred=use_preferred,
+        context=context,
+    )
     click_write_messages(messages, tablefmt=tablefmt)
