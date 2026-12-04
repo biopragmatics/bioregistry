@@ -126,11 +126,8 @@ def _get_all_messages(
     converter: curies.Converter | None = None,
 ) -> list[Message]:
     """Get messages for the given inputs."""
-    manager = _ensure_manager(manager)
-
     if converter is None:
         converter = _get_converter(context=context, use_preferred=use_preferred, manager=manager)
-
     return _get_all_messages_pure(
         inputs, converter=converter, unnormalized_severity=unnormalized_severity
     )
@@ -238,10 +235,10 @@ def _get_converter(
     *,
     context: str | Context | None = None,
     use_preferred: bool = False,
-    manager: Manager,
+    manager: Manager | None = None,
 ) -> curies.Converter:
     if context is not None:
-        converter = manager.get_converter_from_context(context)
+        converter = _ensure_manager(manager).get_converter_from_context(context)
     elif use_preferred:
         from bioregistry import get_preferred_converter
 
