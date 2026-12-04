@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from typing import TYPE_CHECKING, Literal, NotRequired
 
 import click
@@ -10,6 +10,8 @@ from pydantic import BaseModel
 from typing_extensions import TypedDict
 
 if TYPE_CHECKING:
+    import curies
+
     from bioregistry import Context, Manager
 
 __all__ = [
@@ -123,7 +125,7 @@ def _get_all_messages(
     if rpm is None:
         rpm = manager.get_reverse_prefix_map()
 
-    _checker = _get_checker(context, use_preferred=use_preferred)
+    converter = _get_converter(context, use_preferred=use_preferred, manager=manager)
 
     # TODO need to implement URI prefix normalization and errors
 
@@ -170,7 +172,7 @@ def _get_all_messages(
             if message := _get_message(
                 curie_prefix,
                 uri_prefix,
-                _checker,
+                converter,
                 strict=strict,
                 line_number=line_number,
                 use_preferred=use_preferred,
@@ -183,13 +185,13 @@ def _get_all_messages(
 def _get_message(
     curie_prefix: str,
     uri_prefix: str,
-    _checker: Callable[[str], str | None],
+    converter: curies.Converter,
     *,
     strict: bool = False,
     line_number: int | None = None,
     use_preferred: bool = False,
 ) -> Message | None:
-    norm_prefix = _checker(curie_prefix)
+    norm_prefix = converter.standardize_prefix(curie_prefix, strict=False)
     if use_preferred:
         middle = "preferred"
     else:
@@ -223,22 +225,19 @@ def _ensure_manager(manager: Manager | None) -> Manager:
     return resource_manager.manager
 
 
-def _get_checker(
+def _get_converter(
     context: str | Context | None = None,
     use_preferred: bool = False,
     manager: Manager | None = None,
-) -> Callable[[str], str | None]:
-    manager = _ensure_manager(manager)
-
+) -> curies.Converter:
     if context is not None:
-        converter = manager.get_converter_from_context(context)
+        converter = _ensure_manager(manager).get_converter_from_context(context)
+    elif use_preferred:
+        from bioregistry import get_preferred_converter
 
-        def _check(pp: str) -> str | None:
-            return converter.standardize_prefix(pp, strict=False)
-
+        converter = get_preferred_converter()
     else:
+        from bioregistry import get_default_converter
 
-        def _check(pp: str) -> str | None:
-            return manager.normalize_prefix(pp, use_preferred=use_preferred)
-
-    return _check
+        converter = get_default_converter()
+    return converter
