@@ -1,4 +1,4 @@
-"""Validation tools to upstream to :mod:`curies`."""
+"""Validation tools, ready to upstream to :mod:`curies`."""
 
 from __future__ import annotations
 
@@ -215,7 +215,7 @@ def _get_message(
 #: The SPARQL query to run to get namespace declarations
 SHACL_SPARQL_QUERY = dedent("""\
     PREFIX sh: <http://www.w3.org/ns/shacl#>
-    
+
     SELECT DISTINCT ?prefix ?namespace
     WHERE {
         ?shapesGraph sh:declare [

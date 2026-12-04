@@ -1,4 +1,4 @@
-"""Adapters for validating bioregistry."""
+"""Validation tools, with the Bioregistry wired in."""
 
 from __future__ import annotations
 
@@ -9,13 +9,13 @@ from typing import IO, TYPE_CHECKING, NotRequired, Unpack
 from curies import Converter
 
 from . import utils
-from .utils import Inputs, Message, Severity, ValidateKwargs, iter_messages
+from .utils import Inputs, Message, Severity, iter_messages
 
 if TYPE_CHECKING:
     from bioregistry import Context, Manager
 
 __all__ = [
-    "ValidateBioregistryKwargs",
+    "ValidateKwargs",
     "validate_jsonld",
     "validate_linkml",
     "validate_prefix_map",
@@ -24,7 +24,7 @@ __all__ = [
 ]
 
 
-class ValidateBioregistryKwargs(ValidateKwargs):
+class ValidateKwargs(utils.ValidateKwargs):
     """Keyword arguments for validators, passed to :func:`_get_all_messages`."""
 
     converter: NotRequired[Converter | None]
@@ -33,8 +33,8 @@ class ValidateBioregistryKwargs(ValidateKwargs):
 
 
 def _process_kwargs(
-    **kwargs: Unpack[ValidateBioregistryKwargs],
-) -> tuple[Converter, ValidateKwargs]:
+    **kwargs: Unpack[ValidateKwargs]
+) -> tuple[Converter, utils.ValidateKwargs]:
     converter = kwargs.pop("converter", None)
     if converter is None:
         converter = _get_converter(
@@ -87,14 +87,14 @@ def _get_converter(
     return converter
 
 
-def validate_virtuoso(url: str, **kwargs: Unpack[ValidateBioregistryKwargs]) -> list[Message]:
+def validate_virtuoso(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Message]:
     """Validate a Virtuoso SPARQL endpoint's prefix map."""
     converter, inner_kwargs = _process_kwargs(**kwargs)
     return utils.validate_virtuoso(converter, url, **inner_kwargs)
 
 
 def validate_prefix_map(
-    prefix_map: dict[str, str], **kwargs: Unpack[ValidateBioregistryKwargs]
+    prefix_map: dict[str, str], **kwargs: Unpack[ValidateKwargs]
 ) -> list[Message]:
     """Validate a prefix map."""
     converter, inner_kwargs = _process_kwargs(**kwargs)
@@ -103,21 +103,21 @@ def validate_prefix_map(
 
 def validate_jsonld(
     obj: str | Mapping[str, Mapping[str, str]],
-    **kwargs: Unpack[ValidateBioregistryKwargs],
+    **kwargs: Unpack[ValidateKwargs]
 ) -> list[Message]:
     """Validate a JSON-LD object."""
     converter, inner_kwargs = _process_kwargs(**kwargs)
     return utils.validate_jsonld(converter, obj, **inner_kwargs)
 
 
-def validate_ttl(url: str, **kwargs: Unpack[ValidateBioregistryKwargs]) -> list[Message]:
+def validate_ttl(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Message]:
     """Validate a remote Turtle file."""
     converter, inner_kwargs = _process_kwargs(**kwargs)
     return utils.validate_ttl(converter, url, **inner_kwargs)
 
 
 def validate_linkml(
-    path_or_url: str | Path | IO[str], **kwargs: Unpack[ValidateBioregistryKwargs]
+    path_or_url: str | Path | IO[str], **kwargs: Unpack[ValidateKwargs]
 ) -> list[Message]:
     """Validate a LinkML YAML configuration's prefix map."""
     converter, inner_kwargs = _process_kwargs(**kwargs)
