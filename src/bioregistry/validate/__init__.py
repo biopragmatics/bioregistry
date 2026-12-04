@@ -7,11 +7,12 @@ from .io import (
     validate_ttl,
     validate_virtuoso,
 )
-from .utils import Message, format_messages, tabulate_messages
+from .utils import Message, format_messages, print_messages, tabulate_messages
 
 __all__ = [
     "Message",
     "format_messages",
+    "print_messages",
     "tabulate_messages",
     "validate_jsonld",
     "validate_linkml",

@@ -17,11 +17,11 @@ __all__ = [
     "Message",
     "Severity",
     "ValidateKwargs",
-    "click_write_messages",
     "format_messages",
     "get_linkml_prefix_map",
     "get_virtuoso_prefix_map",
     "iter_messages",
+    "print_messages",
     "tabulate_messages",
     "validate_jsonld",
     "validate_linkml",
@@ -75,8 +75,8 @@ def tabulate_messages(messages: list[Message], tablefmt: str = "github") -> str:
     )
 
 
-def click_write_messages(messages: list[Message], tablefmt: str | None) -> None:
-    """Write messages."""
+def print_messages(messages: list[Message], *, tablefmt: str | None = None) -> None:
+    """Print messages to the console using :func:`click.secho`."""
     if tablefmt is None:
         click.secho(format_messages(messages))
     else:
