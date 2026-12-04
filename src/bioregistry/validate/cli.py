@@ -40,8 +40,9 @@ def jsonld(
     location: str, relax: bool, use_preferred: bool, context: str | None, tablefmt: str | None
 ) -> None:
     """Validate a JSON-LD file."""
+    from curies.validate import print_diagnostics
+
     from .io import validate_jsonld
-    from .utils import print_diagnostics
 
     messages = validate_jsonld(
         location,
@@ -82,8 +83,9 @@ def validate_turtle(
     See follow-up discussion on improving the chemotion-kg using this feedback in
     https://github.com/ISE-FIZKarlsruhe/chemotion-kg/issues/2
     """
+    from curies.validate import print_diagnostics
+
     from .io import validate_ttl
-    from .utils import print_diagnostics
 
     messages = validate_ttl(
         location,
@@ -104,8 +106,9 @@ def validate_virtuoso(
     url: str, relax: bool, use_preferred: bool, context: str | None, tablefmt: str | None
 ) -> None:
     """Validate prefixes in a Virtuoso SPARQL server."""
+    from curies.validate import print_diagnostics
+
     from .io import validate_virtuoso
-    from .utils import print_diagnostics
 
     messages = validate_virtuoso(
         url,
@@ -126,8 +129,9 @@ def validate_linkml(
     url: str, relax: bool, use_preferred: bool, context: str | None, tablefmt: str | None
 ) -> None:
     """Validate prefixes in a LinkMK YAML configuration."""
+    from curies.validate import print_diagnostics
+
     from .io import validate_linkml
-    from .utils import print_diagnostics
 
     messages = validate_linkml(
         url,

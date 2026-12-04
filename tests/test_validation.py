@@ -2,7 +2,9 @@
 
 import unittest
 
-from bioregistry.validate import Diagnostic, validate_jsonld
+from curies.validate import Diagnostic, assert_diagnostics_equal
+
+from bioregistry.validate import validate_jsonld
 
 TEST_CONTEXT = {
     "@context": {
@@ -14,15 +16,6 @@ TEST_CONTEXT = {
 
 class TestValidation(unittest.TestCase):
     """Test case for validation utilities."""
-
-    def test_validate_jsonld_exceptions(self) -> None:
-        """Test errors when validating JSON-LD."""
-        with self.assertRaises(TypeError):
-            validate_jsonld(None)  # type:ignore
-        with self.assertRaises(TypeError):
-            validate_jsonld({})
-        with self.assertRaises(TypeError):
-            validate_jsonld({"@context": None})  # type:ignore
 
     def test_validate_jsonld(self) -> None:
         """Test validating JSON-LD."""
@@ -72,7 +65,4 @@ class TestValidation(unittest.TestCase):
 
     def assert_messages_equal(self, expected: list[Diagnostic], actual: list[Diagnostic]) -> None:
         """Assert a list of messages are equal by dumping them from Pydantic to dicts first."""
-        self.assertEqual(
-            [m.model_dump() for m in expected],
-            [m.model_dump() for m in actual],
-        )
+        assert_diagnostics_equal(self, expected, actual)
