@@ -4,23 +4,23 @@ import unittest
 
 from curies.validate import Diagnostic, assert_diagnostics_equal
 
-from bioregistry.validate import validate_jsonld
-
-TEST_CONTEXT = {
-    "@context": {
-        "GO": "https://purl.obolibrary.org/obo/GO_",
-        "nope": "https://example.org/nope/",
-    }
-}
+from bioregistry.validate import validate_prefix_map
 
 
 class TestValidation(unittest.TestCase):
     """Test case for validation utilities."""
 
-    def test_validate_jsonld(self) -> None:
-        """Test validating JSON-LD."""
-        messages = validate_jsonld(TEST_CONTEXT, unnormalized_severity="error", use_preferred=False)
-        self.assert_messages_equal(
+    def test_validate_prefix_map(self) -> None:
+        """Test validating a prefix map."""
+        diagnostics = validate_prefix_map(
+            {
+                "GO": "https://purl.obolibrary.org/obo/GO_",
+                "nope": "https://example.org/nope/",
+            },
+            unnormalized_severity="error",
+            use_preferred=False,
+        )
+        self.assert_diagnostics_equal(
             [
                 Diagnostic(
                     prefix="GO",
@@ -36,15 +36,20 @@ class TestValidation(unittest.TestCase):
                     level="error",
                 ),
             ],
-            messages,
+            diagnostics,
         )
 
-    def test_json_ld_non_strict(self) -> None:
-        """Test non-strict validation of JSON-LD."""
-        messages = validate_jsonld(
-            TEST_CONTEXT, unnormalized_severity="warning", use_preferred=False
+    def test_validate_prefix_map_non_strict(self) -> None:
+        """Test non-strict validation of a prefix map."""
+        diagnostics = validate_prefix_map(
+            {
+                "GO": "https://purl.obolibrary.org/obo/GO_",
+                "nope": "https://example.org/nope/",
+            },
+            unnormalized_severity="warning",
+            use_preferred=False,
         )
-        self.assert_messages_equal(
+        self.assert_diagnostics_equal(
             [
                 Diagnostic(
                     prefix="GO",
@@ -60,9 +65,11 @@ class TestValidation(unittest.TestCase):
                     level="error",
                 ),
             ],
-            messages,
+            diagnostics,
         )
 
-    def assert_messages_equal(self, expected: list[Diagnostic], actual: list[Diagnostic]) -> None:
-        """Assert a list of messages are equal by dumping them from Pydantic to dicts first."""
+    def assert_diagnostics_equal(
+        self, expected: list[Diagnostic], actual: list[Diagnostic]
+    ) -> None:
+        """Assert a list of diagnostics are equal by dumping them from Pydantic to dicts first."""
         assert_diagnostics_equal(self, expected, actual)
