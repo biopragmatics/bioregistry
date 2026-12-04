@@ -41,7 +41,7 @@ def jsonld(
 ) -> None:
     """Validate a JSON-LD file."""
     from .io import validate_jsonld
-    from .utils import print_messages
+    from .utils import print_diagnostics
 
     messages = validate_jsonld(
         location,
@@ -49,7 +49,7 @@ def jsonld(
         use_preferred=use_preferred,
         context=context,
     )
-    print_messages(messages, tablefmt=tablefmt)
+    print_diagnostics(messages, tablefmt=tablefmt)
 
 
 @validate.command(name="ttl")
@@ -83,7 +83,7 @@ def validate_turtle(
     https://github.com/ISE-FIZKarlsruhe/chemotion-kg/issues/2
     """
     from .io import validate_ttl
-    from .utils import print_messages
+    from .utils import print_diagnostics
 
     messages = validate_ttl(
         location,
@@ -91,7 +91,7 @@ def validate_turtle(
         use_preferred=use_preferred,
         context=context,
     )
-    print_messages(messages, tablefmt=tablefmt)
+    print_diagnostics(messages, tablefmt=tablefmt)
 
 
 @validate.command(name="virtuoso")
@@ -105,7 +105,7 @@ def validate_virtuoso(
 ) -> None:
     """Validate prefixes in a Virtuoso SPARQL server."""
     from .io import validate_virtuoso
-    from .utils import print_messages
+    from .utils import print_diagnostics
 
     messages = validate_virtuoso(
         url,
@@ -113,7 +113,7 @@ def validate_virtuoso(
         use_preferred=use_preferred,
         context=context,
     )
-    print_messages(messages, tablefmt=tablefmt)
+    print_diagnostics(messages, tablefmt=tablefmt)
 
 
 @validate.command(name="linkml")
@@ -127,7 +127,7 @@ def validate_linkml(
 ) -> None:
     """Validate prefixes in a LinkMK YAML configuration."""
     from .io import validate_linkml
-    from .utils import print_messages
+    from .utils import print_diagnostics
 
     messages = validate_linkml(
         url,
@@ -135,4 +135,4 @@ def validate_linkml(
         use_preferred=use_preferred,
         context=context,
     )
-    print_messages(messages, tablefmt=tablefmt)
+    print_diagnostics(messages, tablefmt=tablefmt)

@@ -2,7 +2,7 @@
 
 import unittest
 
-from bioregistry.validate import Message, validate_jsonld
+from bioregistry.validate import Diagnostic, validate_jsonld
 
 TEST_CONTEXT = {
     "@context": {
@@ -29,14 +29,14 @@ class TestValidation(unittest.TestCase):
         messages = validate_jsonld(TEST_CONTEXT, unnormalized_severity="error", use_preferred=False)
         self.assert_messages_equal(
             [
-                Message(
+                Diagnostic(
                     prefix="GO",
                     uri_prefix="https://purl.obolibrary.org/obo/GO_",
                     solution="Switch to prefix: go",
                     error="non-standard CURIE prefix",
                     level="error",
                 ),
-                Message(
+                Diagnostic(
                     prefix="nope",
                     uri_prefix="https://example.org/nope/",
                     error="unknown CURIE prefix",
@@ -53,14 +53,14 @@ class TestValidation(unittest.TestCase):
         )
         self.assert_messages_equal(
             [
-                Message(
+                Diagnostic(
                     prefix="GO",
                     uri_prefix="https://purl.obolibrary.org/obo/GO_",
                     solution="Switch to prefix: go",
                     error="non-standard CURIE prefix",
                     level="warning",
                 ),
-                Message(
+                Diagnostic(
                     prefix="nope",
                     uri_prefix="https://example.org/nope/",
                     error="unknown CURIE prefix",
@@ -70,7 +70,7 @@ class TestValidation(unittest.TestCase):
             messages,
         )
 
-    def assert_messages_equal(self, expected: list[Message], actual: list[Message]) -> None:
+    def assert_messages_equal(self, expected: list[Diagnostic], actual: list[Diagnostic]) -> None:
         """Assert a list of messages are equal by dumping them from Pydantic to dicts first."""
         self.assertEqual(
             [m.model_dump() for m in expected],

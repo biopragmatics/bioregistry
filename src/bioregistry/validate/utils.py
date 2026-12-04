@@ -13,16 +13,16 @@ import curies
 from pydantic import BaseModel
 
 __all__ = [
+    "Diagnostic",
     "Inputs",
-    "Message",
     "Severity",
     "ValidateKwargs",
-    "format_messages",
+    "format_diagnostics",
     "get_linkml_prefix_map",
     "get_virtuoso_prefix_map",
-    "iter_messages",
-    "print_messages",
-    "tabulate_messages",
+    "iter_diagnostics",
+    "print_diagnostics",
+    "tabulate_diagnostics",
     "validate_jsonld",
     "validate_linkml",
     "validate_prefix_map",
@@ -34,8 +34,8 @@ Severity: TypeAlias = Literal["warning", "error"]
 Inputs: TypeAlias = Iterable[tuple[str, str, int | None]]
 
 
-class Message(BaseModel):
-    """A message."""
+class Diagnostic(BaseModel):
+    """A diagnostic."""
 
     prefix: str
     uri_prefix: str
@@ -51,37 +51,41 @@ LEVEL_TO_COLOR = {
 }
 
 
-def format_messages(messages: list[Message]) -> str:
-    """Format messages as a human-readable string."""
-    return "\n".join(_spacious_message(message) for message in messages)
+def format_diagnostics(diagnostics: list[Diagnostic]) -> str:
+    """Format diagnostics as a human-readable string."""
+    return "\n".join(_spacious_diagnostic(diagnostic) for diagnostic in diagnostics)
 
 
-def tabulate_messages(messages: list[Message], tablefmt: str = "github") -> str:
-    """Format messages into a table using :mod:`tabulate`."""
+def tabulate_diagnostics(diagnostics: list[Diagnostic], tablefmt: str | None = None) -> str:
+    """Format diagnostics into a table using :mod:`tabulate`."""
     from tabulate import tabulate
 
     rows = [
         (
-            message.prefix,
-            f"`{message.uri_prefix}`" if tablefmt == "rst" else message.uri_prefix,
-            message.error,
-            message.solution or "",
+            diagnostic.prefix,
+            f"`{diagnostic.uri_prefix}`" if tablefmt == "rst" else diagnostic.uri_prefix,
+            diagnostic.error,
+            diagnostic.solution or "",
         )
-        for message in messages
+        for diagnostic in diagnostics
     ]
     return (
-        tabulate(rows, headers=["prefix", "uri_prefix", "issue", "solution"], tablefmt=tablefmt)
+        tabulate(
+            rows,
+            headers=["prefix", "uri_prefix", "issue", "solution"],
+            tablefmt=tablefmt or "github",
+        )
         + "\n"
     )
 
 
-def print_messages(messages: list[Message], *, tablefmt: str | None = None) -> None:
-    """Print messages to the console using :func:`click.secho`."""
+def print_diagnostics(diagnostics: list[Diagnostic], *, tablefmt: str | None = None) -> None:
+    """Print diagnostics to the console using :func:`click.secho`."""
     if tablefmt is None:
-        click.secho(format_messages(messages))
+        click.secho(format_diagnostics(diagnostics))
     else:
-        click.echo(tabulate_messages(messages, tablefmt=tablefmt))
-    errors = sum(message.level == "error" for message in messages)
+        click.echo(tabulate_diagnostics(diagnostics, tablefmt=tablefmt))
+    errors = sum(diagnostic.level == "error" for diagnostic in diagnostics)
     if errors:
         import sys
 
@@ -89,16 +93,16 @@ def print_messages(messages: list[Message], *, tablefmt: str | None = None) -> N
         sys.exit(1)
 
 
-def _spacious_message(message: Message) -> str:
+def _spacious_diagnostic(diagnostic: Diagnostic) -> str:
     s = ""
-    if message.line:
-        s += f"[line {message.line}] "
+    if diagnostic.line:
+        s += f"[line {diagnostic.line}] "
 
-    s += f"{message.prefix}: {message.uri_prefix}\n  "
-    s += click.style("issue: " + message.error, fg=LEVEL_TO_COLOR[message.level])
+    s += f"{diagnostic.prefix}: {diagnostic.uri_prefix}\n  "
+    s += click.style("issue: " + diagnostic.error, fg=LEVEL_TO_COLOR[diagnostic.level])
 
-    if message.solution:
-        s += click.style("\n  suggestion: " + message.solution, fg="green")
+    if diagnostic.solution:
+        s += click.style("\n  suggestion: " + diagnostic.solution, fg="green")
     return s + "\n"
 
 
@@ -116,42 +120,42 @@ def _get_suggestions(
     return suggestions
 
 
-def iter_messages(
+def iter_diagnostics(
     converter: curies.Converter,
     inputs: Inputs,
     *,
     unnormalized_severity: Severity | None = None,
-) -> Iterable[Message]:
-    """Get messages for the given inputs."""
+) -> Iterable[Diagnostic]:
+    """Get diagnostics for the given inputs."""
     # TODO need to implement URI prefix normalization and errors
     for curie_prefix, uri_prefix, line_number in inputs:
         if curie_prefix in converter.get_prefixes():
-            yield _get_suggestion_message(
+            yield _get_diagnostic_for_found(
                 curie_prefix=curie_prefix,
                 uri_prefix=uri_prefix,
                 converter=converter,
                 line_number=line_number,
             )
-        elif message := _get_message(
+        elif diagnostic := _get_diagnostic_for_missing(
             curie_prefix,
             uri_prefix,
             converter=converter,
             unnormalized_severity=unnormalized_severity,
             line_number=line_number,
         ):
-            yield message
+            yield diagnostic
 
 
-def _get_suggestion_message(
+def _get_diagnostic_for_found(
     curie_prefix: str,
     uri_prefix: str,
     *,
     converter: curies.Converter,
     line_number: int | None = None,
-) -> Message:
+) -> Diagnostic:
     suggestions = _get_suggestions(converter, uri_prefix)
     if not suggestions:
-        return Message(
+        return Diagnostic(
             line=line_number,
             prefix=curie_prefix,
             uri_prefix=uri_prefix,
@@ -172,7 +176,7 @@ def _get_suggestion_message(
                 )
                 for suggestion in suggestions:
                     solution += f"  {suggestion.prefix}: `{suggestion.uri_prefix}`\n"
-        return Message(
+        return Diagnostic(
             line=line_number,
             prefix=curie_prefix,
             uri_prefix=uri_prefix,
@@ -182,17 +186,17 @@ def _get_suggestion_message(
         )
 
 
-def _get_message(
+def _get_diagnostic_for_missing(
     curie_prefix: str,
     uri_prefix: str,
     *,
     converter: curies.Converter,
     unnormalized_severity: Severity | None = None,
     line_number: int | None = None,
-) -> Message | None:
+) -> Diagnostic | None:
     norm_prefix = converter.standardize_prefix(curie_prefix, strict=False, passthrough=False)
     if norm_prefix is None:
-        return Message(
+        return Diagnostic(
             prefix=curie_prefix,
             uri_prefix=uri_prefix,
             error="unknown CURIE prefix",
@@ -200,7 +204,7 @@ def _get_message(
             line=line_number,
         )
     elif norm_prefix != curie_prefix:
-        return Message(
+        return Diagnostic(
             prefix=curie_prefix,
             uri_prefix=uri_prefix,
             error="non-standard CURIE prefix",
@@ -339,31 +343,31 @@ class ValidateKwargs(TypedDict):
 
 def validate_prefix_map(
     converter: curies.Converter, prefix_map: dict[str, str], **kwargs: Unpack[ValidateKwargs]
-) -> list[Message]:
+) -> list[Diagnostic]:
     """Validate a prefix map."""
     inputs: Inputs = ((k, v, None) for k, v in prefix_map.items())
-    return list(iter_messages(inputs=inputs, converter=converter, **kwargs))
+    return list(iter_diagnostics(inputs=inputs, converter=converter, **kwargs))
 
 
 def validate_jsonld(
     converter: curies.Converter,
     obj: str | Mapping[str, Mapping[str, str]],
     **kwargs: Unpack[ValidateKwargs],
-) -> list[Message]:
+) -> list[Diagnostic]:
     """Validate a JSON-LD object."""
     return validate_prefix_map(converter, _get_jsonld(obj), **kwargs)
 
 
 def validate_ttl(
     converter: curies.Converter, url: str, **kwargs: Unpack[ValidateKwargs]
-) -> list[Message]:
+) -> list[Diagnostic]:
     """Validate a remote Turtle file."""
-    return list(iter_messages(converter=converter, inputs=_get_ttl_inputs(url), **kwargs))
+    return list(iter_diagnostics(converter=converter, inputs=_get_ttl_inputs(url), **kwargs))
 
 
 def validate_virtuoso(
     converter: curies.Converter, url: str, **kwargs: Unpack[ValidateKwargs]
-) -> list[Message]:
+) -> list[Diagnostic]:
     """Validate a Virtuoso SPARQL endpoint's prefix map."""
     prefix_map = get_virtuoso_prefix_map(url)
     return validate_prefix_map(converter, prefix_map, **kwargs)
@@ -371,7 +375,7 @@ def validate_virtuoso(
 
 def validate_linkml(
     converter: curies.Converter, path_or_url: str | Path | IO[str], **kwargs: Unpack[ValidateKwargs]
-) -> list[Message]:
+) -> list[Diagnostic]:
     """Validate a LinkML YAML configuration's prefix map."""
     prefix_map = get_linkml_prefix_map(path_or_url)
     return validate_prefix_map(converter, prefix_map, **kwargs)
