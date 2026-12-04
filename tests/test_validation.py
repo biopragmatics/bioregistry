@@ -1,8 +1,9 @@
 """Test for validation utilities."""
 
 import unittest
-from collections.abc import Mapping
 from typing import ClassVar
+
+import curies
 
 import bioregistry
 from bioregistry.validate import Message, validate_jsonld
@@ -18,12 +19,12 @@ TEST_CONTEXT = {
 class TestValidation(unittest.TestCase):
     """Test case for validation utilities."""
 
-    rpm: ClassVar[Mapping[str, str]]
+    converter: ClassVar[curies.Converter]
 
     @classmethod
     def setUpClass(cls) -> None:
         """Set up the test case with a reusable reverse prefix map."""
-        cls.rpm = bioregistry.manager.get_reverse_prefix_map()
+        cls.converter = bioregistry.get_default_converter()
 
     def test_validate_jsonld_exceptions(self) -> None:
         """Test errors when validating JSON-LD."""
@@ -36,13 +37,13 @@ class TestValidation(unittest.TestCase):
 
     def test_validate_jsonld(self) -> None:
         """Test validating JSON-LD."""
-        messages = validate_jsonld(TEST_CONTEXT, strict=True, rpm=self.rpm)
+        messages = validate_jsonld(TEST_CONTEXT, strict=True, converter=self.converter)
         self.assert_messages_equal(
             [
                 Message(
                     prefix="GO",
                     uri_prefix="https://purl.obolibrary.org/obo/GO_",
-                    solution="Switch to standard prefix: go",
+                    solution="Switch to prefix: go",
                     error="non-standard CURIE prefix",
                     level="error",
                 ),
@@ -58,13 +59,13 @@ class TestValidation(unittest.TestCase):
 
     def test_json_ld_non_strict(self) -> None:
         """Test non-strict validation of JSON-LD."""
-        messages = validate_jsonld(TEST_CONTEXT, strict=False, rpm=self.rpm)
+        messages = validate_jsonld(TEST_CONTEXT, strict=False, converter=self.converter)
         self.assert_messages_equal(
             [
                 Message(
                     prefix="GO",
                     uri_prefix="https://purl.obolibrary.org/obo/GO_",
-                    solution="Switch to standard prefix: go",
+                    solution="Switch to prefix: go",
                     error="non-standard CURIE prefix",
                     level="warning",
                 ),

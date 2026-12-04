@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
 from typing import TYPE_CHECKING, Literal, NotRequired
 
 import click
+import curies
 from pydantic import BaseModel
 from typing_extensions import TypedDict
 
 if TYPE_CHECKING:
-    import curies
 
     from bioregistry import Context, Manager
 
@@ -94,19 +93,23 @@ def _spacious_message(message: Message) -> str:
 class ValidateKwargs(TypedDict):
     """Keyword arguments for validators, passed to :func:`_get_all_messages`."""
 
-    rpm: NotRequired[Mapping[str, str] | None]
+    converter: NotRequired[curies.Converter | None]
     use_preferred: NotRequired[bool]
     context: NotRequired[str | Context | None]
     strict: NotRequired[bool]
 
 
-def _get_suggestions(rpm: Mapping[str, str], query_uri_prefix: str) -> list[tuple[str, str]] | str:
+def _get_suggestions(
+    converter: curies.Converter, query_uri_prefix: str
+) -> list[curies.Record] | curies.Record:
     suggestions = []
-    for uri_prefix, prefix in rpm.items():
-        if uri_prefix.startswith(query_uri_prefix):
-            suggestions.append((uri_prefix, prefix))
-        if uri_prefix == query_uri_prefix:
-            return prefix
+    for record in converter.records:
+        if query_uri_prefix == record.uri_prefix or query_uri_prefix in record.uri_prefix_synonyms:
+            return record
+        elif record.uri_prefix.startswith(query_uri_prefix) or any(
+            s.startswith(query_uri_prefix) for s in record.uri_prefix_synonyms
+        ):
+            suggestions.append(record)
     return suggestions
 
 
@@ -115,25 +118,31 @@ def _get_all_messages(
     *,
     context: str | Context | None = None,
     use_preferred: bool = False,
-    rpm: Mapping[str, str] | None = None,
     strict: bool = False,
     manager: Manager | None = None,
+    converter: curies.Converter | None = None,
 ) -> list[Message]:
     """Get messages for the given inputs."""
     manager = _ensure_manager(manager)
 
-    if rpm is None:
-        rpm = manager.get_reverse_prefix_map()
+    if converter is None:
+        converter = _get_converter(context=context, use_preferred=use_preferred, manager=manager)
 
-    converter = _get_converter(context=context, use_preferred=use_preferred, manager=manager)
+    return _get_all_messages_pure(inputs, converter=converter, strict=strict)
 
+
+def _get_all_messages_pure(
+    inputs: list[tuple[str, str, int | None]],
+    *,
+    converter: curies.Converter,
+    strict: bool = False,
+) -> list[Message]:
+    """Get messages for the given inputs."""
     # TODO need to implement URI prefix normalization and errors
-
     messages: list[Message] = []
     for curie_prefix, uri_prefix, line_number in inputs:
-        resource = manager.get_resource(curie_prefix, strict=False)
-        if resource is None:
-            suggestions = _get_suggestions(rpm, uri_prefix)
+        if curie_prefix in converter.get_prefixes():
+            suggestions = _get_suggestions(converter, uri_prefix)
             if not suggestions:
                 messages.append(
                     Message(
@@ -145,18 +154,19 @@ def _get_all_messages(
                     )
                 )
             else:
-                if isinstance(suggestions, str):
-                    solution = f"Switch to CURIE prefix {suggestions}, inferred from URI prefix"
+                if isinstance(suggestions, curies.Record):
+                    solution = (
+                        f"Switch to CURIE prefix {suggestions.prefix}, inferred from URI prefix"
+                    )
                     level = "warning"
                 else:
                     level = "error"
                     if len(suggestions) == 1:
-                        up, cp = suggestions[0]
-                        solution = f"Consider switching to the more specific CURIE/URI prefix pair {cp}: `{up}`"
+                        solution = f"Consider switching to the more specific CURIE/URI prefix pair {suggestions[0].prefix}: `{suggestions[0].uri_prefix}`"
                     else:
                         solution = "Consider switching one of these more specific CURIE/URI prefix pairs:\n\n"
-                        for up, cp in suggestions:
-                            solution += f"  {cp}: `{up}`\n"
+                        for suggestion in suggestions:
+                            solution += f"  {suggestion.prefix}: `{suggestion.uri_prefix}`\n"
                 messages.append(
                     Message(
                         line=line_number,
@@ -170,12 +180,7 @@ def _get_all_messages(
 
         else:
             if message := _get_message(
-                curie_prefix,
-                uri_prefix,
-                converter,
-                strict=strict,
-                line_number=line_number,
-                use_preferred=use_preferred,
+                curie_prefix, uri_prefix, converter, strict=strict, line_number=line_number
             ):
                 messages.append(message)
 
@@ -189,13 +194,8 @@ def _get_message(
     *,
     strict: bool = False,
     line_number: int | None = None,
-    use_preferred: bool = False,
 ) -> Message | None:
-    norm_prefix = converter.standardize_prefix(curie_prefix, strict=False)
-    if use_preferred:
-        middle = "preferred"
-    else:
-        middle = "standard"
+    norm_prefix = converter.standardize_prefix(curie_prefix, strict=False, passthrough=False)
     if norm_prefix is None:
         return Message(
             prefix=curie_prefix,
@@ -209,7 +209,7 @@ def _get_message(
             prefix=curie_prefix,
             uri_prefix=uri_prefix,
             error="non-standard CURIE prefix",
-            solution=f"Switch to {middle} prefix: {norm_prefix}",
+            solution=f"Switch to prefix: {norm_prefix}",
             level="error" if strict else "warning",
             line=line_number,
         )
