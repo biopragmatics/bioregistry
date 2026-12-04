@@ -125,7 +125,7 @@ def _get_all_messages(
     if rpm is None:
         rpm = manager.get_reverse_prefix_map()
 
-    converter = _get_converter(context, use_preferred=use_preferred, manager=manager)
+    converter = _get_converter(context=context, use_preferred=use_preferred, manager=manager)
 
     # TODO need to implement URI prefix normalization and errors
 
@@ -226,18 +226,19 @@ def _ensure_manager(manager: Manager | None) -> Manager:
 
 
 def _get_converter(
+    *,
     context: str | Context | None = None,
     use_preferred: bool = False,
-    manager: Manager | None = None,
+    manager: Manager,
 ) -> curies.Converter:
     if context is not None:
-        converter = _ensure_manager(manager).get_converter_from_context(context)
+        converter = manager.get_converter_from_context(context)
     elif use_preferred:
         from bioregistry import get_preferred_converter
 
-        converter = get_preferred_converter()
+        converter = get_preferred_converter(wrap=True)
     else:
         from bioregistry import get_default_converter
 
-        converter = get_default_converter()
+        converter = get_default_converter(wrap=True)
     return converter
