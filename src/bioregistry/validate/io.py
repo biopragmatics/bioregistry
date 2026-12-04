@@ -1,17 +1,21 @@
-"""I/O functions for validation."""
+"""Adapters for validating bioregistry."""
 
 from __future__ import annotations
 
-import json
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, TextIO, Unpack, cast
+from typing import IO, TYPE_CHECKING, NotRequired, Unpack
 
-from .utils import Message, ValidateKwargs, _get_all_messages
+import curies
+
+from . import utils
+from .utils import Inputs, Message, Severity, ValidateKwargs, _get_all_messages_pure
+
+if TYPE_CHECKING:
+    from bioregistry import Context, Manager
 
 __all__ = [
-    "get_linkml_prefix_map",
-    "get_sparql_shacl_prefix_map",
+    "ValidateBioregistryKwargs",
     "validate_jsonld",
     "validate_linkml",
     "validate_prefix_map",
@@ -19,145 +23,103 @@ __all__ = [
     "validate_virtuoso",
 ]
 
-#: The SPARQL query to run to get namespace declarations
-SHACL_SPARQL_QUERY = """\
-PREFIX sh: <http://www.w3.org/ns/shacl#>
 
-SELECT DISTINCT ?prefix ?namespace
-WHERE {
-    ?shapesGraph sh:declare [
-        sh:prefix ?prefix ;
-        sh:namespace ?namespace
-    ] .
-}
-ORDER BY ?prefix
-"""
+class ValidateBioregistryKwargs(ValidateKwargs):
+    """Keyword arguments for validators, passed to :func:`_get_all_messages`."""
+
+    converter: NotRequired[curies.Converter | None]
+    use_preferred: NotRequired[bool]
+    context: NotRequired[str | Context | None]
 
 
-def get_sparql_shacl_prefix_map(endpoint: str) -> dict[str, str]:
-    """Get all prefixes defined by SHACL."""
-    import requests
+def _process(
+    **kwargs: Unpack[ValidateBioregistryKwargs],
+) -> tuple[curies.Converter, ValidateKwargs]:
+    if converter := kwargs.pop("converter", None):
+        pass
+    else:
+        converter = _get_converter(
+            context=kwargs.pop("context", None),
+            use_preferred=kwargs.get("use_preferred", False),
+        )
+    return converter, kwargs
 
-    res = requests.get(
-        endpoint,
-        params={"query": SHACL_SPARQL_QUERY},
-        headers={"Accept": "application/sparql-results+json"},
-        timeout=5,
+
+def _get_all_messages(
+    inputs: Inputs,
+    *,
+    context: str | Context | None = None,
+    use_preferred: bool = False,
+    unnormalized_severity: Severity | None = None,
+    manager: Manager | None = None,
+    converter: curies.Converter | None = None,
+) -> list[Message]:
+    """Get messages for the given inputs."""
+    if converter is None:
+        converter = _get_converter(context=context, use_preferred=use_preferred, manager=manager)
+    return list(
+        _get_all_messages_pure(
+            converter=converter, inputs=inputs, unnormalized_severity=unnormalized_severity
+        )
     )
-    rv = {}
-    for record in res.json()["results"]["bindings"]:
-        rv[record["prefix"]["value"]] = record["namespace"]["value"]
-    return rv
 
 
-def get_linkml_prefix_map(path_or_url: str | Path | TextIO) -> dict[str, str]:
-    """Get the prefix map from a LinkML YAML configuration.
+def _get_converter(
+    *,
+    context: str | Context | None = None,
+    use_preferred: bool = False,
+    manager: Manager | None = None,
+) -> curies.Converter:
+    if context is not None:
+        if manager is None:
+            from .. import resource_manager
 
-    :param path_or_url: The URL for the LinkML YAML configuration. Examples:
+            manager = resource_manager.manager
 
-        - https://github.com/HendrikBorgelt/CatCore/raw/refs/heads/main/src/catcore/schema/catcore.yaml
-        - https://github.com/mapping-commons/sssom/raw/refs/heads/master/src/sssom_schema/schema/sssom_schema.yaml
+        converter = manager.get_converter_from_context(context)
+    elif use_preferred:
+        from bioregistry import get_preferred_converter
 
-    :returns: The prefix map defined in the LinkML configuration
-    """
-    from pystow.utils import safe_open_yaml
+        converter = get_preferred_converter(wrap=True)
+    else:
+        from bioregistry import get_default_converter
 
-    data = safe_open_yaml(path_or_url)
-    return cast(dict[str, str], data["prefixes"])
+        converter = get_default_converter(wrap=True)
+    return converter
+
+
+def validate_virtuoso(url: str, **kwargs: Unpack[ValidateBioregistryKwargs]) -> list[Message]:
+    """Validate a Virtuoso SPARQL endpoint's prefix map."""
+    converter, inner_kwargs = _process(**kwargs)
+    return utils.validate_virtuoso(converter, url, **inner_kwargs)
+
+
+def validate_prefix_map(
+    prefix_map: dict[str, str], **kwargs: Unpack[ValidateBioregistryKwargs]
+) -> list[Message]:
+    """Validate a prefix map."""
+    converter, inner_kwargs = _process(**kwargs)
+    return utils.validate_prefix_map(converter, prefix_map, **inner_kwargs)
 
 
 def validate_jsonld(
-    obj: str | Mapping[str, Mapping[str, str]], **kwargs: Unpack[ValidateKwargs]
+    obj: str | Mapping[str, Mapping[str, str]],
+    **kwargs: Unpack[ValidateBioregistryKwargs],
 ) -> list[Message]:
     """Validate a JSON-LD object."""
-    if isinstance(obj, str):
-        if obj.startswith(("http://", "https://")):
-            import requests
-
-            res = requests.get(obj, timeout=15)
-            res.raise_for_status()
-            obj = res.json()
-        else:
-            path = Path(obj).resolve()
-            if not path.is_file():
-                raise ValueError
-            obj = json.loads(path.read_text())
-
-    if not isinstance(obj, dict):
-        raise TypeError("data is not a dictionary")
-    context_inner = obj.get("@context")
-    if context_inner is None:
-        raise TypeError("data is missing a @context field")
-    if not isinstance(context_inner, dict):
-        raise TypeError(f"@context is not a dictionary: {context_inner}")
-
-    inputs: list[tuple[str, str, int | None]] = [(cp, up, None) for cp, up in context_inner.items()]
-
-    return _get_all_messages(inputs, **kwargs)
+    converter, inner_kwargs = _process(**kwargs)
+    return utils.validate_jsonld(converter, obj, **inner_kwargs)
 
 
-def validate_ttl(url: str, **kwargs: Unpack[ValidateKwargs]) -> list[Message]:
+def validate_ttl(url: str, **kwargs: Unpack[ValidateBioregistryKwargs]) -> list[Message]:
     """Validate a remote Turtle file."""
-    import requests
-
-    inputs: list[tuple[str, str, int | None]] = []
-    with requests.get(url, stream=True, timeout=15) as res:
-        for line_number, line in enumerate(res.iter_lines(decode_unicode=True), start=1):
-            if not line.startswith("@"):
-                break
-
-            # skip @base, or other
-            if not line.startswith("@prefix"):
-                continue
-            line = line.removeprefix("@prefix ")
-
-            curie_prefix, uri_prefix = line.split(":", 1)
-            uri_prefix = uri_prefix.strip().rstrip(".").strip().strip("<>")
-            inputs.append((curie_prefix, uri_prefix, line_number))
-
-    return _get_all_messages(inputs, **kwargs)
+    converter, inner_kwargs = _process(**kwargs)
+    return utils.validate_ttl(converter, url, **inner_kwargs)
 
 
-def validate_virtuoso(url: str, **kwargs: Any) -> list[Message]:
-    """Validate a Virtuoso SPARQL endpoint's prefix map."""
-    prefix_map = get_virtuoso_prefix_map(url)
-    return validate_prefix_map(prefix_map, **kwargs)
-
-
-def validate_linkml(path_or_url: str | Path | TextIO, **kwargs: Any) -> list[Message]:
+def validate_linkml(
+    path_or_url: str | Path | IO[str], **kwargs: Unpack[ValidateBioregistryKwargs]
+) -> list[Message]:
     """Validate a LinkML YAML configuration's prefix map."""
-    prefix_map = get_linkml_prefix_map(path_or_url)
-    return validate_prefix_map(prefix_map, **kwargs)
-
-
-def validate_prefix_map(prefix_map: dict[str, str], **kwargs: Any) -> list[Message]:
-    """Validate a prefix map."""
-    inputs: list[tuple[str, str, int | None]] = [(k, v, None) for k, v in prefix_map.items()]
-    return _get_all_messages(inputs, **kwargs)
-
-
-def get_virtuoso_prefix_map(url: str) -> dict[str, str]:
-    """Get the internal prefix map from a Virtuoso service.
-
-    :param url: The URL for the SPARQL endpoint, for example:
-
-        - https://nfdi4culture.de/sparql
-        - https://dbpedia.org/sparql
-
-    :returns: The prefix map returned by the Virtuoso service.
-    """
-    from bs4 import Tag
-    from pystow.utils import get_soup
-
-    if "nsdecl" not in url:
-        url = url + "?nsdecl"
-
-    soup = get_soup(url)
-    table_body_tag = soup.find("tbody")
-    if not isinstance(table_body_tag, Tag):
-        raise TypeError(
-            f"could not find table body tag, are you sure this is a Virtuoso "
-            f"SPARQL endpoint? Error from {url}"
-        )
-    rv = {left.text: right.text for left, right in table_body_tag.find_all("tr")}
-    return rv
+    converter, inner_kwargs = _process(**kwargs)
+    return utils.validate_linkml(converter, path_or_url, **inner_kwargs)
