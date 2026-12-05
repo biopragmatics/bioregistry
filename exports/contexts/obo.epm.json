@@ -3383,6 +3383,23 @@
     },
     {
         "pattern": "^\\d{7}$",
+        "prefix": "IDPO",
+        "prefix_synonyms": [
+            "idpo"
+        ],
+        "uri_prefix": "http://purl.obolibrary.org/obo/IDPO_",
+        "uri_prefix_synonyms": [
+            "http://bioregistry.io/IDPO:",
+            "http://bioregistry.io/idpo:",
+            "http://www.disprot.org/idpo/IDPO:",
+            "https://bioregistry.io/IDPO:",
+            "https://bioregistry.io/idpo:",
+            "https://purl.obolibrary.org/obo/IDPO_",
+            "https://www.disprot.org/idpo/IDPO:"
+        ]
+    },
+    {
+        "pattern": "^\\d{7}$",
         "prefix": "IEV",
         "prefix_synonyms": [
             "iev"
@@ -4638,6 +4655,7 @@
             "http://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=",
             "http://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=",
             "http://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=",
+            "http://www.ncbi.nlm.nih.gov/datasets/taxonomy/",
             "https://alk.ibms.sinica.edu.tw/cgi-bin/miRNA/virus.cgi?tax_id=",
             "https://bio2rdf.org/cutg:",
             "https://bio2rdf.org/taxonomy:",
@@ -4673,7 +4691,8 @@
             "https://www.genome.jp/virushostdb/",
             "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=",
             "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=",
-            "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id="
+            "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=",
+            "https://www.ncbi.nlm.nih.gov/datasets/taxonomy/"
         ]
     },
     {
@@ -12805,6 +12824,71 @@
         ]
     },
     {
+        "pattern": "^[a-z]+(-[a-z]+)*$",
+        "prefix": "cms.bfd.codesystem",
+        "prefix_synonyms": [
+            "CMS.BFD.CODESYSTEM"
+        ],
+        "uri_prefix": "https://bluebutton.cms.gov/resources/codesystem/",
+        "uri_prefix_synonyms": [
+            "http://bioregistry.io/cms.bfd.codesystem:",
+            "http://bluebutton.cms.gov/resources/codesystem/",
+            "https://bioregistry.io/cms.bfd.codesystem:"
+        ]
+    },
+    {
+        "pattern": "^[a-z]+(-[a-z]+)*$",
+        "prefix": "cms.bfd.identifier",
+        "prefix_synonyms": [
+            "CMS.BFD.IDENTIFIER"
+        ],
+        "uri_prefix": "https://bluebutton.cms.gov/resources/identifier/",
+        "uri_prefix_synonyms": [
+            "http://bioregistry.io/cms.bfd.identifier:",
+            "http://bluebutton.cms.gov/resources/identifier/",
+            "https://bioregistry.io/cms.bfd.identifier:"
+        ]
+    },
+    {
+        "pattern": "^[a-z][a-z0-9_]*$",
+        "prefix": "cms.ccw",
+        "prefix_synonyms": [
+            "CMS.CCW"
+        ],
+        "uri_prefix": "https://bluebutton.cms.gov/resources/variables/",
+        "uri_prefix_synonyms": [
+            "http://bioregistry.io/cms.ccw:",
+            "http://bluebutton.cms.gov/resources/variables/",
+            "https://bioregistry.io/cms.ccw:"
+        ]
+    },
+    {
+        "pattern": "^[a-z][a-z0-9_-]*$",
+        "prefix": "cms.fiss",
+        "prefix_synonyms": [
+            "CMS.FISS"
+        ],
+        "uri_prefix": "https://bluebutton.cms.gov/resources/variables/fiss/",
+        "uri_prefix_synonyms": [
+            "http://bioregistry.io/cms.fiss:",
+            "http://bluebutton.cms.gov/resources/variables/fiss/",
+            "https://bioregistry.io/cms.fiss:"
+        ]
+    },
+    {
+        "pattern": "^[a-z][a-z0-9_-]*$",
+        "prefix": "cms.mcs",
+        "prefix_synonyms": [
+            "CMS.MCS"
+        ],
+        "uri_prefix": "https://bluebutton.cms.gov/resources/variables/mcs/",
+        "uri_prefix_synonyms": [
+            "http://bioregistry.io/cms.mcs:",
+            "http://bluebutton.cms.gov/resources/variables/mcs/",
+            "https://bioregistry.io/cms.mcs:"
+        ]
+    },
+    {
         "prefix": "cnt",
         "prefix_synonyms": [
             "CNT"
@@ -19133,8 +19217,12 @@
         "uri_prefix": "https://umgear.org/p?id=",
         "uri_prefix_synonyms": [
             "http://bioregistry.io/gear:",
+            "http://identifiers.org/gear/",
+            "http://identifiers.org/gear:",
             "http://umgear.org/p?id=",
-            "https://bioregistry.io/gear:"
+            "https://bioregistry.io/gear:",
+            "https://identifiers.org/gear/",
+            "https://identifiers.org/gear:"
         ]
     },
     {
@@ -22782,19 +22870,6 @@
         ]
     },
     {
-        "pattern": "^\\d{7}$",
-        "prefix": "idpo",
-        "prefix_synonyms": [
-            "IDPO"
-        ],
-        "uri_prefix": "https://www.disprot.org/idpo/IDPO:",
-        "uri_prefix_synonyms": [
-            "http://bioregistry.io/idpo:",
-            "http://www.disprot.org/idpo/IDPO:",
-            "https://bioregistry.io/idpo:"
-        ]
-    },
-    {
         "pattern": "^[0-9]{4}$",
         "prefix": "idr",
         "prefix_synonyms": [
@@ -23688,6 +23763,18 @@
             "http://bioregistry.io/iotlite:",
             "https://bioregistry.io/iotlite:",
             "https://purl.oclc.org/NET/UNIS/fiware/iot-lite#"
+        ]
+    },
+    {
+        "prefix": "ipfs",
+        "prefix_synonyms": [
+            "IPFS"
+        ],
+        "uri_prefix": "https://ipfs.io/ipfs/",
+        "uri_prefix_synonyms": [
+            "http://bioregistry.io/ipfs:",
+            "http://ipfs.io/ipfs/",
+            "https://bioregistry.io/ipfs:"
         ]
     },
     {

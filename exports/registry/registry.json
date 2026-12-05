@@ -5427,7 +5427,7 @@
     "preferred_prefix": "BERVO",
     "repository": "https://github.com/bioepic-data/bervo",
     "uri_format": "https://w3id.org/bervo/BERVO_$1",
-    "version": "2026-10-16"
+    "version": "2026-12-02"
   },
   "bfo": {
     "appears_in": [
@@ -6574,7 +6574,7 @@
     "mappings": {
       "miriam": "biokc"
     },
-    "name": "BioKC",
+    "name": "Biological Knowledge Curation fact",
     "owners": [
       {
         "name": "University of Luxembourg",
@@ -12232,7 +12232,7 @@
         "year": 2018
       },
       {
-        "doi": "10.1186/1758-2946-5-23 ",
+        "doi": "10.1186/1758-2946-5-23",
         "pmc": "PMC3700754",
         "pubmed": "23657106",
         "title": "The ChEMBL database as linked open data",
@@ -14802,6 +14802,7 @@
     ],
     "license": "CC-BY-4.0",
     "mappings": {
+      "bioportal": "CMEO",
       "obofoundry": "cmeo",
       "ols": "cmeo",
       "ontobee": "CMEO"
@@ -14816,7 +14817,8 @@
     ],
     "rdf_uri_format": "http://purl.obolibrary.org/obo/CMEO_$1",
     "repository": "https://github.com/komi786/cmeo",
-    "uri_format": "http://purl.obolibrary.org/obo/CMEO_$1"
+    "uri_format": "http://purl.obolibrary.org/obo/CMEO_$1",
+    "version": "2026-12-04"
   },
   "cmf": {
     "contact": {
@@ -14953,6 +14955,206 @@
     "repository": "https://github.com/EBISPOT/CMPO",
     "uri_format": "http://www.ebi.ac.uk/cmpo/CMPO_$1",
     "version": "2017-12-19"
+  },
+  "cms.bfd.codesystem": {
+    "contact": {
+      "email": "jimmyfagan@navapbc.com",
+      "github": "jimmyfagan",
+      "name": "James Fagan"
+    },
+    "contributor": {
+      "email": "b.gyori@northeastern.edu",
+      "github": "bgyori",
+      "name": "Benjamin M. Gyori",
+      "orcid": "0000-0001-9439-5346"
+    },
+    "description": "Code systems related to claims defined in the Centers for Medicare and Medicaid Services (CMS) Beneficiary FHIR Data (BFD) server. These code systems are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website.",
+    "example": "eob-type",
+    "github_request_issue": 2257,
+    "homepage": "https://github.com/CMSgov/beneficiary-fhir-data",
+    "keywords": [
+      "claims",
+      "fhir",
+      "health insurance",
+      "medicare"
+    ],
+    "name": "CMS Beneficiary FHIR Data Code System",
+    "owners": [
+      {
+        "name": "Centers for Medicare and Medicaid Services",
+        "ror": "02g02rq35",
+        "wikidata": "Q5060058"
+      }
+    ],
+    "pattern": "^[a-z]+(-[a-z]+)*$",
+    "preferred_prefix": "cms.bfd.codesystem",
+    "reviewer": {
+      "email": "cthoyt@gmail.com",
+      "github": "cthoyt",
+      "name": "Charles Tapley Hoyt",
+      "orcid": "0000-0003-4423-4370"
+    },
+    "uri_format": "https://bluebutton.cms.gov/resources/codesystem/$1"
+  },
+  "cms.bfd.identifier": {
+    "contact": {
+      "email": "jimmyfagan@navapbc.com",
+      "github": "jimmyfagan",
+      "name": "James Fagan"
+    },
+    "contributor": {
+      "email": "b.gyori@northeastern.edu",
+      "github": "bgyori",
+      "name": "Benjamin M. Gyori",
+      "orcid": "0000-0001-9439-5346"
+    },
+    "description": "Identifier systems related to claims and beneficiaries defined in the Centers for Medicare and Medicaid Services (CMS) Beneficiary FHIR Data (BFD) server. These identifier systems are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website.",
+    "example": "mbi-hash",
+    "github_request_issue": 2257,
+    "homepage": "https://github.com/CMSgov/beneficiary-fhir-data",
+    "keywords": [
+      "claims",
+      "fhir",
+      "health insurance",
+      "medicare"
+    ],
+    "name": "CMS Beneficiary FHIR Data Identifier System",
+    "owners": [
+      {
+        "name": "Centers for Medicare and Medicaid Services",
+        "ror": "02g02rq35",
+        "wikidata": "Q5060058"
+      }
+    ],
+    "pattern": "^[a-z]+(-[a-z]+)*$",
+    "preferred_prefix": "cms.bfd.identifier",
+    "reviewer": {
+      "email": "cthoyt@gmail.com",
+      "github": "cthoyt",
+      "name": "Charles Tapley Hoyt",
+      "orcid": "0000-0003-4423-4370"
+    },
+    "uri_format": "https://bluebutton.cms.gov/resources/identifier/$1"
+  },
+  "cms.ccw": {
+    "contact": {
+      "email": "jimmyfagan@navapbc.com",
+      "github": "jimmyfagan",
+      "name": "James Fagan"
+    },
+    "contributor": {
+      "email": "b.gyori@northeastern.edu",
+      "github": "bgyori",
+      "name": "Benjamin M. Gyori",
+      "orcid": "0000-0001-9439-5346"
+    },
+    "description": "Variables related to claims and enrollment defined in the Centers for Medicare and Medicaid Services (CMS) Chronic Conditions Data Warehouse (CCW). These variables are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website.",
+    "example": "line_prvdr_pmt_amt",
+    "github_request_issue": 2256,
+    "homepage": "https://www2.ccwdata.org",
+    "keywords": [
+      "claims",
+      "fhir",
+      "health insurance",
+      "medicare"
+    ],
+    "name": "CMS Chronic Conditions Data Warehouse Variable",
+    "owners": [
+      {
+        "name": "Centers for Medicare and Medicaid Services",
+        "ror": "02g02rq35",
+        "wikidata": "Q5060058"
+      }
+    ],
+    "pattern": "^[a-z][a-z0-9_]*$",
+    "preferred_prefix": "cms.ccw",
+    "reviewer": {
+      "email": "cthoyt@gmail.com",
+      "github": "cthoyt",
+      "name": "Charles Tapley Hoyt",
+      "orcid": "0000-0003-4423-4370"
+    },
+    "uri_format": "https://bluebutton.cms.gov/resources/variables/$1"
+  },
+  "cms.fiss": {
+    "contact": {
+      "email": "jimmyfagan@navapbc.com",
+      "github": "jimmyfagan",
+      "name": "James Fagan"
+    },
+    "contributor": {
+      "email": "b.gyori@northeastern.edu",
+      "github": "bgyori",
+      "name": "Benjamin M. Gyori",
+      "orcid": "0000-0001-9439-5346"
+    },
+    "description": "Variables related to Medicare Part A claims defined in the Centers for Medicare and Medicaid Services (CMS) Fiscal Intermediary Shared System (FISS). These variables are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website.",
+    "example": "dcn",
+    "github_request_issue": 2257,
+    "homepage": "https://security.cms.gov/pia/fiscal-intermediary-shared-system",
+    "keywords": [
+      "claims",
+      "fhir",
+      "health insurance",
+      "medicare"
+    ],
+    "name": "CMS Fiscal Intermediary Shared System Variable",
+    "owners": [
+      {
+        "name": "Centers for Medicare and Medicaid Services",
+        "ror": "02g02rq35",
+        "wikidata": "Q5060058"
+      }
+    ],
+    "pattern": "^[a-z][a-z0-9_-]*$",
+    "preferred_prefix": "cms.fiss",
+    "reviewer": {
+      "email": "cthoyt@gmail.com",
+      "github": "cthoyt",
+      "name": "Charles Tapley Hoyt",
+      "orcid": "0000-0003-4423-4370"
+    },
+    "uri_format": "https://bluebutton.cms.gov/resources/variables/fiss/$1"
+  },
+  "cms.mcs": {
+    "contact": {
+      "email": "jimmyfagan@navapbc.com",
+      "github": "jimmyfagan",
+      "name": "James Fagan"
+    },
+    "contributor": {
+      "email": "b.gyori@northeastern.edu",
+      "github": "bgyori",
+      "name": "Benjamin M. Gyori",
+      "orcid": "0000-0001-9439-5346"
+    },
+    "description": "Variables related to Medicare Part B claims defined in the Centers for Medicare and Medicaid Services (CMS) Multi-Carrier System (MCS). These variables are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website.",
+    "example": "bene-sex",
+    "github_request_issue": 2257,
+    "homepage": "https://security.cms.gov/pia/medicare-part-b-shared-system-claims-processing-maintenance",
+    "keywords": [
+      "claims",
+      "fhir",
+      "health insurance",
+      "medicare"
+    ],
+    "name": "CMS Multi-Carrier System Variable",
+    "owners": [
+      {
+        "name": "Centers for Medicare and Medicaid Services",
+        "ror": "02g02rq35",
+        "wikidata": "Q5060058"
+      }
+    ],
+    "pattern": "^[a-z][a-z0-9_-]*$",
+    "preferred_prefix": "cms.mcs",
+    "reviewer": {
+      "email": "cthoyt@gmail.com",
+      "github": "cthoyt",
+      "name": "Charles Tapley Hoyt",
+      "orcid": "0000-0003-4423-4370"
+    },
+    "uri_format": "https://bluebutton.cms.gov/resources/variables/mcs/$1"
   },
   "cncb.gwh": {
     "contact": {
@@ -16170,6 +16372,7 @@
     "mappings": {
       "aberowl": "COB",
       "biodivportal": "COB",
+      "biolink.resource": "COB",
       "bioportal": "COB",
       "obofoundry": "cob",
       "ols": "cob",
@@ -19337,7 +19540,7 @@
       "orcid": "0000-0003-4423-4370"
     },
     "description": "An ontology that enables the metadata properties of the DataCite Metadata Schema Specification (i.e., a list of metadata properties for the accurate and consistent identification of a resource for citation and retrieval purposes) to be described in RDF.",
-    "download_owl": "http://aber-owl.net/media/ontologies/DATACITE/1/datacite.owl",
+    "download_owl": "https://sparontologies.github.io/datacite/current/datacite.ttl",
     "example": "AgentIdentifierScheme",
     "homepage": "http://www.sparontologies.net/ontologies/datacite",
     "keywords": [
@@ -27307,7 +27510,7 @@
       "prefixcommons": "eggnog",
       "uniprot.resource": "DB-0152"
     },
-    "name": "eggNOG",
+    "name": "Evolutionary genealogy of genes: Non-supervised Orthologous Groups",
     "owners": [
       {
         "name": "EMBL, Heidelberg",
@@ -34521,7 +34724,7 @@
       "ncbi.resource": "GABI",
       "prefixcommons": "gabi"
     },
-    "name": "GABI",
+    "name": "Genome Analysis of Plant Biological Systems Primary Database",
     "owners": [
       {
         "name": "Max Planck Institute of Molecular Plant Physiology, Berlin",
@@ -45254,6 +45457,7 @@
       "structural biology"
     ],
     "license": "CC-BY-4.0",
+    "logo": "https://api.fairsharing.org/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBc2tLIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--0c161a7ce7d24b372614c219132e8904b22a1da1/IDPO_logo_whiteBG.png?disposition=inline",
     "mappings": {
       "bioportal": "IDPO",
       "fairsharing": "FAIRsharing.bc973b",
@@ -48128,6 +48332,27 @@
     "name": "IoT-lite Ontology",
     "preferred_prefix": "iotlite",
     "uri_format": "http://purl.oclc.org/NET/UNIS/fiware/iot-lite#$1"
+  },
+  "ipfs": {
+    "contributor": {
+      "email": "cthoyt@gmail.com",
+      "github": "cthoyt",
+      "name": "Charles Tapley Hoyt",
+      "orcid": "0000-0003-4423-4370"
+    },
+    "description": "A content-based hash for content in the Interplanetary Filesystem",
+    "example": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+    "homepage": "https://ipfs.io",
+    "keywords": [
+      "filesystem",
+      "hash"
+    ],
+    "name": "Interplanetary Filesystem",
+    "preferred_prefix": "ipfs",
+    "references": [
+      "https://events.gwdg.de/event/1337/contributions/5297/"
+    ],
+    "uri_format": "https://ipfs.io/ipfs/$1"
   },
   "ipi": {
     "deprecated": true,
@@ -59526,7 +59751,7 @@
     "preferred_prefix": "MOLSIM",
     "repository": "https://github.com/CPCLab/molsim-ontology",
     "uri_format": "http://purl.obolibrary.org/obo/MOLSIM_$1",
-    "version": "2026-11-27"
+    "version": "2026-12-04"
   },
   "mona": {
     "description": "identifier for spectra in the MassBank of North America database",
@@ -71321,7 +71546,7 @@
     "rdf_uri_format": "http://purl.obolibrary.org/obo/PBPKO_$1",
     "repository": "https://github.com/InSilicoVida-Research-Lab/pbpko",
     "uri_format": "http://purl.obolibrary.org/obo/PBPKO_$1",
-    "version": "2026-07-15"
+    "version": "2026-12-02"
   },
   "pcl": {
     "contact": {
@@ -76736,8 +76961,7 @@
       }
     ],
     "rdf_uri_format": "http://purl.obolibrary.org/obo/PROPREO_$1",
-    "uri_format": "http://purl.obolibrary.org/obo/PROPREO_$1",
-    "version": "1.1"
+    "uri_format": "http://purl.obolibrary.org/obo/PROPREO_$1"
   },
   "pror": {
     "contact": {
@@ -78798,7 +79022,7 @@
     "mappings": {
       "miriam": "pypi"
     },
-    "name": "PyPI",
+    "name": "Python Package Index",
     "pattern": "^[a-zA-Z_][a-zA-Z0-9\\-_]+$",
     "preferred_prefix": "pypi",
     "uri_format": "https://pypi.org/project/$1"
@@ -105921,7 +106145,7 @@
       "ncbi.resource": "WorfDB",
       "prefixcommons": "worfdb"
     },
-    "name": "Worfdb",
+    "name": "Worm ORFeome DataBase",
     "owners": [
       {
         "name": "Center for Cancer Systems Biology, Harvard Medical School, Massachusetts",
@@ -108886,7 +109110,7 @@
     "mappings": {
       "miriam": "xfid"
     },
-    "name": "xfid",
+    "name": "XframeworkID",
     "pattern": "^XF[A-Z0-9]{8}$",
     "preferred_prefix": "xfid",
     "uri_format": "https://xframework.id/$1"
@@ -109211,7 +109435,7 @@
       "miriam": "yeastintron",
       "n2t": "yeastintron"
     },
-    "name": "Yeast Intron Database v4.3",
+    "name": "YEast Intron Database",
     "owners": [
       {
         "name": "University of California, Santa Cruz",
@@ -109299,6 +109523,11 @@
     "uri_format": "http://www.yeastract.com/view.php?existing=locus&orfname=$1"
   },
   "yetfasco": {
+    "contact": {
+      "github": "Carldeboer",
+      "name": "Carl G. de Boer",
+      "orcid": "0000-0001-8935-5921"
+    },
     "description": "The Yeast Transcription Factor Specificity Compendium (YeTFasCO) is a database of transcription factor specificities for the yeast Saccharomyces cerevisiae in Position Frequency Matrix (PFM) or Position Weight Matrix (PWM) formats.",
     "example": "YOR172W_571.0",
     "homepage": "http://yetfasco.ccbr.utoronto.ca/",
@@ -109307,9 +109536,18 @@
       "miriam": "yetfasco",
       "n2t": "yetfasco"
     },
-    "name": "YeTFasCo",
+    "name": "Yeast Transcription Factor Specificity Compendium",
     "pattern": "^\\w+\\_\\d+(\\.\\d+)?$",
     "preferred_prefix": "yetfasco",
+    "publications": [
+      {
+        "doi": "10.1093/nar/gkr993",
+        "pmc": "PMC3245003",
+        "pubmed": "22102575",
+        "title": "YeTFaSCo: a database of evaluated yeast transcription factor sequence specificities",
+        "year": 2011
+      }
+    ],
     "uri_format": "http://yetfasco.ccbr.utoronto.ca/showPFM.php?mot=$1"
   },
   "ygob": {

@@ -5648,7 +5648,7 @@
       },
       "name": "Ascomycete Phenotype Ontology",
       "prefix": "APO",
-      "version": "2026-10-30"
+      "version": "2026-11-30"
     },
     "contributor_extras": [
       {
@@ -10608,7 +10608,7 @@
       "description": "The Biological and Environmental Research Variable Ontology (BERVO) is a model of the experimental variables, conditions, and concepts used in the study of environmental research, including studies in earth science, plant science, and geochemistry. , None, \"An ontology of variables for earth system simulation, partially derived from the EcoSIM framework.\"",
       "name": "The Biological and Environmental Research Variable Ontology",
       "prefix": "BERVO",
-      "version": "2026-10-16"
+      "version": "2026-12-02"
     },
     "contributor": {
       "email": "cthoyt@gmail.com",
@@ -13532,20 +13532,8 @@
       "uri_format": "http://identifiers.org/biomodels.teddy/$1"
     },
     "bioportal": {
-      "contact": {
-        "email": "biomodels-net-support@lists.sf.net",
-        "name": "BioModels.net team"
-      },
-      "description": "The TErminology for the Description of DYnamics (TEDDY) project aims to provide an ontology for dynamical behaviours, observable dynamical phenomena, and control elements of bio-models and biological systems in Systems Biology and Synthetic Biology.",
-      "homepage": "http://teddyontology.sourceforge.net/",
       "name": "Terminology for the Description of Dynamics",
-      "prefix": "TEDDY",
-      "publications": [
-        {
-          "url": "http://www.nature.com/msb/journal/v7/n1/full/msb201177.html"
-        }
-      ],
-      "version": "rel-2014-04-24 (inferred)"
+      "prefix": "TEDDY"
     },
     "contact": {
       "email": "mhucka@caltech.edu",
@@ -22580,7 +22568,7 @@
       "name": "Chemical Entities of Biological Interest Ontology",
       "prefix": "CHEBI",
       "repository": "https://github.com/ebi-chebi/ChEBI",
-      "version": "257"
+      "version": "258"
     },
     "cellosaurus.resource": {
       "description": "Chemistry resources",
@@ -28503,8 +28491,29 @@
     "uri_format": "https://cmecscatalog.org/cmecs/classification/unit/$1.html"
   },
   "cmeo": {
+    "bioportal": {
+      "contact": {
+        "email": "komalsyeda29@gmail.com",
+        "name": "Komal Gilani"
+      },
+      "description": "CMEO (Clinical Metadata Exploration Ontology) is a semantic model for representing and querying clinical cohort study metadata to support cross-study discovery and metadata-driven harmonization., CMEO (Clinical Metadata Exploration Ontology) is an ontology for representing and querying study- and variable-level metadata from clinical cohort studies in a consistent, machine-interpretable way. CMEO models the semantics of data elements (variables) and their key metadata needed for cross-cohort discovery and harmonization - such as human-readable labels/definitions, domain/type information (e.g., condition, measurement, medication), permissible categorical values, units, visit/timepoint context, derivation/provenance (e.g., computed variables), and basic descriptive statistics. It is designed to support metadata-driven tasks including cohort cataloguing, feasibility assessment, study retrieval, and identification of compatible variables across studies - without requiring access to patient-level data. CMEO is intended to interoperate with controlled vocabularies and common clinical terminologies by linking data elements and value sets to external concept identifiers (e.g., OMOP concept IDs, SNOMED CT, LOINC, RxNorm/ATC, UCUM) while remaining model-agnostic (i.e., not tied to a single CDM)., and identification of compatible variables across studies - without requiring access to patient-level data.\n\nCMEO is intended to interoperate with controlled vocabularies and common clinical terminologies by linking data elements and value sets to external concept identifiers (e.g.",
+      "homepage": "https://komi786.github.io/cmeo/",
+      "license": {
+        "name": "CC-BY-4.0"
+      },
+      "name": "Clinical Metadata Exploration Ontology",
+      "prefix": "CMEO",
+      "publications": [
+        {
+          "doi": "10.1186/s12911-025-03272-5"
+        }
+      ],
+      "repository": "https://github.com/komi786/cmeo",
+      "version": "2026-12-04"
+    },
     "example": "0000009",
     "mappings": {
+      "bioportal": "CMEO",
       "obofoundry": "cmeo",
       "ols": "cmeo",
       "ontobee": "CMEO"
@@ -28636,7 +28645,7 @@
           "url": "http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3361058/"
         }
       ],
-      "version": "2026-11-14"
+      "version": "2026-11-28"
     },
     "example": "0001350",
     "fairsharing": {
@@ -31591,6 +31600,10 @@
       "repository": "https://github.com/OBOFoundry/COB/",
       "version": "2025-12-15"
     },
+    "biolink.resource": {
+      "prefix": "COB",
+      "uri_format": "http://purl.obolibrary.org/obo/COB_$1"
+    },
     "bioportal": {
       "contact": {
         "email": "bpeters@lji.org",
@@ -31611,6 +31624,7 @@
     "mappings": {
       "aberowl": "COB",
       "biodivportal": "COB",
+      "biolink.resource": "COB",
       "bioportal": "COB",
       "obofoundry": "cob",
       "ols": "cob",
@@ -36213,18 +36227,8 @@
       "uri_format": "http://purl.obolibrary.org/obo/CTENO_$1"
     },
     "bioportal": {
-      "contact": {
-        "email": "cjmungall@lbl.gov",
-        "name": "Chris Mungall"
-      },
-      "description": "An anatomical and developmental ontology for ctenophores (Comb Jellies), An ontology for respresenting spatial concepts, anatomical axes, gradients, regions, planes, sides and surfaces. These concepts can be used at multiple biological scales and in a diversity of taxa, including plants, animals and fungi. The BSPO is used to provide a source of anatomical location descriptors for logically defining anatomical entity classes in anatomy ontologies.",
-      "homepage": "https://github.com/obophenotype/ctenophore-ontology",
-      "license": {
-        "name": "CC-BY-3.0"
-      },
       "name": "Ctenophore Ontology",
-      "prefix": "CTENO",
-      "version": "2023-05-27"
+      "prefix": "CTENO"
     },
     "download_obo": "https://raw.githubusercontent.com/obophenotype/ctenophore-ontology/master/cteno.obo",
     "example": "0000047",
@@ -37307,12 +37311,16 @@
       "version": "1.3.1"
     },
     "bartoc": {
-      "description": "The DataCite Ontology is an ontology written in OWL 2 DL to enable the metadata properties of the [DataCite Metadata Kernel Specification version 3.1](https://www.datacite.org/sites/default/files/document/DataCite-MetadataSchema_V31_Final_8-24-2015_0.pdf) to be described in RDF. This version of the DataCite Ontology has been completely revised and significantly expanded to permit accurate mapping of this new version of the DataCite Metadata Kernel Specification to RDF.",
+      "description": "An OWL model of DataCite concepts, maintained indepedently from datacite.org as part of SPAR Ontologies.",
       "homepage": "http://purl.org/spar/datacite",
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
       "name": "The DataCite Ontology",
       "prefix": "17907",
       "short_names": [
-        "datacite"
+        "DataCite"
       ],
       "uri_format": "http://purl.org/spar/datacite/$1"
     },
@@ -40680,15 +40688,6 @@
       "uri_format": "http://purl.obolibrary.org/obo/DDPHENO_$1"
     },
     "bioportal": {
-      "contact": {
-        "email": "pfey@northwestern.edu",
-        "name": "Petra Fey"
-      },
-      "description": "A structured controlled vocabulary of phenotypes of the slime-mould Dictyostelium discoideum.",
-      "homepage": "http://dictybase.org/",
-      "license": {
-        "name": "CC0-1.0"
-      },
       "name": "Dictyostelium Discoideum Phenotype Ontology",
       "prefix": "DDPHENO"
     },
@@ -44371,7 +44370,7 @@
           "url": "https://disease-ontology.org/community/publications"
         }
       ],
-      "version": "2026-10-29"
+      "version": "2026-11-30"
     },
     "download_json": "http://purl.obolibrary.org/obo/doid.json",
     "download_obo": "https://github.com/DiseaseOntology/HumanDiseaseOntology/raw/main/src/ontology/doid.obo",
@@ -46201,18 +46200,8 @@
       "uri_format": "http://purl.obolibrary.org/obo/DRON_$1"
     },
     "bioportal": {
-      "contact": {
-        "email": "hoganwr@gmail.com",
-        "name": "William Hogan"
-      },
-      "description": "We built this ontology primarily to support comparative effectiveness researchers studying claims data. They need to be able to query U.S. National Drug Codes (NDCs) by ingredient, mechanism of action (beta-adrenergic blockade), physiological effect (diuresis), and therapeutic intent (anti-hypertensive).",
-      "homepage": "https://github.com/ufbmi/dron",
-      "license": {
-        "name": "CC-BY-3.0"
-      },
       "name": "The Drug Ontology",
-      "prefix": "DRON",
-      "version": "2026-09-19"
+      "prefix": "DRON"
     },
     "download_json": "http://purl.obolibrary.org/obo/dron.json",
     "download_obo": "http://purl.obolibrary.org/obo/dron.obo",
@@ -72649,11 +72638,8 @@
       "uri_format": "http://purl.obolibrary.org/obo/GO_$1"
     },
     "bioportal": {
-      "description": "Provides structured controlled vocabularies for the annotation of gene products with respect to their molecular function, cellular component, and biological role. The Gene Ontology consists of three Vocabularies.",
-      "homepage": "http://www.geneontology.org",
       "name": "Gene Ontology",
-      "prefix": "GO",
-      "version": "2026-07-26"
+      "prefix": "GO"
     },
     "contributor_extras": [
       {
@@ -85878,12 +85864,12 @@
     "example": "0000002",
     "fairsharing": {
       "contact": {
-        "email": "f.quaglia@ibiom.cnr.it",
-        "name": "Federica Quaglia",
-        "orcid": "0000-0002-0341-4888"
+        "email": "ximena.castro@unipd.it",
+        "name": "Ximena Aixa Castro Naser",
+        "orcid": "0000-0002-9211-1255"
       },
       "description": "The Intrinsically Disordered Proteins Ontology (IDPO) describes the structural aspects of experimentally validated intrinsically disordered proteins (IDPs), intrinsically disordered regions (IDRs), and functions directly associated with protein disordered states.",
-      "homepage": "https://www.disprot.org/ontology",
+      "homepage": "https://github.com/BioComputingUP/idpo",
       "keywords": [
         "Structural Biology",
         "Proteomics",
@@ -85893,6 +85879,7 @@
         "name": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "logo": "https://api.fairsharing.org/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBc2tLIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--0c161a7ce7d24b372614c219132e8904b22a1da1/IDPO_logo_whiteBG.png?disposition=inline",
       "name": "Intrinsically Disordered Proteins Ontology",
       "prefix": "FAIRsharing.bc973b",
       "publications": [
@@ -112111,7 +112098,7 @@
       },
       "name": "Molecular Simulation Ontology",
       "prefix": "MOLSIM",
-      "version": "2026-11-27"
+      "version": "2026-12-04"
     },
     "contact": {
       "email": "f.musyaffa@fz-juelich.de",
@@ -112226,7 +112213,7 @@
           "url": "https://mondo.monarchinitiative.org/pages/resources/"
         }
       ],
-      "version": "2026-10-06"
+      "version": "2026-12-01"
     },
     "download_obo": "http://purl.obolibrary.org/obo/mondo.obo",
     "example": "0000001",
@@ -113719,7 +113706,7 @@
           "url": "http://database.oxfordjournals.org/content/2013/bat009.long"
         }
       ],
-      "version": "4.2.18"
+      "version": "4.2.21"
     },
     "example": "1000560",
     "license": "CC-BY-3.0",
@@ -117839,7 +117826,7 @@
       },
       "name": "National Cancer Institute Thesaurus",
       "prefix": "NCIT",
-      "version": "26.10d"
+      "version": "26.11e"
     },
     "cellosaurus.resource": {
       "description": "Medical resources",
@@ -134977,7 +134964,7 @@
       },
       "name": "Physiologically-Based Pharmacokinetic ontology",
       "prefix": "PBPKO",
-      "version": "2026-07-15"
+      "version": "2026-12-02"
     },
     "example": "10008",
     "license": "CC-BY-3.0",
@@ -146086,20 +146073,8 @@
       "uri_format": "http://purl.obolibrary.org/obo/PROPREO_$1"
     },
     "bioportal": {
-      "contact": {
-        "email": "satyasahoo@ieee.org",
-        "name": "Satya S. Sahoo"
-      },
-      "description": "A comprehensive proteomics data and process provenance ontology.",
-      "homepage": "http://knoesis.wright.edu/research/semsci/application_domain/sem_life_sci/glycomics/resources/ontologies/propreo/",
       "name": "Proteomics Data and Process Provenance Ontology",
-      "prefix": "PROPREO",
-      "publications": [
-        {
-          "url": "http://knoesis.wright.edu/research/semsci/application_domain/sem_life_sci/glycomics/resources/ontologies/propreo/"
-        }
-      ],
-      "version": "1.1"
+      "prefix": "PROPREO"
     },
     "contact": {
       "email": "satyasahoo@ieee.org",
@@ -192301,7 +192276,7 @@
       },
       "name": "Vaccine Ontology",
       "prefix": "VO",
-      "version": "2026-11-23"
+      "version": "2026-11-30"
     },
     "example": "0000093",
     "fairsharing": {

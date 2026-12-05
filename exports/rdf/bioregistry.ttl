@@ -576,6 +576,11 @@
 @prefix cls: <https://cytion.com/search?q=> .
 @prefix cmc.umg: <https://cmc.umg.eu/cellmodel/cell-line/view?tab=internal&line=> .
 @prefix cmpo: <http://www.ebi.ac.uk/cmpo/CMPO_> .
+@prefix cms.bfd.codesystem: <https://bluebutton.cms.gov/resources/codesystem/> .
+@prefix cms.bfd.identifier: <https://bluebutton.cms.gov/resources/identifier/> .
+@prefix cms.ccw: <https://bluebutton.cms.gov/resources/variables/> .
+@prefix cms.fiss: <https://bluebutton.cms.gov/resources/variables/fiss/> .
+@prefix cms.mcs: <https://bluebutton.cms.gov/resources/variables/mcs/> .
 @prefix cnt: <http://www.w3.org/2011/content#> .
 @prefix co: <http://purl.org/co/> .
 @prefix coconut: <https://coconut.naturalproducts.net/compound/coconut_id/> .
@@ -1152,7 +1157,6 @@
 @prefix idog: <https://ngdc.cncb.ac.cn/idog/breed/getBreedDetail.action?breedId=> .
 @prefix idoo: <http://registry.api.hq.identifiers.org/semanticApi/getRegistryOntology#> .
 @prefix idot: <http://identifiers.org/idot/> .
-@prefix idpo: <https://www.disprot.org/idpo/IDPO:> .
 @prefix idr: <https://idr.openmicroscopy.org/search/?query=Name:idr> .
 @prefix iedb.assay: <https://www.iedb.org/assay/> .
 @prefix iedb.epitope: <https://www.iedb.org/epitope/> .
@@ -1205,6 +1209,7 @@
 @prefix iofcore: <https://spec.industrialontologies.org/ontology/> .
 @prefix ioio: <http://purl.obolibrary.org/obo/IOIO_> .
 @prefix iotlite: <http://purl.oclc.org/NET/UNIS/fiware/iot-lite#> .
+@prefix ipfs: <https://ipfs.io/ipfs/> .
 @prefix ipni.author: <https://www.ipni.org/a/> .
 @prefix ipni.publication: <https://www.ipni.org/p/> .
 @prefix ird.segment: <http://www.fludb.org/brc/fluSegmentDetails.do?ncbiGenomicAccession=> .
@@ -6770,7 +6775,7 @@ bioregistry:biogrid.interaction a sh:PrefixDeclaration,
 
 bioregistry:biokc a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
-    rdfs:label "BioKC" ;
+    rdfs:label "Biological Knowledge Curation fact" ;
     dcterms:description "BioKC (Biological Knowledge Curation), is a web-based collaborative platform for the curation and annotation of biomedical knowledge following the standard data model from Systems Biology Markup Language (SBML)."^^xsd:string ;
     dcterms:isPartOf bioregistry:bioregistry ;
     skos:exactMatch miriam:biokc ;
@@ -9380,6 +9385,121 @@ bioregistry:cmf a sh:PrefixDeclaration,
     foaf:homepage "https://code.google.com/p/craniomaxillofacial-ontology/"^^xsd:anyURI ;
     bioregistry.schema:0000006 "http://purl.obolibrary.org/obo/CMF_$1"^^xsd:string ;
     bioregistry.schema:0000012 true .
+
+bioregistry:cms.bfd.codesystem a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "CMS Beneficiary FHIR Data Code System" ;
+    dcterms:contributor orcid:0000-0001-9439-5346 ;
+    dcterms:description "Code systems related to claims defined in the Centers for Medicare and Medicaid Services (CMS) Beneficiary FHIR Data (BFD) server. These code systems are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website."^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:maintainer [ rdfs:label "James Fagan" ;
+            foaf:mbox "jimmyfagan@navapbc.com" ] ;
+    dcat:keyword "claims",
+        "fhir",
+        "health insurance",
+        "medicare" ;
+    sh:namespace "https://bluebutton.cms.gov/resources/codesystem/"^^xsd:anyURI ;
+    sh:prefix "cms.bfd.codesystem" ;
+    foaf:homepage "https://github.com/CMSgov/beneficiary-fhir-data"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "eob-type"^^xsd:string ;
+    bioregistry.schema:0000006 "https://bluebutton.cms.gov/resources/codesystem/$1"^^xsd:string ;
+    bioregistry.schema:0000008 "^[a-z]+(-[a-z]+)*$"^^xsd:string ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000021 orcid:0000-0003-4423-4370 ;
+    bioregistry.schema:0000026 ror:02g02rq35 ;
+    bioregistry.schema:0000027 cms.bfd.codesystem:eob-type .
+
+bioregistry:cms.bfd.identifier a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "CMS Beneficiary FHIR Data Identifier System" ;
+    dcterms:contributor orcid:0000-0001-9439-5346 ;
+    dcterms:description "Identifier systems related to claims and beneficiaries defined in the Centers for Medicare and Medicaid Services (CMS) Beneficiary FHIR Data (BFD) server. These identifier systems are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website."^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:maintainer [ rdfs:label "James Fagan" ;
+            foaf:mbox "jimmyfagan@navapbc.com" ] ;
+    dcat:keyword "claims",
+        "fhir",
+        "health insurance",
+        "medicare" ;
+    sh:namespace "https://bluebutton.cms.gov/resources/identifier/"^^xsd:anyURI ;
+    sh:prefix "cms.bfd.identifier" ;
+    foaf:homepage "https://github.com/CMSgov/beneficiary-fhir-data"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "mbi-hash"^^xsd:string ;
+    bioregistry.schema:0000006 "https://bluebutton.cms.gov/resources/identifier/$1"^^xsd:string ;
+    bioregistry.schema:0000008 "^[a-z]+(-[a-z]+)*$"^^xsd:string ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000021 orcid:0000-0003-4423-4370 ;
+    bioregistry.schema:0000026 ror:02g02rq35 ;
+    bioregistry.schema:0000027 cms.bfd.identifier:mbi-hash .
+
+bioregistry:cms.ccw a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "CMS Chronic Conditions Data Warehouse Variable" ;
+    dcterms:contributor orcid:0000-0001-9439-5346 ;
+    dcterms:description "Variables related to claims and enrollment defined in the Centers for Medicare and Medicaid Services (CMS) Chronic Conditions Data Warehouse (CCW). These variables are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website."^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:maintainer [ rdfs:label "James Fagan" ;
+            foaf:mbox "jimmyfagan@navapbc.com" ] ;
+    dcat:keyword "claims",
+        "fhir",
+        "health insurance",
+        "medicare" ;
+    sh:namespace "https://bluebutton.cms.gov/resources/variables/"^^xsd:anyURI ;
+    sh:prefix "cms.ccw" ;
+    foaf:homepage "https://www2.ccwdata.org"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "line_prvdr_pmt_amt"^^xsd:string ;
+    bioregistry.schema:0000006 "https://bluebutton.cms.gov/resources/variables/$1"^^xsd:string ;
+    bioregistry.schema:0000008 "^[a-z][a-z0-9_]*$"^^xsd:string ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000021 orcid:0000-0003-4423-4370 ;
+    bioregistry.schema:0000026 ror:02g02rq35 ;
+    bioregistry.schema:0000027 cms.ccw:line_prvdr_pmt_amt .
+
+bioregistry:cms.fiss a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "CMS Fiscal Intermediary Shared System Variable" ;
+    dcterms:contributor orcid:0000-0001-9439-5346 ;
+    dcterms:description "Variables related to Medicare Part A claims defined in the Centers for Medicare and Medicaid Services (CMS) Fiscal Intermediary Shared System (FISS). These variables are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website."^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:maintainer [ rdfs:label "James Fagan" ;
+            foaf:mbox "jimmyfagan@navapbc.com" ] ;
+    dcat:keyword "claims",
+        "fhir",
+        "health insurance",
+        "medicare" ;
+    sh:namespace "https://bluebutton.cms.gov/resources/variables/fiss/"^^xsd:anyURI ;
+    sh:prefix "cms.fiss" ;
+    foaf:homepage "https://security.cms.gov/pia/fiscal-intermediary-shared-system"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "dcn"^^xsd:string ;
+    bioregistry.schema:0000006 "https://bluebutton.cms.gov/resources/variables/fiss/$1"^^xsd:string ;
+    bioregistry.schema:0000008 "^[a-z][a-z0-9_-]*$"^^xsd:string ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000021 orcid:0000-0003-4423-4370 ;
+    bioregistry.schema:0000026 ror:02g02rq35 ;
+    bioregistry.schema:0000027 cms.fiss:dcn .
+
+bioregistry:cms.mcs a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "CMS Multi-Carrier System Variable" ;
+    dcterms:contributor orcid:0000-0001-9439-5346 ;
+    dcterms:description "Variables related to Medicare Part B claims defined in the Centers for Medicare and Medicaid Services (CMS) Multi-Carrier System (MCS). These variables are used in the FHIR resources returned by CMS APIs, and can be resolved on the CMS Blue Button API's website."^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:maintainer [ rdfs:label "James Fagan" ;
+            foaf:mbox "jimmyfagan@navapbc.com" ] ;
+    dcat:keyword "claims",
+        "fhir",
+        "health insurance",
+        "medicare" ;
+    sh:namespace "https://bluebutton.cms.gov/resources/variables/mcs/"^^xsd:anyURI ;
+    sh:prefix "cms.mcs" ;
+    foaf:homepage "https://security.cms.gov/pia/medicare-part-b-shared-system-claims-processing-maintenance"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "bene-sex"^^xsd:string ;
+    bioregistry.schema:0000006 "https://bluebutton.cms.gov/resources/variables/mcs/$1"^^xsd:string ;
+    bioregistry.schema:0000008 "^[a-z][a-z0-9_-]*$"^^xsd:string ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000021 orcid:0000-0003-4423-4370 ;
+    bioregistry.schema:0000026 ror:02g02rq35 ;
+    bioregistry.schema:0000027 cms.mcs:bene-sex .
 
 bioregistry:cncb.gwh a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
@@ -14345,7 +14465,7 @@ bioregistry:ega a sh:PrefixDeclaration,
 
 bioregistry:eggnog a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
-    rdfs:label "eggNOG" ;
+    rdfs:label "Evolutionary genealogy of genes: Non-supervised Orthologous Groups" ;
     dcterms:description "eggNOG (evolutionary genealogy of genes: Non-supervised Orthologous Groups) is a database of orthologous groups of genes. The orthologous groups are annotated with functional description lines (derived by identifying a common denominator for the genes based on their various annotations), with functional categories (i.e derived from the original COG/KOG categories)."^^xsd:string ;
     dcterms:isPartOf bioregistry:bioregistry ;
     doap:maintainer orcid:0000-0003-4195-5025 ;
@@ -16389,6 +16509,7 @@ bioregistry:fpbase a sh:PrefixDeclaration,
     dcterms:isPartOf bioregistry:bioregistry ;
     doap:GitRepository "https://github.com/tlambert03/FPbase"^^xsd:anyURI ;
     doap:maintainer orcid:0000-0002-2409-0181 ;
+    skos:exactMatch cellosaurus.resource:FPbase ;
     dcat:keyword "database",
         "fluorescent proteins" ;
     sh:namespace "https://www.fpbase.org/protein/"^^xsd:anyURI ;
@@ -16755,7 +16876,7 @@ bioregistry:ga4ghdos a sh:PrefixDeclaration,
 
 bioregistry:gabi a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
-    rdfs:label "GABI" ;
+    rdfs:label "Genome Analysis of Plant Biological Systems Primary Database" ;
     dcterms:description "GabiPD (Genome Analysis of Plant Biological Systems Primary Database) constitutes a repository for a wide array of heterogeneous data from high-throughput experiments in several plant species. These data (i.e. genomics, transcriptomics, proteomics and metabolomics), originating from different model or crop species, can be accessed through a central gene 'Green Card'."^^xsd:string ;
     dcterms:isPartOf bioregistry:bioregistry ;
     doap:maintainer orcid:0000-0001-9900-9133 ;
@@ -16893,6 +17014,7 @@ bioregistry:gear a sh:PrefixDeclaration,
     dcterms:isPartOf bioregistry:bioregistry ;
     doap:GitRepository "https://github.com/IGS/gEAR"^^xsd:anyURI ;
     doap:maintainer orcid:0000-0002-5705-5710 ;
+    skos:exactMatch miriam:gear ;
     sh:namespace "https://umgear.org/p?id="^^xsd:anyURI ;
     sh:prefix "gear" ;
     foaf:homepage "https://umgear.org"^^xsd:anyURI ;
@@ -18426,10 +18548,10 @@ bioregistry:grddl a sh:PrefixDeclaration,
     dcterms:contributor orcid:0000-0003-4423-4370 ;
     dcterms:description "GRDDL is a mechanism for Gleaning Resource Descriptions from Dialects of Languages. It is a technique for obtaining RDF data from XML documents and in particular XHTML pages. Authors may explicitly associate documents with transformation algorithms, typically represented in XSLT, using a link element in the head of the document. Alternatively, the information needed to obtain the transformation may be held in an associated metadata profile document or namespace document. Clients reading the document can follow links across the Web using techniques described in the GRDDL specification to discover the appropriate transformations. This document uses a number of examples from the GRDDL Use Cases document to illustrate, in detail, the techniques GRDDL provides for associating documents with appropriate instructions for extracting any embedded data. (from homepage)"^^xsd:string ;
     dcterms:isPartOf bioregistry:bioregistry ;
-    doap:maintainer [ rdfs:label "Ian Davis" ;
-            foaf:mbox "nospam@iandavis.com" ],
-        [ rdfs:label "Harry Halpin" ;
-            foaf:mbox "hhalpin@ibiblio.org" ] ;
+    doap:maintainer [ rdfs:label "Harry Halpin" ;
+            foaf:mbox "hhalpin@ibiblio.org" ],
+        [ rdfs:label "Ian Davis" ;
+            foaf:mbox "nospam@iandavis.com" ] ;
     skos:exactMatch lov:grddl,
         zazuko:grddl ;
     dcat:keyword "vocabularies" ;
@@ -20489,32 +20611,6 @@ bioregistry:idoo a sh:PrefixDeclaration,
     bioregistry.schema:0000026 ror:02catss52 ;
     bioregistry.schema:0000027 idoo:DataCollection .
 
-bioregistry:idpo a sh:PrefixDeclaration,
-        bioregistry.schema:0000001 ;
-    rdfs:label "Intrinsically Disordered Proteins Ontology" ;
-    dcterms:contributor orcid:0000-0002-9211-1255,
-        orcid:0000-0003-4423-4370 ;
-    dcterms:description "IDPO defines concepts and relationships that describe the structural states, dynamic transitions, and functional roles of intrinsically disordered proteins (IDPs) and regions (IDRs). Its terms and definitions are grounded in the terminology used by the IDP research community and derived from scientific literature in the field."^^xsd:string ;
-    dcterms:isPartOf bioregistry:bioregistry ;
-    doap:GitRepository "https://github.com/BioComputingUP/idpo"^^xsd:anyURI ;
-    doap:maintainer orcid:0000-0002-9211-1255 ;
-    skos:exactMatch fairsharing:FAIRsharing.bc973b ;
-    dcat:keyword "protein analysis",
-        "protein structure",
-        "proteins",
-        "proteomics",
-        "structural biochemistry",
-        "structural bioinformatics",
-        "structural biology" ;
-    sh:namespace "https://www.disprot.org/idpo/IDPO:"^^xsd:anyURI ;
-    sh:prefix "idpo" ;
-    foaf:homepage "https://www.disprot.org/ontology"^^xsd:anyURI ;
-    bioregistry.schema:0000005 "0000002"^^xsd:string ;
-    bioregistry.schema:0000006 "https://www.disprot.org/idpo/IDPO:$1"^^xsd:string ;
-    bioregistry.schema:0000008 "^\\d{7}$"^^xsd:string ;
-    bioregistry.schema:0000012 false ;
-    bioregistry.schema:0000027 idpo:0000002 .
-
 bioregistry:iedb.assay a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
     rdfs:label "Immune Epitope Database Assays" ;
@@ -21427,6 +21523,22 @@ bioregistry:ioio a sh:PrefixDeclaration,
     bioregistry.schema:0000010 "https://github.com/OpenLHS/IOIO/raw/refs/heads/main/IOIO.owl"^^xsd:anyURI ;
     bioregistry.schema:0000012 false ;
     bioregistry.schema:0000027 ioio:0000001 .
+
+bioregistry:ipfs a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "Interplanetary Filesystem" ;
+    dcterms:contributor orcid:0000-0003-4423-4370 ;
+    dcterms:description "A content-based hash for content in the Interplanetary Filesystem"^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    dcat:keyword "filesystem",
+        "hash" ;
+    sh:namespace "https://ipfs.io/ipfs/"^^xsd:anyURI ;
+    sh:prefix "ipfs" ;
+    foaf:homepage "https://ipfs.io"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi"^^xsd:string ;
+    bioregistry.schema:0000006 "https://ipfs.io/ipfs/$1"^^xsd:string ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000027 ipfs:bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi .
 
 bioregistry:ipi a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
@@ -40160,7 +40272,7 @@ bioregistry:wiktionary a sh:PrefixDeclaration,
 
 bioregistry:worfdb a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
-    rdfs:label "Worfdb" ;
+    rdfs:label "Worm ORFeome DataBase" ;
     dcterms:description "WOrfDB (Worm ORFeome DataBase) contains data from the cloning of complete set of predicted protein-encoding Open Reading Frames (ORFs) of Caenorhabditis elegans. This collection describes experimentally defined transcript structures of unverified genes through RACE (Rapid Amplification of cDNA Ends)."^^xsd:string ;
     dcterms:isPartOf bioregistry:bioregistry ;
     skos:exactMatch biocontext:WORFDB,
@@ -41811,7 +41923,7 @@ bioregistry:wwf.ecoregion a sh:PrefixDeclaration,
 
 bioregistry:xfid a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
-    rdfs:label "xfid" ;
+    rdfs:label "XframeworkID" ;
     dcterms:description """XframeworkID (XFID) is an open registry of permanent, content-based identifiers for extra-financial disclosure documents associated with labelled bond issuances — green, social and sustainability bond frameworks, Second Party Opinions (SPOs), EU Green Bond Standard pre/post-issuance reviews and
 factsheets, impact and allocation reports, certifications, assurance reports, and academic research analysing labelled bonds. XFIDs are derived from a SHA-256 hash of the document's canonical content, so an identifier permanently and verifiably denotes one specific document version regardless of where
  the file is hosted — addressing the measured erosion of this disclosure class (23% of tracked documents are no longer accessible at their original URLs). The registry cross-references documents to issuers, bond ISINs, assessment providers and analysts, and is used for citation in academic research, investor due diligence and regulatory monitoring."""^^xsd:string ;
@@ -41963,7 +42075,7 @@ bioregistry:ydpm a sh:PrefixDeclaration,
 
 bioregistry:yeastintron a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
-    rdfs:label "Yeast Intron Database v4.3" ;
+    rdfs:label "YEast Intron Database" ;
     dcterms:description "The YEast Intron Database (version 4.3) contains information on the spliceosomal introns of the yeast Saccharomyces cerevisiae. It includes expression data that relates to the efficiency of splicing relative to other processes in strains of yeast lacking nonessential splicing factors. The data are displayed on each intron page. This is an updated version of the previous dataset, which can be accessed through [MIR:00000460]."^^xsd:string ;
     dcterms:isPartOf bioregistry:bioregistry ;
     skos:exactMatch biocontext:YEASTINTRON,
@@ -42010,9 +42122,10 @@ bioregistry:yeastract a sh:PrefixDeclaration,
 
 bioregistry:yetfasco a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
-    rdfs:label "YeTFasCo" ;
+    rdfs:label "Yeast Transcription Factor Specificity Compendium" ;
     dcterms:description "The Yeast Transcription Factor Specificity Compendium (YeTFasCO) is a database of transcription factor specificities for the yeast Saccharomyces cerevisiae in Position Frequency Matrix (PFM) or Position Weight Matrix (PWM) formats."^^xsd:string ;
     dcterms:isPartOf bioregistry:bioregistry ;
+    doap:maintainer orcid:0000-0001-8935-5921 ;
     skos:exactMatch biocontext:YETFASCO,
         n2t:yetfasco,
         miriam:yetfasco ;
@@ -42539,6 +42652,8 @@ orcid:0000-0001-8886-8311 rdfs:label "Ruili Huang" ;
 
 orcid:0000-0001-8921-9575 rdfs:label "Colin Groom" ;
     foaf:mbox "groom@ccdc.cam.ac.uk" .
+
+orcid:0000-0001-8935-5921 rdfs:label "Carl G. de Boer" .
 
 orcid:0000-0001-8941-3984 rdfs:label "Alayne Cuzick" ;
     foaf:mbox "alayne.cuzick@rothamsted.ac.uk" .
@@ -45881,6 +45996,8 @@ ontobee:IDO dcterms:isPartOf bioregistry:ontobee .
 
 ontobee:IDOMAL dcterms:isPartOf bioregistry:ontobee .
 
+ontobee:IDPO dcterms:isPartOf bioregistry:ontobee .
+
 ontobee:INO dcterms:isPartOf bioregistry:ontobee .
 
 ontobee:KISAO dcterms:isPartOf bioregistry:ontobee .
@@ -48265,6 +48382,8 @@ bioportal:IDO-COVID-19 dcterms:isPartOf bioregistry:bioportal .
 bioportal:IDODEN dcterms:isPartOf bioregistry:bioportal .
 
 bioportal:IDOMAL dcterms:isPartOf bioregistry:bioportal .
+
+bioportal:IDPO dcterms:isPartOf bioregistry:bioportal .
 
 bioportal:INBIO dcterms:isPartOf bioregistry:bioportal .
 
@@ -50675,6 +50794,8 @@ cellosaurus.resource:ENCODE dcterms:isPartOf bioregistry:cellosaurus.resource .
 cellosaurus.resource:ESTDAB dcterms:isPartOf bioregistry:cellosaurus.resource .
 
 cellosaurus.resource:FCS-free dcterms:isPartOf bioregistry:cellosaurus.resource .
+
+cellosaurus.resource:FPbase dcterms:isPartOf bioregistry:cellosaurus.resource .
 
 cellosaurus.resource:FlyBase_Cell_line dcterms:isPartOf bioregistry:cellosaurus.resource .
 
@@ -55814,7 +55935,7 @@ RESTful web services will be developed for the project to make the vocabulary re
     skos:exactMatch bartoc:49 ;
     sh:namespace "http://purl.org/heritagedata/schemes/mda_obj/concepts/"^^xsd:anyURI ;
     sh:prefix "fish.aoe" ;
-    foaf:homepage "https://heritagedata.org/live/schemes/mda_obj.html"^^xsd:anyURI ;
+    foaf:homepage "https://collectionstrust.org.uk/resource/archaeological-objects-thesaurus-fish/"^^xsd:anyURI ;
     bioregistry.schema:0000005 "95054"^^xsd:string ;
     bioregistry.schema:0000006 "http://purl.org/heritagedata/schemes/mda_obj/concepts/$1"^^xsd:string ;
     bioregistry.schema:0000012 false ;
@@ -60684,7 +60805,7 @@ bioregistry:pwo a sh:PrefixDeclaration,
 
 bioregistry:pypi a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
-    rdfs:label "PyPI" ;
+    rdfs:label "Python Package Index" ;
     dcterms:description "The Python Package Index (PyPI) is a repository for Python packages."^^xsd:string ;
     dcterms:isPartOf bioregistry:bioregistry ;
     skos:exactMatch miriam:pypi ;
@@ -72543,6 +72664,8 @@ miriam:gdc dcterms:isPartOf bioregistry:miriam .
 
 miriam:gdsc dcterms:isPartOf bioregistry:miriam .
 
+miriam:gear dcterms:isPartOf bioregistry:miriam .
+
 miriam:genatlas dcterms:isPartOf bioregistry:miriam .
 
 miriam:genecards dcterms:isPartOf bioregistry:miriam .
@@ -75228,6 +75351,8 @@ obofoundry:ico dcterms:isPartOf bioregistry:obofoundry .
 obofoundry:ido dcterms:isPartOf bioregistry:obofoundry .
 
 obofoundry:idomal dcterms:isPartOf bioregistry:obofoundry .
+
+obofoundry:idpo dcterms:isPartOf bioregistry:obofoundry .
 
 obofoundry:iev dcterms:isPartOf bioregistry:obofoundry .
 
@@ -81428,35 +81553,6 @@ bioregistry:clyh a sh:PrefixDeclaration,
         bioregistry:uberon ;
     bioregistry.schema:0000027 CLYH:1000100 .
 
-bioregistry:cob a sh:PrefixDeclaration,
-        bioregistry.schema:0000001 ;
-    rdfs:label "Core Ontology for Biology and Biomedicine" ;
-    dcterms:description "COB brings together key terms from a wide range of OBO projects to improve interoperability."^^xsd:string ;
-    dcterms:isPartOf bioregistry:bioregistry ;
-    doap:GitRepository "https://github.com/OBOFoundry/COB"^^xsd:anyURI ;
-    doap:maintainer orcid:0000-0002-8457-6693 ;
-    skos:exactMatch aberowl:COB,
-        ontobee:COB,
-        wikidata.property:Q113006456,
-        biodivportal:COB,
-        bioportal:COB,
-        tib.ts:cob,
-        ols:cob,
-        obofoundry:cob ;
-    dcat:keyword "dataplant",
-        "life sciences, biology",
-        "obo",
-        "ontology" ;
-    sh:namespace "http://purl.obolibrary.org/obo/COB_"^^xsd:anyURI ;
-    sh:prefix "COB" ;
-    foaf:homepage "https://obofoundry.org/COB/"^^xsd:anyURI ;
-    bioregistry.schema:0000005 "0000080"^^xsd:string ;
-    bioregistry.schema:0000006 "http://purl.obolibrary.org/obo/COB_$1"^^xsd:string ;
-    bioregistry.schema:0000008 "^\\d{7}$"^^xsd:string ;
-    bioregistry.schema:0000010 "http://purl.obolibrary.org/obo/cob.owl"^^xsd:anyURI ;
-    bioregistry.schema:0000012 false ;
-    bioregistry.schema:0000027 COB:0000080 .
-
 bioregistry:complexportal a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
     rdfs:label "Complex Portal" ;
@@ -83393,6 +83489,36 @@ bioregistry:bto a sh:PrefixDeclaration,
     bioregistry.schema:0000023 "BTO" ;
     bioregistry.schema:0000027 BTO:0000590 .
 
+bioregistry:cob a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "Core Ontology for Biology and Biomedicine" ;
+    dcterms:description "COB brings together key terms from a wide range of OBO projects to improve interoperability."^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:GitRepository "https://github.com/OBOFoundry/COB"^^xsd:anyURI ;
+    doap:maintainer orcid:0000-0002-8457-6693 ;
+    skos:exactMatch aberowl:COB,
+        ontobee:COB,
+        wikidata.property:Q113006456,
+        biodivportal:COB,
+        bioportal:COB,
+        tib.ts:cob,
+        ols:cob,
+        obofoundry:cob ;
+    dcat:keyword "dataplant",
+        "life sciences, biology",
+        "obo",
+        "ontology" ;
+    sh:namespace "http://purl.obolibrary.org/obo/COB_"^^xsd:anyURI ;
+    sh:prefix "COB" ;
+    foaf:homepage "https://obofoundry.org/COB/"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "0000080"^^xsd:string ;
+    bioregistry.schema:0000006 "http://purl.obolibrary.org/obo/COB_$1"^^xsd:string ;
+    bioregistry.schema:0000008 "^\\d{7}$"^^xsd:string ;
+    bioregistry.schema:0000010 "http://purl.obolibrary.org/obo/cob.owl"^^xsd:anyURI ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000018 bioregistry:idpo ;
+    bioregistry.schema:0000027 COB:0000080 .
+
 bioregistry:dbsnp a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
     rdfs:label "dbSNP" ;
@@ -83841,35 +83967,6 @@ bioregistry:nfdi.core a sh:PrefixDeclaration,
         ror:0387prb75 ;
     bioregistry.schema:0000027 nfdi.core:0000106 .
 
-bioregistry:omo a sh:PrefixDeclaration,
-        bioregistry.schema:0000001 ;
-    rdfs:label "OBO Metadata Ontology" ;
-    dcterms:description "An ontology specifies terms that are used to annotate ontology terms for all OBO ontologies. The ontology was developed as part of Information Artifact Ontology (IAO)."^^xsd:string ;
-    dcterms:isPartOf bioregistry:bioregistry ;
-    doap:GitRepository "https://github.com/information-artifact-ontology/ontology-metadata"^^xsd:anyURI ;
-    doap:maintainer orcid:0000-0002-6601-2165 ;
-    skos:exactMatch aberowl:OMO,
-        ontobee:OMO,
-        wikidata.property:Q113012675,
-        bioportal:OMO,
-        ols:omo,
-        obofoundry:omo ;
-    dcat:keyword "obo",
-        "ontology" ;
-    sh:namespace "http://purl.obolibrary.org/obo/OMO_"^^xsd:anyURI ;
-    sh:prefix "OMO" ;
-    foaf:homepage "https://github.com/information-artifact-ontology/ontology-metadata"^^xsd:anyURI ;
-    bioregistry.schema:0000005 "0003003"^^xsd:string ;
-    bioregistry.schema:0000006 "http://purl.obolibrary.org/obo/OMO_$1"^^xsd:string ;
-    bioregistry.schema:0000008 "^\\d{7}$"^^xsd:string ;
-    bioregistry.schema:0000010 "http://purl.obolibrary.org/obo/omo.owl"^^xsd:anyURI ;
-    bioregistry.schema:0000012 false ;
-    bioregistry.schema:0000018 bioregistry:cl,
-        bioregistry:fbbi,
-        bioregistry:pcl,
-        bioregistry:uberon ;
-    bioregistry.schema:0000027 OMO:0003003 .
-
 bioregistry:orpha a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
     rdfs:label "Orphanet" ;
@@ -84299,6 +84396,9 @@ ror:0060t0j89 a foaf:Organization ;
 ror:01fbde567 a foaf:Organization ;
     rdfs:label "Max Planck Institute of Molecular Plant Physiology, Potsdam" .
 
+ror:02g02rq35 a foaf:Organization ;
+    rdfs:label "Centers for Medicare and Medicaid Services" .
+
 ror:02wg9xc72 a foaf:Organization ;
     rdfs:label "Consortium of European Social Science Data Archives" .
 
@@ -84447,7 +84547,7 @@ bioregistry:datacite a sh:PrefixDeclaration,
     foaf:homepage "http://www.sparontologies.net/ontologies/datacite"^^xsd:anyURI ;
     bioregistry.schema:0000005 "AgentIdentifierScheme"^^xsd:string ;
     bioregistry.schema:0000006 "http://purl.org/spar/datacite/$1"^^xsd:string ;
-    bioregistry.schema:0000010 "http://aber-owl.net/media/ontologies/DATACITE/1/datacite.owl"^^xsd:anyURI ;
+    bioregistry.schema:0000010 "https://sparontologies.github.io/datacite/current/datacite.ttl"^^xsd:anyURI ;
     bioregistry.schema:0000012 false ;
     bioregistry.schema:0000027 DataCite:AgentIdentifierScheme .
 
@@ -84761,6 +84861,36 @@ bioregistry:om a sh:PrefixDeclaration,
     bioregistry.schema:0000010 "https://raw.githubusercontent.com/HajoRijgersberg/OM/master/om-2.0.rdf"^^xsd:anyURI ;
     bioregistry.schema:0000012 false ;
     bioregistry.schema:0000027 om:Dimension .
+
+bioregistry:omo a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "OBO Metadata Ontology" ;
+    dcterms:description "An ontology specifies terms that are used to annotate ontology terms for all OBO ontologies. The ontology was developed as part of Information Artifact Ontology (IAO)."^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:GitRepository "https://github.com/information-artifact-ontology/ontology-metadata"^^xsd:anyURI ;
+    doap:maintainer orcid:0000-0002-6601-2165 ;
+    skos:exactMatch aberowl:OMO,
+        ontobee:OMO,
+        wikidata.property:Q113012675,
+        bioportal:OMO,
+        ols:omo,
+        obofoundry:omo ;
+    dcat:keyword "obo",
+        "ontology" ;
+    sh:namespace "http://purl.obolibrary.org/obo/OMO_"^^xsd:anyURI ;
+    sh:prefix "OMO" ;
+    foaf:homepage "https://github.com/information-artifact-ontology/ontology-metadata"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "0003003"^^xsd:string ;
+    bioregistry.schema:0000006 "http://purl.obolibrary.org/obo/OMO_$1"^^xsd:string ;
+    bioregistry.schema:0000008 "^\\d{7}$"^^xsd:string ;
+    bioregistry.schema:0000010 "http://purl.obolibrary.org/obo/omo.owl"^^xsd:anyURI ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000018 bioregistry:cl,
+        bioregistry:fbbi,
+        bioregistry:idpo,
+        bioregistry:pcl,
+        bioregistry:uberon ;
+    bioregistry.schema:0000027 OMO:0003003 .
 
 bioregistry:ontoavida a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
@@ -85401,6 +85531,44 @@ bioregistry:gsso a sh:PrefixDeclaration,
         bioregistry:scdo ;
     bioregistry.schema:0000026 ror:01e3m7079 ;
     bioregistry.schema:0000027 GSSO:002368 .
+
+bioregistry:idpo a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "Intrinsically Disordered Proteins Ontology" ;
+    dcterms:contributor orcid:0000-0002-9211-1255,
+        orcid:0000-0003-4423-4370 ;
+    dcterms:description "IDPO defines concepts and relationships that describe the structural states, dynamic transitions, and functional roles of intrinsically disordered proteins (IDPs) and regions (IDRs). Its terms and definitions are grounded in the terminology used by the IDP research community and derived from scientific literature in the field."^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:GitRepository "https://github.com/BioComputingUP/idpo"^^xsd:anyURI ;
+    doap:maintainer orcid:0000-0002-9211-1255 ;
+    skos:exactMatch ontobee:IDPO,
+        bioportal:IDPO,
+        fairsharing:FAIRsharing.bc973b,
+        obofoundry:idpo ;
+    dcat:keyword "obo",
+        "ontology",
+        "protein analysis",
+        "protein structure",
+        "proteins",
+        "proteomics",
+        "structural biochemistry",
+        "structural bioinformatics",
+        "structural biology" ;
+    sh:namespace "https://www.disprot.org/idpo/IDPO:"^^xsd:anyURI ;
+    sh:prefix "IDPO" ;
+    foaf:homepage "https://www.disprot.org/ontology"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "0000002"^^xsd:string ;
+    bioregistry.schema:0000006 "https://www.disprot.org/idpo/IDPO:$1"^^xsd:string ;
+    bioregistry.schema:0000008 "^\\d{7}$"^^xsd:string ;
+    bioregistry.schema:0000010 "http://purl.obolibrary.org/obo/idpo.owl"^^xsd:anyURI ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000017 bioregistry:bfo,
+        bioregistry:cob,
+        bioregistry:go,
+        bioregistry:iao,
+        bioregistry:omo,
+        bioregistry:ro ;
+    bioregistry.schema:0000027 <https://www.disprot.org/idpo/IDPO:0000002> .
 
 bioregistry:labo a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
@@ -87852,6 +88020,10 @@ bioregistry:obi a sh:PrefixDeclaration,
         bioregistry:scdo ;
     bioregistry.schema:0000027 OBI:0400109 .
 
+orcid:0000-0002-1595-3213 rdfs:label " Philip Strömert",
+        "Philip Strömert" ;
+    foaf:mbox "philip.stroemert@tib.eu" .
+
 bioregistry:iao a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
     rdfs:label "Information Artifact Ontology" ;
@@ -87902,6 +88074,7 @@ bioregistry:iao a sh:PrefixDeclaration,
         bioregistry:ecto,
         bioregistry:fbbi,
         bioregistry:fovt,
+        bioregistry:idpo,
         bioregistry:labo,
         bioregistry:maxo,
         bioregistry:mcro,
@@ -87910,10 +88083,6 @@ bioregistry:iao a sh:PrefixDeclaration,
         bioregistry:xpo ;
     bioregistry.schema:0000026 ror:00b30xv10 ;
     bioregistry.schema:0000027 IAO:0000030 .
-
-orcid:0000-0002-1595-3213 rdfs:label " Philip Strömert",
-        "Philip Strömert" ;
-    foaf:mbox "philip.stroemert@tib.eu" .
 
 orcid:0000-0002-6982-4660 rdfs:label "Alex Bateman" ;
     foaf:mbox "agb@ebi.ac.uk" .
@@ -88037,6 +88206,9 @@ bioregistry:cheminf a sh:PrefixDeclaration,
     bioregistry.schema:0000018 bioregistry:proco ;
     bioregistry.schema:0000027 CHEMINF:000409 .
 
+orcid:0000-0002-5959-6190 rdfs:label "Evan E Bolton" ;
+    foaf:mbox "bolton@ncbi.nlm.nih.gov" .
+
 bioregistry:go a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
     rdfs:label "Gene Ontology" ;
@@ -88112,6 +88284,7 @@ bioregistry:go a sh:PrefixDeclaration,
         bioregistry:ecocore,
         bioregistry:ecto,
         bioregistry:envo,
+        bioregistry:idpo,
         bioregistry:maxo,
         bioregistry:pcl,
         bioregistry:pco,
@@ -88126,9 +88299,6 @@ bioregistry:go a sh:PrefixDeclaration,
         "gomf",
         "gomfid" ;
     bioregistry.schema:0000027 GO:0032571 .
-
-orcid:0000-0002-5959-6190 rdfs:label "Evan E Bolton" ;
-    foaf:mbox "bolton@ncbi.nlm.nih.gov" .
 
 orcid:0000-0002-6020-5919 rdfs:label "Elizabeth Arnaud" ;
     foaf:mbox "e.arnaud@cgiar.org" .
@@ -88615,6 +88785,58 @@ bioregistry:chebi a sh:PrefixDeclaration,
     bioregistry.schema:0000026 ror:02catss52 ;
     bioregistry.schema:0000027 CHEBI:138488 .
 
+bioregistry:cropoct a sh:PrefixDeclaration,
+        bioregistry.schema:0000001,
+        bioregistry.schema:0000002 ;
+    rdfs:label "Crop Ontology Curation Tool" ;
+    dcterms:contributor orcid:0000-0003-4423-4370 ;
+    dcterms:description "The Crop Ontology (CO) current objective is to compile validated concepts along with their inter-relationships on anatomy, structure and phenotype of Crops, on trait measurement and methods as well as on Germplasm with the multi-crop passport terms"^^xsd:string ;
+    dcterms:hasPart cropoct:CO_320,
+        cropoct:CO_321,
+        cropoct:CO_322,
+        cropoct:CO_323,
+        cropoct:CO_324,
+        cropoct:CO_325,
+        cropoct:CO_326,
+        cropoct:CO_327,
+        cropoct:CO_330,
+        cropoct:CO_331,
+        cropoct:CO_333,
+        cropoct:CO_334,
+        cropoct:CO_335,
+        cropoct:CO_336,
+        cropoct:CO_337,
+        cropoct:CO_338,
+        cropoct:CO_339,
+        cropoct:CO_340,
+        cropoct:CO_341,
+        cropoct:CO_343,
+        cropoct:CO_345,
+        cropoct:CO_346,
+        cropoct:CO_347,
+        cropoct:CO_348,
+        cropoct:CO_350,
+        cropoct:CO_356,
+        cropoct:CO_357,
+        cropoct:CO_358,
+        cropoct:CO_359,
+        cropoct:CO_360,
+        cropoct:CO_365,
+        cropoct:CO_366,
+        cropoct:CO_367,
+        cropoct:CO_370 ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:maintainer orcid:0000-0002-6020-5919 ;
+    dcat:keyword "registry" ;
+    sh:namespace "https://cropontology.org/ontology/"^^xsd:anyURI ;
+    sh:prefix "cropoct" ;
+    foaf:homepage "https://www.cropontology.org"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "CO_325"^^xsd:string ;
+    bioregistry.schema:0000006 "https://cropontology.org/ontology/$1"^^xsd:string ;
+    bioregistry.schema:0000007 "https://cropontology.org/term/$1:$2" ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000027 cropoct:CO_325 .
+
 bioregistry:bfo a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
     rdfs:label "Basic Formal Ontology" ;
@@ -88675,6 +88897,7 @@ bioregistry:bfo a sh:PrefixDeclaration,
         bioregistry:foodon,
         bioregistry:fovt,
         bioregistry:hso,
+        bioregistry:idpo,
         bioregistry:lepao,
         bioregistry:mco,
         bioregistry:ons,
@@ -88686,58 +88909,6 @@ bioregistry:bfo a sh:PrefixDeclaration,
         bioregistry:xpo,
         bioregistry:zp ;
     bioregistry.schema:0000027 BFO:0000001 .
-
-bioregistry:cropoct a sh:PrefixDeclaration,
-        bioregistry.schema:0000001,
-        bioregistry.schema:0000002 ;
-    rdfs:label "Crop Ontology Curation Tool" ;
-    dcterms:contributor orcid:0000-0003-4423-4370 ;
-    dcterms:description "The Crop Ontology (CO) current objective is to compile validated concepts along with their inter-relationships on anatomy, structure and phenotype of Crops, on trait measurement and methods as well as on Germplasm with the multi-crop passport terms"^^xsd:string ;
-    dcterms:hasPart cropoct:CO_320,
-        cropoct:CO_321,
-        cropoct:CO_322,
-        cropoct:CO_323,
-        cropoct:CO_324,
-        cropoct:CO_325,
-        cropoct:CO_326,
-        cropoct:CO_327,
-        cropoct:CO_330,
-        cropoct:CO_331,
-        cropoct:CO_333,
-        cropoct:CO_334,
-        cropoct:CO_335,
-        cropoct:CO_336,
-        cropoct:CO_337,
-        cropoct:CO_338,
-        cropoct:CO_339,
-        cropoct:CO_340,
-        cropoct:CO_341,
-        cropoct:CO_343,
-        cropoct:CO_345,
-        cropoct:CO_346,
-        cropoct:CO_347,
-        cropoct:CO_348,
-        cropoct:CO_350,
-        cropoct:CO_356,
-        cropoct:CO_357,
-        cropoct:CO_358,
-        cropoct:CO_359,
-        cropoct:CO_360,
-        cropoct:CO_365,
-        cropoct:CO_366,
-        cropoct:CO_367,
-        cropoct:CO_370 ;
-    dcterms:isPartOf bioregistry:bioregistry ;
-    doap:maintainer orcid:0000-0002-6020-5919 ;
-    dcat:keyword "registry" ;
-    sh:namespace "https://cropontology.org/ontology/"^^xsd:anyURI ;
-    sh:prefix "cropoct" ;
-    foaf:homepage "https://www.cropontology.org"^^xsd:anyURI ;
-    bioregistry.schema:0000005 "CO_325"^^xsd:string ;
-    bioregistry.schema:0000006 "https://cropontology.org/ontology/$1"^^xsd:string ;
-    bioregistry.schema:0000007 "https://cropontology.org/term/$1:$2" ;
-    bioregistry.schema:0000012 false ;
-    bioregistry.schema:0000027 cropoct:CO_325 .
 
 orcid:0000-0002-6601-2165 rdfs:label "Chris Mungall" ;
     foaf:mbox "cjmungall@lbl.gov" .
@@ -88803,6 +88974,7 @@ bioregistry:ro a sh:PrefixDeclaration,
         bioregistry:genepio,
         bioregistry:go,
         bioregistry:hso,
+        bioregistry:idpo,
         bioregistry:lepao,
         bioregistry:maxo,
         bioregistry:ons,
@@ -89669,6 +89841,7 @@ bioregistry:cellosaurus.resource a sh:PrefixDeclaration,
         cellosaurus.resource:ENCODE,
         cellosaurus.resource:ESTDAB,
         cellosaurus.resource:FCS-free,
+        cellosaurus.resource:FPbase,
         cellosaurus.resource:FlyBase_Cell_line,
         cellosaurus.resource:GDSC,
         cellosaurus.resource:GEO,
@@ -91483,6 +91656,7 @@ bioregistry:ontobee a sh:PrefixDeclaration,
         ontobee:ICO,
         ontobee:IDO,
         ontobee:IDOMAL,
+        ontobee:IDPO,
         ontobee:INO,
         ontobee:KISAO,
         ontobee:LABO,
@@ -92293,6 +92467,7 @@ bioregistry:obofoundry a sh:PrefixDeclaration,
         obofoundry:ico,
         obofoundry:ido,
         obofoundry:idomal,
+        obofoundry:idpo,
         obofoundry:iev,
         obofoundry:imr,
         obofoundry:ino,
@@ -93608,6 +93783,7 @@ bioregistry:bioportal a sh:PrefixDeclaration,
         bioportal:IDO-COVID-19,
         bioportal:IDODEN,
         bioportal:IDOMAL,
+        bioportal:IDPO,
         bioportal:INBIO,
         bioportal:INO,
         bioportal:IOBC,
@@ -95988,6 +96164,7 @@ bioregistry:miriam a sh:PrefixDeclaration,
         miriam:gcst,
         miriam:gdc,
         miriam:gdsc,
+        miriam:gear,
         miriam:genatlas,
         miriam:genecards,
         miriam:genedb,
@@ -97830,6 +98007,11 @@ bioregistry:bioregistry a sh:PrefixDeclaration,
         bioregistry:cmf,
         bioregistry:cmo,
         bioregistry:cmpo,
+        bioregistry:cms.bfd.codesystem,
+        bioregistry:cms.bfd.identifier,
+        bioregistry:cms.ccw,
+        bioregistry:cms.fiss,
+        bioregistry:cms.mcs,
         bioregistry:cncb.gwh,
         bioregistry:cnrs,
         bioregistry:cnt,
@@ -98720,6 +98902,7 @@ bioregistry:bioregistry a sh:PrefixDeclaration,
         bioregistry:iofcore,
         bioregistry:ioio,
         bioregistry:iotlite,
+        bioregistry:ipfs,
         bioregistry:ipi,
         bioregistry:ipni.author,
         bioregistry:ipni.plant,

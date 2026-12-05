@@ -4351,7 +4351,7 @@
   },
   "1675": {
     "description": "The Resource Type vocabulary defines concepts to identify the genre of a resource. Such resources, like publications, research data, audio and video objects, are typically deposited in institutional and thematic repositories or published in ejournals. This vocabulary supports a hierarchical model that relates narrower and broader concepts. Multilingual labels regard regional distinctions in language and term. Concepts of this vocabulary are mapped with terms and concepts of similar vocabularies and dictionaries. The Resource Type vocabulary builds on and extends the controlled list of publication types defined in info:eu-repo/semantics. Backward compatibility is ensured by a suggested mapping. The Resource Type vocabulary is part of the COAR Controlled Vocabularies.",
-    "homepage": "https://www.coar-repositories.org/activities/repository-interoperability/ig-controlled-vocabularies-for-repository-assets/coar-vocabularies/deliverables/",
+    "homepage": "https://vocabularies.coar-repositories.org/resource_types/",
     "license": {
       "spdx": "CC-BY-3.0",
       "url": "http://creativecommons.org/licenses/by/3.0/"
@@ -6077,11 +6077,15 @@
     "uri_format": "http://purl.org/dc/dcam/$1"
   },
   "17907": {
-    "description": "The DataCite Ontology is an ontology written in OWL 2 DL to enable the metadata properties of the [DataCite Metadata Kernel Specification version 3.1](https://www.datacite.org/sites/default/files/document/DataCite-MetadataSchema_V31_Final_8-24-2015_0.pdf) to be described in RDF. This version of the DataCite Ontology has been completely revised and significantly expanded to permit accurate mapping of this new version of the DataCite Metadata Kernel Specification to RDF.",
+    "description": "An OWL model of DataCite concepts, maintained indepedently from datacite.org as part of SPAR Ontologies.",
     "homepage": "http://purl.org/spar/datacite",
+    "license": {
+      "spdx": "CC-BY-4.0",
+      "url": "http://creativecommons.org/licenses/by/4.0/"
+    },
     "name": "The DataCite Ontology",
     "short_names": [
-      "datacite"
+      "DataCite"
     ],
     "uri_format": "http://purl.org/spar/datacite/$1"
   },
@@ -6416,6 +6420,9 @@
   "17963": {
     "homepage": "http://purl.org/cerif/frapo/",
     "name": "Funding, Research Administration and Projects Ontology",
+    "short_names": [
+      "FRAPO"
+    ],
     "uri_format": "http://purl.org/cerif/frapo/$1"
   },
   "17964": {
@@ -10435,7 +10442,7 @@
   },
   "18673": {
     "description": "The AnaEE thesaurus aims to provide a controlled vocabulary for the semantic description of the study of continental ecosystems and their biodiversity. It has been developed within the framework of the AnaEE-France infrastructure through an iterative process combining both top down and bottom up approaches: import of concepts from other thesauri and collection of concepts used in the AnaEE data bases and/or modeling platforms.",
-    "homepage": "http://agroportal.lirmm.fr/ontologies/ANAEETHES",
+    "homepage": "https://agroportal.eu/ontologies/ANAEETHES",
     "license": {
       "spdx": "CC-BY-3.0",
       "url": "http://creativecommons.org/licenses/by/3.0/"
@@ -13380,6 +13387,7 @@
       "url": "http://opendatacommons.org/licenses/pddl/1.0/"
     },
     "name": "BARTOC access modes",
+    "pattern": "^[a-z-]+$",
     "short_names": [
       "bartoc-access"
     ],
@@ -13393,6 +13401,7 @@
       "url": "http://opendatacommons.org/licenses/pddl/1.0/"
     },
     "name": "BARTOC vocabulary API types",
+    "pattern": "^[a-z-]+$",
     "short_names": [
       "bartoc-api"
     ],
@@ -15583,12 +15592,7 @@
     }
   },
   "20309": {
-    "description": "open and shared thesaurus covering INRAE's research fields. It serves as a controled vocabulary within the Institute for indexing and annotating documents, web pages, descriptions of activities, datasets, etc. for research or information analysis purposes.",
-    "homepage": "https://vocabulaires.irstea.fr/thesaurus-inrae/",
-    "license": {
-      "spdx": "CC-BY-4.0",
-      "url": "http://creativecommons.org/licenses/by/4.0/"
-    }
+    "description": "open and shared thesaurus covering INRAE's research fields. It serves as a controled vocabulary within the Institute for indexing and annotating documents, web pages, descriptions of activities, datasets, etc. for research or information analysis purposes."
   },
   "2031": {
     "description": "Within the framework of the research project\" The Heritage of Schinkel - from the depot into the discourse \"funded by the Federal Ministry of Education and Research, a system for the art - technological description of drawings on paper in databases was developed in the Department of Conservation / Restoration of the Kupferstichkabinett Berlin 2010 (.), A publication of the model developed at the Kupferstichkabinett appears to be overdue (...).\n\nThe description system proposed here is intended to form the basis for a uniform, yet precise and differentiated art-technological recording of drawings on paper. It is limited to information that can be obtained by means of optical examination methods and is used for the purpose of object-taking, catalog or exhibition labeling.",
@@ -18549,7 +18553,7 @@
   },
   "20690": {
     "description": "The aim of the Lexeau® project is to promote cross-comprehension between those involved in the water sector - scientists, engineers, technicians, administrative staff and lawyers - in their respective areas of expertise, and with the general public. It includes the production of LEXEAU, a multilingual ontology, as a source of bilingual water lexicons published by the Académie de l'Eau.",
-    "homepage": "https://agroportal.lirmm.fr/ontologies/LEXEAU",
+    "homepage": "https://agroportal.eu/ontologies/LEXEAU",
     "license": {
       "spdx": "CC-BY-4.0",
       "url": "http://creativecommons.org/licenses/by/4.0/"
@@ -18602,6 +18606,7 @@
     ]
   },
   "20696": {
+    "description": "Information-retrieval thesaurus for the historical humanities, collections, and research",
     "homepage": "https://historischer-thesaurus.de/",
     "license": {
       "spdx": "CC-BY-4.0",
@@ -20175,7 +20180,7 @@
   "20884": {
     "description": "The Encyclopedia of Korean Livelihood Systems: Agriculture is the first volume of the seventh chapter of the Encyclopedia of Korean Folk Culture, and consists of two volumes. This dictionary provides comprehensive coverage of agricultural technology, the primary livelihood of our people, categorized into the following categories: cultivation, livestock raising, agricultural practices, labor methods, farm implements, agricultural machinery, crops, data, systems, relics, terminology, and agricultural heritage. The dictionary consists of a publisher's note, a publication overview, a preface, a table of contents, the main text, and an index. Entries are arranged alphabetically, and a table of contents by subject allows for easy access to entries by category. Furthermore, a column for authors allows for easy searching of entries by author.",
     "homepage": "https://folkency.nfm.go.kr/topic/directory",
-    "name": "Encyclopedia of Korean Livelihood Systems:Agriculture"
+    "name": "Encyclopedia of Korean Livelihood Systems: Agriculture"
   },
   "20885": {
     "description": "The Encyclopedia of Korean Livelihood Systems, the seventh chapter of the Encyclopedia of Korean Folk Culture , compiled by the National Folk Museum of Korea, systematically and comprehensively organizes and explains the major livelihoods of the Korean people. Compilation began in 2020, with the Agriculture section (Volumes 1 and 2), followed by the Fisheries section (Volumes 1 and 2) in 2021 and the Commerce and Industry section (Volumes 1 and 2) in 2022 .",
@@ -21784,13 +21789,13 @@
     "uri_format": "http://purl.org/pan-science/PaNET/PaNET$1"
   },
   "21149": {
-    "description": "This is the official OWL representation of the DataCite linked-data vocabulary for the latest DataCite Metadata Schema.",
+    "description": "RDF representation of DataCite",
     "homepage": "https://w3id.org/tib/datacite/",
     "license": {
       "spdx": "CC-BY-4.0",
       "url": "http://creativecommons.org/licenses/by/4.0/"
     },
-    "name": "DataCite Metadata Schema",
+    "name": "DataCite Linked Data",
     "short_names": [
       "dcld"
     ],
@@ -22157,6 +22162,7 @@
   },
   "21187": {
     "description": "The \"Fund-Logbuch\" is a mobile app for citizen scientist to record archaeological small finds, most commonly those found with the help of metal detectors. The app was developed by the NFDI4Objects Community Cluster \"Public Archaeology\" together with dataport AöR.\nThis thesaurus is a list of the terms the Fund-Logbuch UI offers as descriptors for the estimated age of the recorded find.",
+    "homepage": "https://dante.gbv.de/search?p=699",
     "license": {
       "spdx": "CC0-1.0",
       "url": "http://creativecommons.org/publicdomain/zero/1.0/"
@@ -22164,7 +22170,8 @@
     "name": "Fund-Logbuch Dating",
     "short_names": [
       "FundLogbuchDat"
-    ]
+    ],
+    "uri_format": "http://uri.gbv.de/terminology/gdke_fundlogbuchdat/$1"
   },
   "21188": {
     "description": "SKOS reference vocabulary derived from the DIO/ODI corpus.",
@@ -22208,6 +22215,53 @@
       "DQV"
     ],
     "uri_format": "http://www.w3.org/ns/dqv#$1"
+  },
+  "21193": {
+    "homepage": "https://icd.who.int/browse10/2019/en",
+    "short_names": [
+      "ICD-10"
+    ],
+    "xrefs": {
+      "wikidata": "Q45127"
+    }
+  },
+  "21194": {
+    "homepage": "https://consultation.vocabulaires-ouverts.inrae.fr/thesaurus-inrae/fr/",
+    "uri_format": "http://opendata.inrae.fr/thesaurusINRAE/$1"
+  },
+  "21195": {
+    "description": "DQVCH (Data Quality Vocabulary for Cultural Heritage) defines 32 data quality dimensions for descriptive information about cultural heritage objects. The dimensions are organised in a hierarchy and grouped into two categories, intrinsic and contextual dimensions. Each dimension has a definition, examples and references to the literature it was derived from. The vocabulary is modelled with the W3C Data Quality Vocabulary (DQV) and SKOS.",
+    "homepage": "https://w3id.org/dqvch",
+    "license": {
+      "spdx": "CC-BY-4.0",
+      "url": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    "name": "Data Quality Vocabulary for Cultural Heritage",
+    "pattern": "^[a-z][A-Za-z]*$",
+    "short_names": [
+      "DQVCH"
+    ],
+    "uri_format": "https://w3id.org/dqvch#$1"
+  },
+  "21196": {
+    "description": "The TIMS Dictionary of Molinology is a digital SKOS thesaurus based on the printed dictionary. It covers molinology, millwrighting and mill building, watermills, windmills, other drives, transmission, grain mills and milling, and industrial mills. All entries and sub-entries are included, and each concept has a permanent identifier. The original text is preserved, with errors in the source documented in scope notes.",
+    "homepage": "https://millthesaurus.org/",
+    "license": {
+      "spdx": "CC-BY-4.0",
+      "url": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    "name": "TIMS Dictionary of Molinology",
+    "pattern": "^([0-9]+([a-z][0-9]*)?|sec-[0-9.]+)$",
+    "short_names": [
+      "TIMS"
+    ],
+    "uri_format": "https://w3id.org/molinology/$1"
+  },
+  "21197": {
+    "name": "Performing Arts Thesaurus",
+    "short_names": [
+      "PET"
+    ]
   },
   "212": {
     "description": "The Canadian Immigration and Citizenship Indexing Terms is a bilingual standardized vocabulary developed to facilitate the indexing and retrieval of resources available from Citizenship and Immigration Canada (CIC). In addition to the indexing and searching functions, the Indexing Terms is meant to clarify terminology and provide a standard, common language for use within the fields of citizenship and immigration. The Canadian Immigration and Citizenship Indexing Terms is meant to be used as a source of standardized terminology for the production of indexes to information resources in all media. The standardization of the external form and the meaning of index terms will result in a consistent representation of a particular concept or subject within the index.",
@@ -23991,7 +24045,7 @@
   "47": {
     "description": "Applied in Gnomon online - Eichstätter Information system for classical antiquity science.",
     "homepage": "https://www.gbd.digital/",
-    "name": "Gnomon Thesaurus",
+    "name": "GNOMON Thesaurus",
     "short_names": [
       "GONOM"
     ]
