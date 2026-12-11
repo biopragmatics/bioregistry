@@ -96,12 +96,11 @@ def process_new_prefix_issue(issue_id: int, resource_data: dict[str, Any]) -> Re
         logger.warning("No contact information added for %s due to missing orcid or name", prefix)
         contact = None
 
-    wikidata_property = resource_data.pop("wikidata_prefix", None)
-    wikidata: Mapping[str, Any] | None
-    mappings: Mapping[str, str | None] | None
-    if wikidata_property:
+    wikidata: Mapping[str, str] | None
+    mappings: Mapping[str, str] | None
+    if wikidata_property := resource_data.pop("wikidata_prefix", None):
         wikidata = {"prefix": wikidata_property}
-        mappings = {"wikidata": wikidata_property}
+        mappings = {"wikidata.property": wikidata_property}
     else:
         wikidata = mappings = None
 
