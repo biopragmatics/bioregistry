@@ -7674,7 +7674,7 @@
     },
     "biolink.resource": {
       "prefix": "AspGD",
-      "uri_format": "http://www.aspergillusgenome.org/cgi-bin/locus.pl?dbid=$1"
+      "uri_format": "https://bioregistry.io/aspgd.locus:$1"
     },
     "mappings": {
       "biocontext": "ASPGD.LOCUS",
@@ -13532,8 +13532,20 @@
       "uri_format": "http://identifiers.org/biomodels.teddy/$1"
     },
     "bioportal": {
+      "contact": {
+        "email": "biomodels-net-support@lists.sf.net",
+        "name": "BioModels.net team"
+      },
+      "description": "The TErminology for the Description of DYnamics (TEDDY) project aims to provide an ontology for dynamical behaviours, observable dynamical phenomena, and control elements of bio-models and biological systems in Systems Biology and Synthetic Biology.",
+      "homepage": "http://teddyontology.sourceforge.net/",
       "name": "Terminology for the Description of Dynamics",
-      "prefix": "TEDDY"
+      "prefix": "TEDDY",
+      "publications": [
+        {
+          "url": "http://www.nature.com/msb/journal/v7/n1/full/msb201177.html"
+        }
+      ],
+      "version": "rel-2014-04-24 (inferred)"
     },
     "contact": {
       "email": "mhucka@caltech.edu",
@@ -22998,7 +23010,7 @@
       ],
       "description": "ChEBI (Chemical Entities of Biological Interest) is a free dictionary of small molecular entities, including distinct atoms, molecules, ions, radicals, and complexes. These entities can be natural or synthetic, used in or affecting biological processes. The term \"small\" excludes genome-encoded entities like nucleic acids and proteins. ChEBI also includes classes of molecular entities and their parts, such as substituent groups or atoms.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/chebi/257/chebi.owl"
       },
       "homepage": "http://www.ebi.ac.uk/chebi",
       "keywords": [
@@ -23067,7 +23079,7 @@
     },
     "biolink.resource": {
       "prefix": "ChemBank",
-      "uri_format": "http://chembank.broadinstitute.org/chemistry/viewMolecule.htm?cbid=$1"
+      "uri_format": "https://bioregistry.io/chembank:$1"
     },
     "comment": "This resource doesn't exist on the web anymore",
     "deprecated": true,
@@ -26235,7 +26247,7 @@
       ],
       "description": "The Citation Typing Ontology (CiTO) is an ontology that enables characterization of the nature or type of citations, both factually and rhetorically.",
       "extras": {
-        "version.iri": "http://purl.org/spar/cito/2026-10-05"
+        "version.iri": "http://purl.org/spar/cito/2026-11-12"
       },
       "homepage": "http://www.sparontologies.net/ontologies/cito",
       "keywords": [
@@ -26813,6 +26825,12 @@
           "title": "The Cell Ontology 2016: enhanced content, modularization, and ontology interoperability",
           "url": "http://doi.org/10.1186/s13326-016-0088-7",
           "year": 2016
+        },
+        {
+          "doi": "10.1038/s41597-026-07173-8",
+          "title": "The Cell Ontology in the age of single-cell omics",
+          "url": "http://dx.doi.org/10.1038/s41597-026-07173-8",
+          "year": 2026
         }
       ],
       "repository": "https://github.com/obophenotype/cell-ontology/issues",
@@ -27455,7 +27473,7 @@
   "clingen.allele": {
     "biolink.resource": {
       "prefix": "CAID",
-      "uri_format": "http://reg.clinicalgenome.org/redmine/projects/registry/genboree_registry/by_caid?caid=$1"
+      "uri_format": "https://bioregistry.io/clingen.allele:$1"
     },
     "contributor": {
       "email": "cthoyt@gmail.com",
@@ -27759,7 +27777,7 @@
     },
     "biolink.resource": {
       "prefix": "CLINVAR",
-      "uri_format": "http://identifiers.org/clinvar$1"
+      "uri_format": "https://bioregistry.io/clinvar.variation:$1"
     },
     "cellosaurus.resource": {
       "description": "Polymorphism and mutation databases",
@@ -36020,7 +36038,7 @@
     },
     "biolink.resource": {
       "prefix": "CTD.CHEMICAL",
-      "uri_format": "http://ctdbase.org/detail.go?type=chem&acc=$1"
+      "uri_format": "https://bioregistry.io/ctd.chemical:$1"
     },
     "domain": "chemical",
     "mappings": {
@@ -36075,7 +36093,7 @@
     },
     "biolink.resource": {
       "prefix": "CTD.DISEASE",
-      "uri_format": "http://ctdbase.org/detail.go?type=disease&db=MESH&acc=$1"
+      "uri_format": "https://bioregistry.io/ctd.disease:$1"
     },
     "mappings": {
       "biocontext": "CTD.DISEASE",
@@ -36129,7 +36147,7 @@
     },
     "biolink.resource": {
       "prefix": "CTD.GENE",
-      "uri_format": "http://ctdbase.org/detail.go?type=gene&acc=$1"
+      "uri_format": "https://bioregistry.io/ctd.gene:$1"
     },
     "contact": {
       "email": "apdavis3@ncsu.edu",
@@ -36227,8 +36245,18 @@
       "uri_format": "http://purl.obolibrary.org/obo/CTENO_$1"
     },
     "bioportal": {
+      "contact": {
+        "email": "cjmungall@lbl.gov",
+        "name": "Chris Mungall"
+      },
+      "description": "An anatomical and developmental ontology for ctenophores (Comb Jellies), An ontology for respresenting spatial concepts, anatomical axes, gradients, regions, planes, sides and surfaces. These concepts can be used at multiple biological scales and in a diversity of taxa, including plants, animals and fungi. The BSPO is used to provide a source of anatomical location descriptors for logically defining anatomical entity classes in anatomy ontologies.",
+      "homepage": "https://github.com/obophenotype/ctenophore-ontology",
+      "license": {
+        "name": "CC-BY-3.0"
+      },
       "name": "Ctenophore Ontology",
-      "prefix": "CTENO"
+      "prefix": "CTENO",
+      "version": "2023-05-27"
     },
     "download_obo": "https://raw.githubusercontent.com/obophenotype/ctenophore-ontology/master/cteno.obo",
     "example": "0000047",
@@ -40688,6 +40716,15 @@
       "uri_format": "http://purl.obolibrary.org/obo/DDPHENO_$1"
     },
     "bioportal": {
+      "contact": {
+        "email": "pfey@northwestern.edu",
+        "name": "Petra Fey"
+      },
+      "description": "A structured controlled vocabulary of phenotypes of the slime-mould Dictyostelium discoideum.",
+      "homepage": "http://dictybase.org/",
+      "license": {
+        "name": "CC0-1.0"
+      },
       "name": "Dictyostelium Discoideum Phenotype Ontology",
       "prefix": "DDPHENO"
     },
@@ -42902,6 +42939,9 @@
       "semantic technologies"
     ],
     "license": "CC-BY-4.0",
+    "mappings": {
+      "tib.ts": "dioodi"
+    },
     "name": "Digital Identity Optimization and Ontology of Digital Identity Reference Vocabulary",
     "pattern": "^[A-Z][A-Za-z0-9]*$",
     "repository": "https://github.com/dan-beranek/dio-odi-reference-model",
@@ -42910,6 +42950,28 @@
       "github": "cthoyt",
       "name": "Charles Tapley Hoyt",
       "orcid": "0000-0003-4423-4370"
+    },
+    "tib.ts": {
+      "artifacts": [
+        {
+          "type": "rdf",
+          "url": "https://vocab.danielberanek.cz/vocabulary/dio-odi-skos.ttl"
+        }
+      ],
+      "description": "SKOS reference vocabulary derived from the DIO/ODI corpus.",
+      "keywords": [
+        "NFDIxCS",
+        "computer science"
+      ],
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "name": "DIO/ODI Reference Vocabulary",
+      "prefix": "dioodi",
+      "tracker": "https://github.com/dan-beranek/dio-odi-reference-model/issues",
+      "uri_format": "https://vocab.danielberanek.cz/dio-odi/#$1"
     },
     "uri_format": "https://vocab.danielberanek.cz/dio-odi/#$1"
   },
@@ -46200,8 +46262,18 @@
       "uri_format": "http://purl.obolibrary.org/obo/DRON_$1"
     },
     "bioportal": {
+      "contact": {
+        "email": "hoganwr@gmail.com",
+        "name": "William Hogan"
+      },
+      "description": "We built this ontology primarily to support comparative effectiveness researchers studying claims data. They need to be able to query U.S. National Drug Codes (NDCs) by ingredient, mechanism of action (beta-adrenergic blockade), physiological effect (diuresis), and therapeutic intent (anti-hypertensive).",
+      "homepage": "https://github.com/ufbmi/dron",
+      "license": {
+        "name": "CC-BY-3.0"
+      },
       "name": "The Drug Ontology",
-      "prefix": "DRON"
+      "prefix": "DRON",
+      "version": "2026-09-19"
     },
     "download_json": "http://purl.obolibrary.org/obo/dron.json",
     "download_obo": "http://purl.obolibrary.org/obo/dron.obo",
@@ -51164,7 +51236,7 @@
       },
       "description": "The Experimental Factor Ontology (EFO) provides a systematic description of many experimental variables available in EBI databases, and for projects such as the NHGRI-EBI GWAS catalog. It combines parts of several biological ontologies, such as UBERON anatomy, ChEBI chemical compounds, Cell Ontology and the Monarch Disease Ontology (MONDO). The scope of EFO is to support the annotation, analysis and visualization of data handled by many groups at the EBI and as the core ontology for Open Targets.",
       "extras": {
-        "version.iri": "http://www.ebi.ac.uk/efo/releases/v3.95.0/efo.owl"
+        "version.iri": "http://www.ebi.ac.uk/efo/releases/v3.96.0/efo.owl"
       },
       "homepage": "https://www.ebi.ac.uk/efo/",
       "keywords": [
@@ -56187,12 +56259,14 @@
         "name": "Barbara Magagna"
       },
       "description": "EnvThes compiles a set of terms in order to describe in a harmonised way data resulting from observations and measurements of ecosystem processes across different domain specific sciences. It is used by DEIMS-SDR for common keywords for annotation and quering metadata purposes. , EnvThes compiles a set of terms in order to describe in a harmonised way data resulting from observations and measurements of ecosystem processes across different domain specific sciences. It is used by DEIMS-SDR for common keywords for annotation and quering metadata purposes.",
+      "homepage": "https://vocabs.lter-europe.net/envthes/",
       "license": {
         "name": "CC-BY-4.0"
       },
       "name": "Environmental Thesaurus",
       "prefix": "ENVTHES",
-      "version": "5.0.16"
+      "repository": "https://github.com/LTER-Europe/EnvThes",
+      "version": "5.1.0"
     },
     "bioportal": {
       "contact": {
@@ -56210,10 +56284,11 @@
     "download_skos": "https://raw.githubusercontent.com/LTER-Europe/EnvThes/main/EnvThes.ttl",
     "ecoportal": {
       "contact": {
-        "email": "barbara@gofair.foundation",
-        "name": "Barbara Magagna"
+        "email": "alessandro.oggioni@cnr.it",
+        "name": "Alessandro Oggioni"
       },
       "description": "EnvThes compiles a set of terms in order to describe in a harmonised way data resulting from observations and measurements of ecosystem processes across different domain specific sciences. It is used by DEIMS-SDR for common keywords for annotation and quering metadata purposes.",
+      "homepage": "https://vocabs.lter-europe.net/envthes/",
       "license": {
         "name": "CC-BY-4.0"
       },
@@ -56224,7 +56299,8 @@
           "url": "https://www.w3.org/2013/share-psi/wiki/images/0/00/Schentz_et_al_SemanticDataIntegrationforLTER.pdf"
         }
       ],
-      "version": "5.0.16"
+      "repository": "https://github.com/LTER-Europe/EnvThes",
+      "version": "5.1.0"
     },
     "example": "03733596-c643-4c14-a7bc-3048591a3f2d",
     "fairsharing": {
@@ -59262,7 +59338,7 @@
     "tib.ts": {
       "description": "FaBiO, the FRBR-aligned Bibliographic Ontology, is an ontology for recording and publishing on the Semantic Web descriptions of entities that are published or potentially publishable, and that contain or are referred to by bibliographic references, or entities used to define such bibliographic references. FaBiO entities are primarily textual publications such as books, magazines, newspapers and journals, and items of their content such as poems, conference papers and editorials.  However, they also include blogs, web pages, datasets, computer algorithms, experimental protocols, formal specifications and vocabularies, legal records, governmental papers, technical and commercial reports and similar publications, and also anthologies, catalogues and similar collections.",
       "extras": {
-        "version.iri": "http://purl.org/spar/fabio/2026-10-05"
+        "version.iri": "http://purl.org/spar/fabio/2026-11-09"
       },
       "homepage": "https://sparontologies.github.io/fabio/current/fabio.html",
       "keywords": [
@@ -62096,7 +62172,7 @@
       },
       "description": "The Flora Phenotype Ontology (FLOPO) is an ontology of phenotypes reported in Floras. The original version was developed at the pro-iBiosphere Hackathon in Leiden. This is the pre-classified version of the ontology. The Flora Phenotype Ontology is generated from the Flora Malesiana, Flora Gabon, Flora of Central Africa, and a collection of Kew's African Floras. Every class in the ontology has at least one taxon annotation. The (draft) taxon annotation are available at http://jagannath.pdn.cam.ac.uk/plant/flora/clean-rerun/ .",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/flopo/releases/2026-10-25/flopo.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/flopo/releases/2026-11-24/flopo.owl"
       },
       "keywords": [
         "DataPLANT",
@@ -65470,7 +65546,7 @@
       },
       "name": "Fission Yeast Phenotype Ontology",
       "prefix": "FYPO",
-      "version": "2026-09-08"
+      "version": "2026-12-11"
     },
     "download_json": "http://purl.obolibrary.org/obo/fypo.json",
     "download_obo": "http://purl.obolibrary.org/obo/fypo.obo",
@@ -72638,8 +72714,11 @@
       "uri_format": "http://purl.obolibrary.org/obo/GO_$1"
     },
     "bioportal": {
+      "description": "Provides structured controlled vocabularies for the annotation of gene products with respect to their molecular function, cellular component, and biological role. The Gene Ontology consists of three Vocabularies.",
+      "homepage": "http://www.geneontology.org",
       "name": "Gene Ontology",
-      "prefix": "GO"
+      "prefix": "GO",
+      "version": "2026-07-26"
     },
     "contributor_extras": [
       {
@@ -74119,7 +74198,7 @@
   "google.scholar": {
     "biolink.resource": {
       "prefix": "GSID",
-      "uri_format": "https://scholar.google.com/citations?user=$1"
+      "uri_format": "https://bioregistry.io/google.scholar:$1"
     },
     "contributor": {
       "email": "cthoyt@gmail.com",
@@ -77164,7 +77243,7 @@
     },
     "biolink.resource": {
       "prefix": "HANCESTRO",
-      "uri_format": "http://www.ebi.ac.uk/ancestro/ancestro_$1"
+      "uri_format": "http://purl.obolibrary.org/obo/HANCESTRO_$1"
     },
     "bioportal": {
       "contact": {
@@ -80618,7 +80697,7 @@
           "url": "http://human-phenotype-ontology.github.io/license.html"
         }
       ],
-      "version": "2026-09-01"
+      "version": "2026-12-09"
     },
     "download_json": "http://purl.obolibrary.org/obo/hp.json",
     "download_obo": "http://purl.obolibrary.org/obo/hp.obo",
@@ -85895,6 +85974,13 @@
           "title": "Best practices for the manual curation of intrinsically disordered proteins in DisProt",
           "url": "http://dx.doi.org/10.1093/database/baae009",
           "year": 2024
+        },
+        {
+          "doi": "10.1093/nar/gkaf1175",
+          "pubmed": "41249866",
+          "title": "DisProt in 2026: enhancing intrinsically disordered proteins accessibility, deposition, and annotation",
+          "url": "http://dx.doi.org/10.1093/nar/gkaf1175",
+          "year": 2026
         }
       ],
       "repository": "https://github.com/BioComputingUP/idpo/releases/",
@@ -92548,7 +92634,7 @@
     },
     "biolink.resource": {
       "prefix": "GTOPDB",
-      "uri_format": "https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=$1"
+      "uri_format": "https://bioregistry.io/iuphar.ligand:$1"
     },
     "license": "CC-BY-SA-4.0",
     "mappings": {
@@ -92642,7 +92728,7 @@
     },
     "biolink.resource": {
       "prefix": "IUPHARobj",
-      "uri_format": "https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=$1"
+      "uri_format": "https://bioregistry.io/iuphar.receptor:$1"
     },
     "contact": {
       "email": "simon.harding@igmm.ed.ac.uk",
@@ -93725,7 +93811,7 @@
     },
     "biolink.resource": {
       "prefix": "KEGG",
-      "uri_format": "http://www.kegg.jp/entry/$1"
+      "uri_format": "https://bioregistry.io/kegg:$1"
     },
     "cheminf": {
       "description": "Database identifier used by KEGG.",
@@ -94400,7 +94486,7 @@
     },
     "biolink.resource": {
       "prefix": "KEGG.GENES",
-      "uri_format": "https://bioregistry.io/kegg.genes:bsu:$1"
+      "uri_format": "https://bioregistry.io/kegg.genes:$1"
     },
     "contact": {
       "email": "kanehisa@kuicr.kyoto-u.ac.jp",
@@ -95099,7 +95185,7 @@
   "kegg.rclass": {
     "biolink.resource": {
       "prefix": "KEGG.RCLASS",
-      "uri_format": "https://www.genome.jp/dbget-bin/www_bget?rc:$1"
+      "uri_format": "https://bioregistry.io/kegg.rclass:$1"
     },
     "contributor": {
       "email": "cthoyt@gmail.com",
@@ -104743,7 +104829,7 @@
     },
     "biolink.resource": {
       "prefix": "metacyc.reaction",
-      "uri_format": "http://identifiers.org/metacyc.reaction:$1"
+      "uri_format": "https://bioregistry.io/metacyc.reaction:$1"
     },
     "contact": {
       "email": "pkarp@ai.sri.com",
@@ -108176,7 +108262,7 @@
     },
     "biolink.resource": {
       "prefix": "mirbase",
-      "uri_format": "http://identifiers.org/mirbase$1"
+      "uri_format": "https://bioregistry.io/mirbase:$1"
     },
     "contact": {
       "email": "sam.griffiths-jones@manchester.ac.uk",
@@ -111292,7 +111378,7 @@
       ],
       "description": "PSI-MOD is an ontology consisting of terms that describe protein chemical modifications, logically linked by an is_a relationship in such a way as to form a direct acyclic graph (DAG). The PSI-MOD ontology has more than 45 top-level nodes, and provides alternative hierarchical paths for classifying protein modifications either by the molecular structure of the modification, or by the amino acid residue that is modified.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/mod/1.039.0/mod.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/mod/1.41.0/mod.owl"
       },
       "homepage": "http://www.psidev.info/MOD",
       "keywords": [
@@ -112098,7 +112184,7 @@
       },
       "name": "Molecular Simulation Ontology",
       "prefix": "MOLSIM",
-      "version": "2026-12-04"
+      "version": "2026-12-11"
     },
     "contact": {
       "email": "f.musyaffa@fz-juelich.de",
@@ -113706,7 +113792,7 @@
           "url": "http://database.oxfordjournals.org/content/2013/bat009.long"
         }
       ],
-      "version": "4.2.21"
+      "version": "4.2.23"
     },
     "example": "1000560",
     "license": "CC-BY-3.0",
@@ -113841,7 +113927,7 @@
       ],
       "description": "A structured controlled vocabulary for the annotation of experiments concerned with proteomics mass spectrometry.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/ms/4.2.14/ms.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/ms/4.2.18/ms.owl"
       },
       "homepage": "http://www.psidev.info/groups/controlled-vocabularies",
       "keywords": [
@@ -116448,7 +116534,7 @@
   "ncats.bioplanet": {
     "biolink.resource": {
       "prefix": "ncats.bioplanet",
-      "uri_format": "https://tripod.nih.gov/bioplanet/detail.jsp?pid=$1"
+      "uri_format": "https://bioregistry.io/ncats.bioplanet:$1"
     },
     "contact": {
       "email": "ruili.huang@nih.gov",
@@ -116730,7 +116816,7 @@
     },
     "biolink.resource": {
       "prefix": "NCBIGene",
-      "uri_format": "http://identifiers.org/ncbigene/$1"
+      "uri_format": "https://bioregistry.io/ncbigene:$1"
     },
     "contact": {
       "email": "murphyte@ncbi.nlm.nih.gov",
@@ -120722,7 +120808,7 @@
     },
     "biolink.resource": {
       "prefix": "NLMID",
-      "uri_format": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=$1"
+      "uri_format": "https://bioregistry.io/nlm:$1"
     },
     "contact": {
       "email": "custserv@nlm.nih.gov",
@@ -124110,7 +124196,7 @@
       ],
       "description": "An ontology for representing biomedical investigations, including study designs, the collection and preparation of the targets of investigation, assays, instrumentation and reagents used, as well as the data generated and the types of analysis performed on the data to reach conclusions, and their documentation.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/obi/2026-07-27/obi.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl"
       },
       "homepage": "http://obi-ontology.org",
       "keywords": [
@@ -133448,7 +133534,7 @@
     },
     "biolink.resource": {
       "prefix": "PANTHER.FAMILY",
-      "uri_format": "http://www.pantherdb.org/panther/family.do?clsAccession=$1"
+      "uri_format": "https://bioregistry.io/panther.family:$1"
     },
     "contact": {
       "email": "pdthomas@usc.edu",
@@ -146122,8 +146208,20 @@
       "uri_format": "http://purl.obolibrary.org/obo/PROPREO_$1"
     },
     "bioportal": {
+      "contact": {
+        "email": "satyasahoo@ieee.org",
+        "name": "Satya S. Sahoo"
+      },
+      "description": "A comprehensive proteomics data and process provenance ontology.",
+      "homepage": "http://knoesis.wright.edu/research/semsci/application_domain/sem_life_sci/glycomics/resources/ontologies/propreo/",
       "name": "Proteomics Data and Process Provenance Ontology",
-      "prefix": "PROPREO"
+      "prefix": "PROPREO",
+      "publications": [
+        {
+          "url": "http://knoesis.wright.edu/research/semsci/application_domain/sem_life_sci/glycomics/resources/ontologies/propreo/"
+        }
+      ],
+      "version": "1.1"
     },
     "contact": {
       "email": "satyasahoo@ieee.org",
@@ -150622,11 +150720,14 @@
         "email": "radlex-feedback@lists.rsna.org",
         "name": "Radiological Society of North America"
       },
-      "description": "RadLex OWL, as downloaded from BioPortal, includes a set of puns in order to facilitate browsing and display. For the base RadLex ontology alone, without puns, and release notes for the latest version, please see http://radlex.org/",
+      "description": "RadLex OWL, as downloaded from BioPortal, includes a set of puns in order to facilitate browsing and display. For the base RadLex ontology alone, without puns, and release notes for the latest version, please see http://radlex.org/, The RSNA RadLex® radiology ontology, a set of terms for use in radiology reporting, decision support, data mining, data registries, education, and research.",
       "homepage": "https://www.rsna.org/practice-tools/data-tools-and-standards/radlex-radiology-lexicon",
+      "license": {
+        "name": "https://www.rsna.org/uploadedFiles/RSNA/Content/Informatics/RadLex_License_Agreement_and_Terms_of_Use_V2_Final.pdf"
+      },
       "name": "Radiology Lexicon",
       "prefix": "RADLEX",
-      "version": "4.3"
+      "version": "4.4"
     },
     "contributor": {
       "email": "cthoyt@gmail.com",
@@ -156904,7 +157005,7 @@
           "pubmed": "23603846"
         }
       ],
-      "version": "2026-11-14"
+      "version": "2026-12-05"
     },
     "cellosaurus.resource": {
       "description": "Organism-specific databases",
@@ -160339,7 +160440,7 @@
   "scopus": {
     "biolink.resource": {
       "prefix": "ScopusID",
-      "uri_format": "https://www.scopus.com/authid/detail.uri?authorId=$1"
+      "uri_format": "https://bioregistry.io/scopus:$1"
     },
     "contributor": {
       "email": "cthoyt@gmail.com",
@@ -167534,6 +167635,7 @@
       "homepage": "https://www.w3.org/TR/vocab-ssn/",
       "keywords": [
         "NFDI4ING",
+        "NFDI4Energy",
         "NFDI4CHEM",
         "ESS",
         "engineering"
@@ -168934,6 +169036,7 @@
       "homepage": "https://www.w3.org/TR/vocab-ssn/",
       "keywords": [
         "NFDI4ING",
+        "NFDI4Energy",
         "NFDI4CHEM",
         "ESS",
         "engineering"
@@ -184845,7 +184948,7 @@
       ],
       "description": "Uberon is an integrated cross-species anatomy ontology representing a variety of entities classified according to traditional anatomical criteria such as structure, function and developmental lineage. The ontology includes comprehensive relationships to taxon-specific anatomical ontologies, allowing integration of functional, phenotype and expression data.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/uberon/releases/2026-10-01/uberon.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/uberon/releases/2026-11-05/uberon.owl"
       },
       "homepage": "http://obophenotype.github.io/uberon/",
       "keywords": [
@@ -193176,7 +193279,7 @@
           "url": "https://www.animalgenome.org/bioinfo/projects/vt/"
         }
       ],
-      "version": "2026-11-06"
+      "version": "2026-12-11"
     },
     "download_obo": "https://github.com/AnimalGenome/vertebrate-trait-ontology/raw/master/current_release/vt.obo",
     "example": "0000685",
@@ -198709,7 +198812,7 @@
     },
     "biolink.resource": {
       "prefix": "Xenbase",
-      "uri_format": "http://www.xenbase.org/gene/showgene.do?method=display&geneId=$1"
+      "uri_format": "https://bioregistry.io/xenbase:$1"
     },
     "contact": {
       "email": "troy_pells@yahoo.ca",

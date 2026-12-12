@@ -12547,6 +12547,9 @@ cl:
     pubmed: '21208450'
     title: Logical development of the cell ontology
     year: 2011
+  - doi: 10.1038/s41597-026-07173-8
+    title: The Cell Ontology in the age of single-cell omics
+    year: 2026
   rdf_uri_format: http://purl.obolibrary.org/obo/CL_$1
   repository: https://github.com/obophenotype/cell-ontology
   uri_format: http://purl.obolibrary.org/obo/CL_$1
@@ -20835,14 +20838,19 @@ dio-odi:
     across distributed information environments. It provides a shared, machine-readable
     terminology for researchers and practitioners working on digital identity, knowledge
     organization, semantic technologies, and AI-related systems.
+  download_rdf: https://vocab.danielberanek.cz/vocabulary/dio-odi-skos.ttl
   example: DIO
   github_request_issue: 2182
   homepage: https://vocab.danielberanek.cz/dio-odi
   keywords:
+  - computer science
   - digital identity
   - knowledge organization
+  - nfdixcs
   - semantic technologies
   license: CC-BY-4.0
+  mappings:
+    tib.ts: dioodi
   name: Digital Identity Optimization and Ontology of Digital Identity Reference Vocabulary
   pattern: ^[A-Z][A-Za-z0-9]*$
   preferred_prefix: dio-odi
@@ -54098,7 +54106,7 @@ molsim:
   preferred_prefix: MOLSIM
   repository: https://github.com/CPCLab/molsim-ontology
   uri_format: http://purl.obolibrary.org/obo/MOLSIM_$1
-  version: '2026-12-04'
+  version: '2026-12-11'
 mona:
   description: identifier for spectra in the MassBank of North America database
   example: FiehnLib001006
@@ -55412,6 +55420,55 @@ n4e:
     wikidata: Q108542504
   preferred_prefix: n4e
   uri_format: http://nfdi4earth.de/ontology/$1
+nace:
+  contact:
+    email: Ana.Franco@ec.europa.eu
+    name: Ana Franco Lopes
+  contributor:
+    email: noemi.betancort@suub.uni-bremen.de
+    github: nbetancort
+    name: Noemi Betancort Cabrera
+    orcid: 0000-0002-0156-3556
+  description: 'The "statistical classification of economic activities" in the European
+    Community, abbreviated as NACE, is the classification of economic activities in
+    the European Union (EU). The term NACE is derived from the French title: Nomenclature
+    statistique des activités économiques dans la Communauté européenne. Various NACE
+    versions have been developed since 1970. The newest version is [NACE revision
+    2 update 1](http://data.europa.eu/ux2/nace2.1/nace2.1) (NACE Rev. 2.1), which
+    is to be used for European statistics from 2025 onwards. It was adopted by the
+    European Commission in October 2022. For European statistics referring to the
+    period 2008-2024, the members of the [European Statistical System](https://ec.europa.eu/eurostat/web/european-statistical-system/overview)
+    (ESS) are using the version of NACE Revision 2 that was published in 2006 (NACE
+    Rev. 2). Statistics produced using NACE are comparable across Europe and, in general,
+    the world. The use of NACE is mandatory within the European Economic Area (EEA)
+    for all statistics presented according to economic activities. NACE is a classification
+    derived from ISIC, International Standard Industrial Classification of all Economic
+    Activities, for which the United Nations Statistics Division (UNSD) is the custodian.'
+  example: '3600'
+  github_request_issue: 2269
+  homepage: https://ec.europa.eu/eurostat/web/nace
+  keywords:
+  - economics
+  - statistics
+  mappings:
+    wikidata.property: P4496
+  name: Statistical Classification of Economic Activities in the EU
+  owners:
+  - name: Eurostat
+    ror: 033d3q980
+  pattern: ^\d{2,4}$
+  preferred_prefix: nace
+  publications:
+  - doi: 10.2785/3034037
+    title: 'Statistical classification of economic activities in the European Union
+      : 2026 edition'
+    year: 2026
+  reviewer:
+    email: cthoyt@gmail.com
+    github: cthoyt
+    name: Charles Tapley Hoyt
+    orcid: 0000-0003-4423-4370
+  uri_format: http://data.europa.eu/ux2/nace2.1/$1
 namerxn:
   contact:
     email: gregory.landrum@phys.chem.ethz.ch
@@ -69586,6 +69643,7 @@ propreo:
     uri_format: http://bio2rdf.org/propreo:$1
   rdf_uri_format: http://purl.obolibrary.org/obo/PROPREO_$1
   uri_format: http://purl.obolibrary.org/obo/PROPREO_$1
+  version: '1.1'
 pror:
   contact:
     email: tobias.hamann@wzl-iqs.rwth-aachen.de
@@ -79894,6 +79952,7 @@ sosa:
   - ess
   - iot
   - nfdi4chem
+  - nfdi4energy
   - nfdi4ing
   - ontology
   license: http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document
@@ -80637,6 +80696,7 @@ ssn:
   - methods
   - monitoring
   - nfdi4chem
+  - nfdi4energy
   - nfdi4ing
   - ontology
   - remote sensing

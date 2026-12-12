@@ -976,10 +976,10 @@
 @prefix genetree: <http://www.ensembl.org/Multi/GeneTree/Image?db=core;gt=> .
 @prefix genewiki: <http://plugins.biogps.org/cgi-bin/wp.cgi?id=> .
 @prefix genprop: <https://www.ebi.ac.uk/interpro/genomeproperties/#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix geo1: <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=> .
 @prefix geonames: <https://www.geonames.org/> .
 @prefix geonames.ontology: <http://www.geonames.org/ontology#> .
-@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
 @prefix geosparql.function: <http://www.opengis.net/def/function/geosparql/> .
 @prefix geosparql.rule: <http://www.opengis.net/def/rule/geosparql/> .
 @prefix gepris: <https://gepris.dfg.de/gepris/projekt/> .
@@ -1473,6 +1473,7 @@
 @prefix mycobank: <https://www.mycobank.org/page/Name%20details%20page/> .
 @prefix n2t: <https://n2t.net/.info/> .
 @prefix n4e: <http://nfdi4earth.de/ontology/> .
+@prefix nace: <http://data.europa.eu/ux2/nace2.1/> .
 @prefix nando: <https://nanbyodata.jp/disease/NANDO:> .
 @prefix nanostar: <https://nanostardb.org/nanostar/> .
 @prefix napdi: <https://repo.napdi.org/study/> .
@@ -3316,7 +3317,8 @@ bioregistry.collection:0000020 a bioregistry.schema:0000003 ;
         bioregistry:isced1997,
         bioregistry:isced2011,
         bioregistry:isced2013,
-        bioregistry:loc.demographicterms ;
+        bioregistry:loc.demographicterms,
+        bioregistry:nace ;
     doap:maintainer orcid:0000-0002-0156-3556,
         orcid:0000-0003-1793-9615 ;
     foaf:logo "https://www.nfdi.de/wp-content/uploads/2025/01/KonsortSWD-NFDI4society-300.png"^^xsd:anyURI .
@@ -9356,6 +9358,7 @@ CMEO is intended to interoperate with controlled vocabularies and common clinica
     doap:GitRepository "https://github.com/komi786/cmeo"^^xsd:anyURI ;
     doap:maintainer orcid:0000-0001-7292-1026 ;
     skos:exactMatch ontobee:CMEO,
+        bioportal:CMEO,
         ols:cmeo,
         obofoundry:cmeo ;
     dcat:keyword "obo",
@@ -44176,6 +44179,9 @@ ror:032hzb643 a foaf:Organization ;
 ror:032saz229 a foaf:Organization ;
     rdfs:label "The National Library of Norway" .
 
+ror:033d3q980 a foaf:Organization ;
+    rdfs:label "Eurostat" .
+
 ror:033p51247 a foaf:Organization ;
     rdfs:label "MindSpec Inc., Fairfax, Virginia" .
 
@@ -46716,6 +46722,8 @@ wikidata.property:P4394 dcterms:isPartOf bioregistry:wikidata.property .
 
 wikidata.property:P4495 dcterms:isPartOf bioregistry:wikidata.property .
 
+wikidata.property:P4496 dcterms:isPartOf bioregistry:wikidata.property .
+
 wikidata.property:P4537 dcterms:isPartOf bioregistry:wikidata.property .
 
 wikidata.property:P4550 dcterms:isPartOf bioregistry:wikidata.property .
@@ -48150,6 +48158,8 @@ bioportal:CLAO dcterms:isPartOf bioregistry:bioportal .
 bioportal:CLO dcterms:isPartOf bioregistry:bioportal .
 
 bioportal:CLYH dcterms:isPartOf bioregistry:bioportal .
+
+bioportal:CMEO dcterms:isPartOf bioregistry:bioportal .
 
 bioportal:CMO dcterms:isPartOf bioregistry:bioportal .
 
@@ -50492,6 +50502,8 @@ biolink.resource:CAID dcterms:isPartOf bioregistry:biolink.resource .
 biolink.resource:CID dcterms:isPartOf bioregistry:biolink.resource .
 
 biolink.resource:CLINVAR dcterms:isPartOf bioregistry:biolink.resource .
+
+biolink.resource:COB dcterms:isPartOf bioregistry:biolink.resource .
 
 biolink.resource:COG dcterms:isPartOf bioregistry:biolink.resource .
 
@@ -59361,6 +59373,28 @@ bioregistry:myco.tuber a sh:PrefixDeclaration,
     bioregistry.schema:0000012 false ;
     bioregistry.schema:0000023 "TubercuList" ;
     bioregistry.schema:0000027 myco.tuber:Rv1908c .
+
+bioregistry:nace a sh:PrefixDeclaration,
+        bioregistry.schema:0000001 ;
+    rdfs:label "Statistical Classification of Economic Activities in the EU" ;
+    dcterms:contributor orcid:0000-0002-0156-3556 ;
+    dcterms:description "The \"statistical classification of economic activities\" in the European Community, abbreviated as NACE, is the classification of economic activities in the European Union (EU). The term NACE is derived from the French title: Nomenclature statistique des activités économiques dans la Communauté européenne. Various NACE versions have been developed since 1970. The newest version is [NACE revision 2 update 1](http://data.europa.eu/ux2/nace2.1/nace2.1) (NACE Rev. 2.1), which is to be used for European statistics from 2025 onwards. It was adopted by the European Commission in October 2022. For European statistics referring to the period 2008-2024, the members of the [European Statistical System](https://ec.europa.eu/eurostat/web/european-statistical-system/overview) (ESS) are using the version of NACE Revision 2 that was published in 2006 (NACE Rev. 2). Statistics produced using NACE are comparable across Europe and, in general, the world. The use of NACE is mandatory within the European Economic Area (EEA) for all statistics presented according to economic activities. NACE is a classification derived from ISIC, International Standard Industrial Classification of all Economic Activities, for which the United Nations Statistics Division (UNSD) is the custodian."^^xsd:string ;
+    dcterms:isPartOf bioregistry:bioregistry ;
+    doap:maintainer [ rdfs:label "Ana Franco Lopes" ;
+            foaf:mbox "Ana.Franco@ec.europa.eu" ] ;
+    skos:exactMatch wikidata.property:P4496 ;
+    dcat:keyword "economics",
+        "statistics" ;
+    sh:namespace "http://data.europa.eu/ux2/nace2.1/"^^xsd:anyURI ;
+    sh:prefix "nace" ;
+    foaf:homepage "https://ec.europa.eu/eurostat/web/nace"^^xsd:anyURI ;
+    bioregistry.schema:0000005 "3600"^^xsd:string ;
+    bioregistry.schema:0000006 "http://data.europa.eu/ux2/nace2.1/$1"^^xsd:string ;
+    bioregistry.schema:0000008 "^\\d{2,4}$"^^xsd:string ;
+    bioregistry.schema:0000012 false ;
+    bioregistry.schema:0000021 orcid:0000-0003-4423-4370 ;
+    bioregistry.schema:0000026 ror:033d3q980 ;
+    bioregistry.schema:0000027 nace:3600 .
 
 bioregistry:nando a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
@@ -83501,6 +83535,7 @@ bioregistry:cob a sh:PrefixDeclaration,
         wikidata.property:Q113006456,
         biodivportal:COB,
         bioportal:COB,
+        biolink.resource:COB,
         tib.ts:cob,
         ols:cob,
         obofoundry:cob ;
@@ -84641,7 +84676,7 @@ bioregistry:geosparql a sh:PrefixDeclaration,
     bioregistry.schema:0000010 "https://opengeospatial.github.io/ogc-geosparql/geosparql11/geo.ttl"^^xsd:anyURI ;
     bioregistry.schema:0000012 false ;
     bioregistry.schema:0000023 "ogcgs" ;
-    bioregistry.schema:0000027 geosparql:hasDefaultGeometry .
+    bioregistry.schema:0000027 geo:hasDefaultGeometry .
 
 bioregistry:gnd a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
@@ -86878,9 +86913,6 @@ bioregistry:xpo a sh:PrefixDeclaration,
         bioregistry:xao ;
     bioregistry.schema:0000027 XPO:0100002 .
 
-orcid:0000-0002-0156-3556 rdfs:label "Noemi Betancort Cabrera" ;
-    foaf:mbox "noemi.betancort@suub.uni-bremen.de" .
-
 bioregistry:aism a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
     rdfs:label "Ontology for the Anatomy of the Insect SkeletoMuscular system" ;
@@ -87105,6 +87137,9 @@ bioregistry:uo a sh:PrefixDeclaration,
 
 orcid:0000-0001-5608-781X rdfs:label "Javier Millán Acosta" ;
     foaf:mbox "javier.millanacosta@maastrichtuniversity.nl" .
+
+orcid:0000-0002-0156-3556 rdfs:label "Noemi Betancort Cabrera" ;
+    foaf:mbox "noemi.betancort@suub.uni-bremen.de" .
 
 orcid:0000-0002-6388-446X rdfs:label "Malachi Griffith" ;
     foaf:mbox "mgriffit@wustl.edu" .
@@ -90060,6 +90095,7 @@ bioregistry:biolink.resource a bioregistry.schema:0000001,
         biolink.resource:CAID,
         biolink.resource:CID,
         biolink.resource:CLINVAR,
+        biolink.resource:COB,
         biolink.resource:COG,
         biolink.resource:CPT,
         biolink.resource:CTD.CHEMICAL,
@@ -91953,6 +91989,7 @@ Wikidata acts as central storage for the structured data of its Wikimedia sister
         wikidata.property:P4355,
         wikidata.property:P4394,
         wikidata.property:P4495,
+        wikidata.property:P4496,
         wikidata.property:P4537,
         wikidata.property:P4550,
         wikidata.property:P4616,
@@ -93666,6 +93703,7 @@ bioregistry:bioportal a sh:PrefixDeclaration,
         bioportal:CLAO,
         bioportal:CLO,
         bioportal:CLYH,
+        bioportal:CMEO,
         bioportal:CMO,
         bioportal:CMPO,
         bioportal:COB,
@@ -99271,6 +99309,7 @@ bioregistry:bioregistry a sh:PrefixDeclaration,
         bioregistry:mzspec,
         bioregistry:n2t,
         bioregistry:n4e,
+        bioregistry:nace,
         bioregistry:namerxn,
         bioregistry:nando,
         bioregistry:nanostar,
