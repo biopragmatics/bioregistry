@@ -2352,7 +2352,7 @@
       "description": "<p><strong>Allotrope Merged Ontology Suite</strong></p> <p>The AFO is an ontology suite that provides a standard vocabulary and semantic model for the representation of laboratory analytical processes. The AFO suite is aligned at the upper layer to the Basic Formal Ontology (BFO). The core domains modeled include: Equipment, Material, Process, and Results.</p> <p>license: http://purl.allotrope.org/voc/creative-commons-attribution-license<br/> rights: http://purl.allotrope.org/voc/copyright<br/></p>",
       "homepage": "http://purl.allotrope.org",
       "license": {
-        "name": "http://purl.allotrope.org/voc/attribution"
+        "name": "http://purl.allotrope.org/voc/copyright"
       },
       "name": "Allotrope Merged Ontology Suite",
       "prefix": "AFO",
@@ -2361,7 +2361,7 @@
           "url": "http://www.allotrope.org"
         }
       ],
-      "version": "REC/2026/09"
+      "version": "REC/2026/12"
     },
     "download_owl": "https://purl.allotrope.org/voc/afo/merged/REC/2025/03/merged-without-qudt-and-inferred.ttl",
     "example": "result#AFR_10001055",
@@ -12922,11 +12922,11 @@
       "description": "A high level datamodel of biological entities (genes, diseases, phenotypes, pathways, individuals, substances, etc) and their associations",
       "homepage": "https://biolink.github.io/biolink-model/",
       "license": {
-        "name": "CC0-1.0"
+        "name": "Apache-2.0"
       },
       "name": "Biolink Model",
       "prefix": "BIOLINK",
-      "version": "4.4.6"
+      "version": "4.6.0"
     },
     "contact": {
       "email": "cjmungall@lbl.gov",
@@ -25308,7 +25308,7 @@
       },
       "name": "Chemical Methods Ontology",
       "prefix": "CHMO",
-      "version": "2026-05-27"
+      "version": "2026-10-26"
     },
     "contact": {
       "email": "batchelorc@rsc.org",
@@ -27777,7 +27777,7 @@
     },
     "biolink.resource": {
       "prefix": "CLINVAR",
-      "uri_format": "https://bioregistry.io/clinvar.variation:$1"
+      "uri_format": "http://identifiers.org/clinvar/$1"
     },
     "cellosaurus.resource": {
       "description": "Polymorphism and mutation databases",
@@ -28663,7 +28663,7 @@
           "url": "http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3361058/"
         }
       ],
-      "version": "2026-11-28"
+      "version": "2026-12-12"
     },
     "example": "0001350",
     "fairsharing": {
@@ -49111,7 +49111,7 @@
           "url": "https://github.com/evidenceontology/evidenceontology"
         }
       ],
-      "version": "releases/2026-07-10"
+      "version": "releases/2026-12-15"
     },
     "contributor_extras": [
       {
@@ -51058,7 +51058,7 @@
       "homepage": "http://www.ebi.ac.uk/efo",
       "name": "Experimental Factor Ontology",
       "prefix": "EFO",
-      "version": "3.96.0"
+      "version": "3.97.0"
     },
     "cellosaurus.resource": {
       "description": "Experimental variables resources",
@@ -53355,7 +53355,7 @@
       },
       "name": "Emotion Response Ontology",
       "prefix": "EMRO",
-      "version": "2026-11-09"
+      "version": "2026-12-17"
     },
     "example": "0000001",
     "license": "CC-BY-4.0",
@@ -77415,11 +77415,14 @@
         "email": "diapriid@gmail.com",
         "name": "HAO developers"
       },
-      "description": "A structured controlled vocabulary of the anatomy of the Hymenoptera (bees, wasps, sawflies and ants)",
+      "description": "A structured controlled vocabulary of the anatomy of the Hymenoptera (bees, wasps, sawflies and ants), The Hymenoptera Anatomy Ontology (HAO) contains terms used to describe Hymenoptera anatomy phenotypes.",
       "homepage": "http://hymao.org",
+      "license": {
+        "name": "CC-BY-4.0"
+      },
       "name": "Hymenoptera Anatomy Ontology",
       "prefix": "HAO",
-      "version": "2023-06-01"
+      "version": "2026-12-17"
     },
     "example": "0000187",
     "fairsharing": {
@@ -83449,6 +83452,10 @@
       "prefix": "ICD10CM",
       "version": "2026"
     },
+    "biolink.resource": {
+      "prefix": "ICD10CM",
+      "uri_format": "https://bioregistry.io/icd10cm:$1"
+    },
     "bioportal": {
       "description": "International Classification of Diseases, 10th Edition, Clinical Modification",
       "homepage": "https://www.cdc.gov/nchs/icd/icd-10-cm.htm",
@@ -83527,6 +83534,7 @@
     "license": "CC-BY-ND-3.0-IGO",
     "mappings": {
       "aberowl": "ICD10CM",
+      "biolink.resource": "ICD10CM",
       "bioportal": "ICD10CM",
       "fairsharing": "FAIRsharing.hpvbxb",
       "hl7": "6.90",
@@ -112184,7 +112192,7 @@
       },
       "name": "Molecular Simulation Ontology",
       "prefix": "MOLSIM",
-      "version": "2026-12-11"
+      "version": "2026-12-18"
     },
     "contact": {
       "email": "f.musyaffa@fz-juelich.de",
@@ -112685,7 +112693,8 @@
         "name": "CC-BY-4.0"
       },
       "name": "Molecular Process Ontology",
-      "prefix": "MOP"
+      "prefix": "MOP",
+      "version": "2026-10-26"
     },
     "download_obo": "https://raw.githubusercontent.com/rsc-ontologies/rxno/master/mop.obo",
     "example": "0000079",
@@ -113792,7 +113801,7 @@
           "url": "http://database.oxfordjournals.org/content/2013/bat009.long"
         }
       ],
-      "version": "4.2.23"
+      "version": "4.2.24"
     },
     "example": "1000560",
     "license": "CC-BY-3.0",
@@ -133962,6 +133971,10 @@
     }
   },
   "pathbank": {
+    "biolink.resource": {
+      "prefix": "PathBank",
+      "uri_format": "https://pathbank.org/view/$1"
+    },
     "contact": {
       "email": "david.wishart@ualberta.ca",
       "github": "DavidWishartLab",
@@ -134068,6 +134081,7 @@
     "license": "ODbL-1.0",
     "logo": "https://pathbank.org/assets/pathbank_banner-2f8ec31838b9f453482e0748c0da1b7ebbb77b0f2b1a6e60ff1222ca0984db07.png",
     "mappings": {
+      "biolink.resource": "PathBank",
       "fairsharing": "FAIRsharing.3xwMon",
       "integbio": "nbdc02670",
       "togoid": "Pathbank"
@@ -169245,6 +169259,10 @@
     "bartoc": {
       "description": "An OWL 2 ontology for describing parameter-specified delivery of structured sensory input — techniques, protocols, implementations, exposure conditions, observations, safety metadata, and evidence-qualified claims — with a multilingual SKOS vocabulary (frequency bands, modalities, mechanisms, techniques, evidence tiers) and SHACL validation shapes.",
       "homepage": "https://w3c-cg.github.io/sstim/ontology/docs/",
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
       "name": "Sensory Stimulation Ontology",
       "prefix": "21154",
       "short_names": [
@@ -169258,7 +169276,7 @@
         "name": "Renato Fabbri"
       },
       "description": "An OWL 2 ontology with a multilingual SKOS vocabulary (frequency bands, modalities, mechanisms, techniques, evidence tiers) for parameter-specified delivery of structured sensory input — techniques, protocols, implementations, exposure conditions, observations, safety metadata, and evidence-qualified claims across auditory, visual, and tactile modalities., An OWL 2 ontology for describing parameter-specified delivery of structured sensory input, including techniques, and evidence-qualified claims., The stimulus-description half of the SSTIM Core Profile: engine-independent specifications, channels, regime, duration, and optional stimulation target., The ADR 0034–0037 neuromodulation, neurostimulation, self-regulation, neural-facet, and neuroplasticity extension., Reusable technique, framework, protocol, and implementation semantics, independent of neuromodulation and evidence claims., Reusable SSTIM module for the sensory-stimulation ecosystem: a neutral agent umbrella, qualified relationship and membership records, implementation responsibility, a retractable approved public projection, append-only private operational activities, and controlled relationship, purpose, and outcome vocabularies. Carries no personal data; named agents are curated implementation data., Reusable SSTIM module for separating physical delivery medium, perceived modality, device capability, body placement, comfort boundary, experiment context, effect claims, and knowledge status., Planned stimulation interventions, session specifications and executions, configuration overrides, and consent-governed self-reports., Optional shared descriptors used across SSTIM concerns: bands, temporal structure, delivery approach, cautions, and calibrated channel quantities., Optional range axioms connecting generic evidence scope and basis relations to exposure profiles and experiment contexts., Optional outcome relations connecting generic evidence concepts with neuromodulation access-route, target-site, system, and phenomenon facets., Multilingual SKOS concept schemes and dual-typed controlled values for sensory stimulation modalities, evidence, session reporting, and implementation metadata., Generic engine configurations, tracks, defaults, revision links, and configuration-to-stimulus, technique, and caution relations., Evidence assessments, atomic propositions, qualified bases, scope, references, searches, reviews, provenance, and public-claim governance., Conservatively scoped mappings from SSTIM classes and concepts to verified Wikidata and OBO Foundry resources., Characteristic physical delivery media asserted for vocabulary-owned stimulation and neuromodulation techniques., BSC-specific voice, grouping, permutation, audio synthesis, haptic, and authoring parameters over the generic configuration and session model.",
-      "homepage": "https://w3c-cg.github.io/sstim/ontology/docs/",
+      "homepage": "https://w3id.org/sstim",
       "license": {
         "name": "CC-BY-4.0"
       },
@@ -193261,7 +193279,7 @@
       },
       "name": "Vertebrate Trait Ontology",
       "prefix": "VT",
-      "version": "2026-11-06"
+      "version": "2026-12-11"
     },
     "bioportal": {
       "contact": {
@@ -193279,7 +193297,7 @@
           "url": "https://www.animalgenome.org/bioinfo/projects/vt/"
         }
       ],
-      "version": "2026-12-11"
+      "version": "2026-12-18"
     },
     "download_obo": "https://github.com/AnimalGenome/vertebrate-trait-ontology/raw/master/current_release/vt.obo",
     "example": "0000685",
@@ -198637,7 +198655,7 @@
           "url": "http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3361058/"
         }
       ],
-      "version": "2026-11-14"
+      "version": "2026-12-12"
     },
     "example": "0000780",
     "fairsharing": {
