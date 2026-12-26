@@ -11,7 +11,7 @@ __all__ = [
     "get_version",
 ]
 
-VERSION = "0.16.4"
+VERSION = "0.16.5-dev"
 
 
 def get_git_hash() -> str | None:
