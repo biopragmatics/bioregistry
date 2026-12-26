@@ -976,10 +976,10 @@
 @prefix genetree: <http://www.ensembl.org/Multi/GeneTree/Image?db=core;gt=> .
 @prefix genewiki: <http://plugins.biogps.org/cgi-bin/wp.cgi?id=> .
 @prefix genprop: <https://www.ebi.ac.uk/interpro/genomeproperties/#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix geo1: <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=> .
 @prefix geonames: <https://www.geonames.org/> .
 @prefix geonames.ontology: <http://www.geonames.org/ontology#> .
-@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
 @prefix geosparql.function: <http://www.opengis.net/def/function/geosparql/> .
 @prefix geosparql.rule: <http://www.opengis.net/def/rule/geosparql/> .
 @prefix gepris: <https://gepris.dfg.de/gepris/projekt/> .
@@ -30023,7 +30023,8 @@ bioregistry:pathbank a sh:PrefixDeclaration,
     dcterms:description "PathBank is an interactive, visual database containing more than 100 000 machine-readable pathways found in model organisms such as humans, mice, E. coli, yeast, and Arabidopsis thaliana."^^xsd:string ;
     dcterms:isPartOf bioregistry:bioregistry ;
     doap:maintainer orcid:0000-0002-3207-2434 ;
-    skos:exactMatch integbio:nbdc02670,
+    skos:exactMatch biolink.resource:PathBank,
+        integbio:nbdc02670,
         fairsharing:FAIRsharing.3xwMon,
         togoid:Pathbank ;
     dcat:keyword "animal genetics",
@@ -50560,6 +50561,8 @@ biolink.resource:HsapDv dcterms:isPartOf bioregistry:biolink.resource .
 
 biolink.resource:ICD10 dcterms:isPartOf bioregistry:biolink.resource .
 
+biolink.resource:ICD10CM dcterms:isPartOf bioregistry:biolink.resource .
+
 biolink.resource:ICD9 dcterms:isPartOf bioregistry:biolink.resource .
 
 biolink.resource:INO dcterms:isPartOf bioregistry:biolink.resource .
@@ -50619,6 +50622,8 @@ biolink.resource:PHARMGKB.PATHWAYS dcterms:isPartOf bioregistry:biolink.resource
 biolink.resource:PHARMGKB.VARIANT dcterms:isPartOf bioregistry:biolink.resource .
 
 biolink.resource:PMC dcterms:isPartOf bioregistry:biolink.resource .
+
+biolink.resource:PathBank dcterms:isPartOf bioregistry:biolink.resource .
 
 biolink.resource:PathWhiz dcterms:isPartOf bioregistry:biolink.resource .
 
@@ -57114,6 +57119,7 @@ bioregistry:icd10cm a sh:PrefixDeclaration,
     skos:exactMatch aberowl:ICD10CM,
         wikidata:P4229,
         bioportal:ICD10CM,
+        biolink.resource:ICD10CM,
         fairsharing:FAIRsharing.hpvbxb,
         hl7:6.90 ;
     dcat:keyword "biomedical science",
@@ -84681,7 +84687,7 @@ bioregistry:geosparql a sh:PrefixDeclaration,
     bioregistry.schema:0000010 "https://opengeospatial.github.io/ogc-geosparql/geosparql11/geo.ttl"^^xsd:anyURI ;
     bioregistry.schema:0000012 false ;
     bioregistry.schema:0000023 "ogcgs" ;
-    bioregistry.schema:0000027 geosparql:hasDefaultGeometry .
+    bioregistry.schema:0000027 geo:hasDefaultGeometry .
 
 bioregistry:gnd a sh:PrefixDeclaration,
         bioregistry.schema:0000001 ;
@@ -90129,6 +90135,7 @@ bioregistry:biolink.resource a bioregistry.schema:0000001,
         biolink.resource:HCPCS,
         biolink.resource:HsapDv,
         biolink.resource:ICD10,
+        biolink.resource:ICD10CM,
         biolink.resource:ICD9,
         biolink.resource:INO,
         biolink.resource:IUPHARobj,
@@ -90159,6 +90166,7 @@ bioregistry:biolink.resource a bioregistry.schema:0000001,
         biolink.resource:PHARMGKB.PATHWAYS,
         biolink.resource:PHARMGKB.VARIANT,
         biolink.resource:PMC,
+        biolink.resource:PathBank,
         biolink.resource:PathWhiz,
         biolink.resource:PomBase,
         biolink.resource:RO,

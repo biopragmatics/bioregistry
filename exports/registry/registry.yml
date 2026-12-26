@@ -4862,7 +4862,7 @@ bervo:
   preferred_prefix: BERVO
   repository: https://github.com/bioepic-data/bervo
   uri_format: https://w3id.org/bervo/BERVO_$1
-  version: '2026-12-02'
+  version: '2026-12-21'
 bfo:
   appears_in:
   - ado
@@ -41725,6 +41725,16 @@ ifloprop:
   pattern: ^[A-Za-z0-9]+$
   preferred_prefix: ifloprop
   uri_format: https://purl.infoflora.ch/concept/ifloprop/$1
+ifltaxon:
+  description: Taxonym identifiers used in the InfoFlora API and data formats.
+  example: '1000000'
+  homepage: https://www.infoflora.ch/
+  mappings:
+    miriam: ifltaxon
+  name: InfoFlora Taxonyms
+  pattern: ^e?[0-9]+$
+  preferred_prefix: ifltaxon
+  uri_format: https://purl.infoflora.ch/taxonomy/taxonyms/$1
 igrhcellid:
   description: Cell line databases/resources
   example: ACHN
@@ -54107,7 +54117,7 @@ molsim:
   preferred_prefix: MOLSIM
   repository: https://github.com/CPCLab/molsim-ontology
   uri_format: http://purl.obolibrary.org/obo/MOLSIM_$1
-  version: '2026-12-18'
+  version: '2026-12-25'
 mona:
   description: identifier for spectra in the MassBank of North America database
   example: FiehnLib001006
@@ -80923,7 +80933,7 @@ sstim:
     name: Charles Tapley Hoyt
     orcid: 0000-0003-4423-4370
   uri_format: https://w3id.org/sstim#$1
-  version: 0.21.0
+  version: 0.22.0
 sstim.ecosystem:
   contact:
     email: renato.fabbri@gmail.com
@@ -90561,6 +90571,7 @@ treefam:
     github: fabsta
     name: Fabian Schreiber
     orcid: 0000-0001-9150-5706
+  deprecated: true
   description: TreeFam is a database of phylogenetic trees of gene families found
     in animals. Automatically generated trees are curated, to create a curated resource
     that presents the accurate evolutionary history of all animal gene families, as
