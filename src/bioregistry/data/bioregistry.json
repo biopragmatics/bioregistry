@@ -1561,6 +1561,15 @@
     }
   },
   "addicto": {
+    "bioportal": {
+      "contact": {
+        "email": "robertwest100@gmail.com",
+        "name": "Robert West"
+      },
+      "description": "The Addiction Ontology (AddictO) represents entities relevant to all aspects of addiction research and clinical practice. It includes the E-Cigarette Ontology (E-CigO) and is based on Basic Formal Ontology (BFO).",
+      "name": "Addiction Ontology",
+      "prefix": "ADDICTO"
+    },
     "contact": {
       "email": "robertwest100@gmail.com",
       "github": "robertjwest",
@@ -1578,6 +1587,7 @@
     "example": "0000447",
     "logo": "https://addictovocab.org/images/logo.svg",
     "mappings": {
+      "bioportal": "ADDICTO",
       "ols": "addicto"
     },
     "ols": {
@@ -7989,6 +7999,10 @@
       "prefix": "ATC",
       "uri_format": "http://identifiers.org/atc/$1"
     },
+    "biolink.resource": {
+      "prefix": "ATC",
+      "uri_format": "http://purl.bioontology.org/ontology/ATC/$1"
+    },
     "bioportal": {
       "contact": {
         "email": "whocc@fhi.no",
@@ -8070,6 +8084,7 @@
       "aberowl": "ATC",
       "bartoc": "449",
       "biocontext": "ATC",
+      "biolink.resource": "ATC",
       "bioportal": "ATC",
       "edam.data": "3103",
       "fairsharing": "FAIRsharing.1a27h8",
@@ -8201,9 +8216,9 @@
       ],
       "homepage": "https://www.whocc.no/",
       "name": "ATC code",
-      "pattern": "^[A-V]([0-9][0-9]([A-Z]([A-Z]([0-9][0-9])?)?)?)[0-9]$",
+      "pattern": "^[A-V]([0-9]{2}([A-Z]([A-Z]([0-9]{2})?)?)?)?$",
       "prefix": "P267",
-      "uri_format": "https://www.whocc.no/atc_ddd_index/?code=$1"
+      "uri_format": "https://atcddd.fhi.no/atc_ddd_index/?code=$1"
     }
   },
   "atcc": {
@@ -23010,7 +23025,7 @@
       ],
       "description": "ChEBI (Chemical Entities of Biological Interest) is a free dictionary of small molecular entities, including distinct atoms, molecules, ions, radicals, and complexes. These entities can be natural or synthetic, used in or affecting biological processes. The term \"small\" excludes genome-encoded entities like nucleic acids and proteins. ChEBI also includes classes of molecular entities and their parts, such as substituent groups or atoms.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/chebi/257/chebi.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/chebi/258/chebi.owl"
       },
       "homepage": "http://www.ebi.ac.uk/chebi",
       "keywords": [
@@ -25443,7 +25458,7 @@
       },
       "description": "CHMO, the chemical methods ontology, describes methods used to collect data in chemical experiments, such as mass spectrometry and electron microscopy prepare and separate material for further analysis, such as sample ionisation, chromatography, and electrophoresis synthesise materials, such as epitaxy and continuous vapour deposition It also describes the instruments used in these experiments, such as mass spectrometers and chromatography columns. It is intended to be complementary to the Ontology for Biomedical Investigations (OBI).",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/chmo/releases/2026-05-27/chmo.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/chmo/releases/2026-10-26/chmo.owl"
       },
       "homepage": "https://github.com/rsc-ontology/rsc-cmo",
       "keywords": [
@@ -42959,6 +42974,7 @@
         }
       ],
       "description": "SKOS reference vocabulary derived from the DIO/ODI corpus.",
+      "homepage": "https://vocab.danielberanek.cz/dio-odi/",
       "keywords": [
         "NFDIxCS",
         "computer science"
@@ -46273,7 +46289,7 @@
       },
       "name": "The Drug Ontology",
       "prefix": "DRON",
-      "version": "2026-09-19"
+      "version": "2026-12-29"
     },
     "download_json": "http://purl.obolibrary.org/obo/dron.json",
     "download_obo": "http://purl.obolibrary.org/obo/dron.obo",
@@ -51236,7 +51252,7 @@
       },
       "description": "The Experimental Factor Ontology (EFO) provides a systematic description of many experimental variables available in EBI databases, and for projects such as the NHGRI-EBI GWAS catalog. It combines parts of several biological ontologies, such as UBERON anatomy, ChEBI chemical compounds, Cell Ontology and the Monarch Disease Ontology (MONDO). The scope of EFO is to support the annotation, analysis and visualization of data handled by many groups at the EBI and as the core ontology for Open Targets.",
       "extras": {
-        "version.iri": "http://www.ebi.ac.uk/efo/releases/v3.96.0/efo.owl"
+        "version.iri": "http://www.ebi.ac.uk/efo/releases/v3.97.0/efo.owl"
       },
       "homepage": "https://www.ebi.ac.uk/efo/",
       "keywords": [
@@ -52864,7 +52880,7 @@
       },
       "description": "The EM Glossary is a widespread community effort to harmonize terminology in the electron and ion microscopies. It is created in a not-for profit collaboration between academic and non-university research institutions including domain and metadata experts. It provides harmonized terminology for application level semantic artifacts to source from and align with.",
       "extras": {
-        "version.iri": "https://purls.helmholtz-metadaten.de/emg/v3.0.0/"
+        "version.iri": "https://purls.helmholtz-metadaten.de/emg/v3.1.0/"
       },
       "homepage": "https://emglossary.helmholtz-metadaten.de/",
       "keywords": [
@@ -56350,6 +56366,9 @@
         }
       ],
       "description": "EnvThes compiles a set of terms in order to describe in a harmonised way data resulting from observations and measurements of ecosystem processes across different domain specific sciences. It is used by DEIMS-SDR for common keywords for annotation and quering metadata purposes.",
+      "extras": {
+        "version.iri": "https://github.com/LTER-Europe/EnvThes/releases/tag/v5.1.0"
+      },
       "homepage": "https://vocabs.lter-europe.net/envthes/en/",
       "keywords": [
         "ESS",
@@ -62172,7 +62191,7 @@
       },
       "description": "The Flora Phenotype Ontology (FLOPO) is an ontology of phenotypes reported in Floras. The original version was developed at the pro-iBiosphere Hackathon in Leiden. This is the pre-classified version of the ontology. The Flora Phenotype Ontology is generated from the Flora Malesiana, Flora Gabon, Flora of Central Africa, and a collection of Kew's African Floras. Every class in the ontology has at least one taxon annotation. The (draft) taxon annotation are available at http://jagannath.pdn.cam.ac.uk/plant/flora/clean-rerun/ .",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/flopo/releases/2026-11-24/flopo.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/flopo/releases/2026-12-24/flopo.owl"
       },
       "keywords": [
         "DataPLANT",
@@ -70433,7 +70452,7 @@
       "artifacts": [
         {
           "type": "owl",
-          "url": "https://terminologies.gfbio.org/terms/ets/pages/ets.owl"
+          "url": "https://raw.githubusercontent.com/EcologicalTraitData/ETS/refs/heads/master/ets.owl"
         }
       ],
       "description": "The Ecological Trait-data Standard defines terms for the use in datasets containing quantitative and qualitative functional traits.",
@@ -72718,7 +72737,7 @@
       "homepage": "http://www.geneontology.org",
       "name": "Gene Ontology",
       "prefix": "GO",
-      "version": "2026-07-26"
+      "version": "2026-11-30"
     },
     "contributor_extras": [
       {
@@ -81011,7 +81030,7 @@
       ],
       "description": "The Human Phenotype Ontology (HPO) provides a standardized vocabulary of phenotypic abnormalities and clinical features encountered in human disease.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/hp/releases/2026-09-01/hp.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/hp/releases/2026-12-09/hp.owl"
       },
       "homepage": "https://hpo.jax.org/app/",
       "keywords": [
@@ -90967,7 +90986,7 @@
     "tib.ts": {
       "description": "The IOF Core Ontology contains notions found to be common across multiple manufacturing domains. This file is an RDF implementation of these notions. The ontology utilizes the Basic Formal Ontology or BFO as a top-level ontology but also borrows terms from various domain-independent or mid-level ontologies. The purpose of the ontology is to serve as a foundation for ensuring consistency and interoperability across various domain-specific reference ontologies the IOF publishes.",
       "extras": {
-        "version.iri": "https://spec.industrialontologies.org/ontology/202603/core/Core/"
+        "version.iri": "https://spec.industrialontologies.org/ontology/202604/core/Core/"
       },
       "homepage": "https://oagi.org/pages/Released-Ontologies",
       "keywords": [
@@ -100574,6 +100593,12 @@
       "orcid": "0000-0003-4423-4370"
     },
     "tib.ts": {
+      "artifacts": [
+        {
+          "type": "rdf",
+          "url": "https://git.rwth-aachen.de/nfdi4ing/metadata4ing/metadata4ing/-/raw/develop/metadata4ing.ttl"
+        }
+      ],
       "contact": {
         "email": "metadata4ing@nfdi4ing.de"
       },
@@ -102482,7 +102507,7 @@
       },
       "name": "Medical Action Ontology",
       "prefix": "MAXO",
-      "version": "2026-01-15"
+      "version": "2026-12-30"
     },
     "example": "0000008",
     "fairsharing": {
@@ -112213,7 +112238,7 @@
       },
       "name": "Molecular Simulation Ontology",
       "prefix": "MOLSIM",
-      "version": "2026-12-25"
+      "version": "2027-01-01"
     },
     "contact": {
       "email": "f.musyaffa@fz-juelich.de",
@@ -112819,7 +112844,7 @@
       },
       "description": "MOP is the molecular process ontology. It contains the molecular processes that underlie the name reaction ontology RXNO, for example cyclization, methylation and demethylation.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/mop/releases/2022-05-11/mop.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/mop/releases/2026-10-26/mop.owl"
       },
       "homepage": "https://github.com/rsc-ontology/rxno",
       "keywords": [
@@ -112832,7 +112857,7 @@
         "spdx": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "name": "MOP",
+      "name": "Molecular Process Ontology",
       "prefix": "mop",
       "tracker": "https://github.com/rsc-ontology/rxno/issues"
     },
@@ -113822,7 +113847,7 @@
           "url": "http://database.oxfordjournals.org/content/2013/bat009.long"
         }
       ],
-      "version": "4.2.24"
+      "version": "4.2.25"
     },
     "example": "1000560",
     "license": "CC-BY-3.0",
@@ -113957,7 +113982,7 @@
       ],
       "description": "A structured controlled vocabulary for the annotation of experiments concerned with proteomics mass spectrometry.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/ms/4.2.18/ms.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/ms/4.2.24/ms.owl"
       },
       "homepage": "http://www.psidev.info/groups/controlled-vocabularies",
       "keywords": [
@@ -116693,6 +116718,10 @@
     }
   },
   "ncbi.gc": {
+    "biolink.resource": {
+      "prefix": "GC",
+      "uri_format": "https://bioregistry.io/ncbi.gc:$1"
+    },
     "comment": "see comment here: https://github.com/obophenotype/ncbitaxon/issues/47",
     "contact": {
       "email": "elzanowski@biol.uni.wroc.pl",
@@ -116717,6 +116746,9 @@
     ],
     "license": "public-domain",
     "logo": "https://www.ncbi.nlm.nih.gov/corehtml/logo256.gif",
+    "mappings": {
+      "biolink.resource": "GC"
+    },
     "name": "NCBI Genetic Code",
     "pattern": "^\\d+$",
     "references": [
@@ -117991,7 +118023,7 @@
       },
       "name": "National Cancer Institute Thesaurus",
       "prefix": "NCIT",
-      "version": "26.11e"
+      "version": "26.12d"
     },
     "cellosaurus.resource": {
       "description": "Medical resources",
@@ -123547,6 +123579,10 @@
       "prefix": "OBA",
       "version": "2026-12-21"
     },
+    "biolink.resource": {
+      "prefix": "OBA",
+      "uri_format": "http://purl.obolibrary.org/obo/OBA_$1"
+    },
     "bioportal": {
       "contact": {
         "email": "cjmungall@lbl.gov",
@@ -123588,6 +123624,7 @@
       "agroportal": "OBA",
       "biocontext": "OBA",
       "biodivportal": "OBA",
+      "biolink.resource": "OBA",
       "bioportal": "OBA",
       "fairsharing": "FAIRsharing.mp0rwf",
       "obofoundry": "oba",
@@ -125738,12 +125775,13 @@
       ],
       "description": "The Open Energy Ontology is an ontology for all aspects of the energy modelling domain.\nIt is developed in four main modules: 'oeo-model', a module for all entities related to models and modelling; 'oeo-physical', a module for all entities related to the world of energy and energy generation; 'oeo-social', a module for all relevant social and economic aspects of the energy domain; 'oeo-shared', a module to cover entities and relations needed in all of the modules above to prevent them getting implemented multiple times.\nA supplementary module is the oeo-physical-axioms module, which contains general class axioms.",
       "extras": {
-        "version.iri": "https://openenergyplatform.org/ontology/oeo/releases/2.14.0/oeo.owl"
+        "version.iri": "https://openenergyplatform.org/ontology/oeo/releases/2.15.0/oeo.owl"
       },
       "homepage": "https://openenergyplatform.org/ontology/",
       "keywords": [
         "NFDI4ING",
         "NFDI4Energy",
+        "ENERO Foundry",
         "mechanical engineering, energy technology",
         "engineering"
       ],
@@ -157432,9 +157470,9 @@
       "contact": {
         "email": "chemistry-ontologies@googlegroups.com"
       },
-      "description": "RXNO is the name reaction ontology. It contains more than 500 classes representing organic reactions such as the Diels–Alder cyclization.",
+      "description": "RXNO, the name reaction ontology, connects organic name reactions such as the Diels-Alder cyclization and the Cannizzaro reaction to their roles in an organic synthesis.",
       "extras": {
-        "version.iri": "http://purl.obolibrary.org/obo/rxno/releases/2021-12-16/rxno.owl"
+        "version.iri": "http://purl.obolibrary.org/obo/rxno/releases/2026-10-29/rxno.owl"
       },
       "homepage": "https://github.com/rsc-ontology/rxno",
       "keywords": [
@@ -157447,7 +157485,7 @@
         "spdx": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "name": "RXNO",
+      "name": "Name Reaction Ontology",
       "prefix": "rxno",
       "tracker": "https://github.com/rsc-ontology/rxno/issues"
     },
@@ -164739,7 +164777,7 @@
       ],
       "description": "The Semanticscience Integrated Ontology (SIO) provides a simple, integrated ontology of types and relations for rich description of objects, processes and their attributes.",
       "extras": {
-        "version.iri": "http://semanticscience.org/ontology/sio/v1.62/sio-release.owl"
+        "version.iri": "http://semanticscience.org/ontology/sio/v1.64/sio-release.owl"
       },
       "homepage": "https://github.com/MaastrichtU-IDS/semanticscience",
       "keywords": [
@@ -169384,7 +169422,8 @@
     "mappings": {
       "bartoc": "21154",
       "bioportal": "SSTIM",
-      "fairsharing": "FAIRsharing.660ff4"
+      "fairsharing": "FAIRsharing.660ff4",
+      "tib.ts": "sstim"
     },
     "name": "Sensory Stimulation Ontology",
     "pattern": "^[A-Za-z][A-Za-z0-9]*$",
@@ -169401,6 +169440,25 @@
       "github": "cthoyt",
       "name": "Charles Tapley Hoyt",
       "orcid": "0000-0003-4423-4370"
+    },
+    "tib.ts": {
+      "description": "The Sensory Stimulation Ontology (SSTIM) is an open, modular OWL ontology for describing structured sensory stimulation across auditory, visual, tactile, and other modalities. It provides standardized concepts for stimulation techniques, stimulus parameters, exposure conditions, protocols, sessions, observations, safety metadata, and evidence-qualified claims. Developed through the W3C Sensory Stimulation Vocabulary Community Group, SSTIM supports semantic interoperability, reproducibility, and evidence-aware representation of sensory stimulation in scientific research and technological applications.",
+      "extras": {
+        "version.iri": "https://w3id.org/sstim/0.22.0"
+      },
+      "homepage": "https://w3id.org/sstim",
+      "keywords": [
+        "life sciences, biology"
+      ],
+      "license": {
+        "name": "CC-BY 4.0",
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "name": "Sensory Stimulation Ontology (SSTIM)",
+      "prefix": "sstim",
+      "tracker": "https://github.com/w3c-cg/sstim/issues",
+      "uri_format": "https://w3id.org/sstim#$1"
     },
     "uri_format": "https://w3id.org/sstim#$1"
   },
@@ -187189,7 +187247,7 @@
       "name": "UniProt protein ID",
       "pattern": "^([OPQ][0-9][A-Z0-9]|[A-NR-Z][0-9][A-Z])[A-Z0-9][A-Z0-9][0-9]([A-Z][A-Z0-9][A-Z0-9][0-9])?$",
       "prefix": "P352",
-      "uri_format": "https://www.uniprot.org/uniprot/$1",
+      "uri_format": "https://www.uniprot.org/uniprotkb/$1/entry",
       "uri_format_rdf": "http://purl.uniprot.org/uniprot/$1",
       "xrefs": {
         "miriam": "uniprot",
@@ -189424,7 +189482,7 @@
     },
     "biolink.resource": {
       "prefix": "VANDF",
-      "uri_format": "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/$1"
+      "uri_format": "http://purl.bioontology.org/ontology/VANDF/$1"
     },
     "bioportal": {
       "contact": {

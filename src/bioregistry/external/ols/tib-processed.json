@@ -131,6 +131,21 @@
     "name": "Agronomy Ontology",
     "tracker": "https://github.com/AgriculturalSemantics/agro/issues/"
   },
+  "agrontology": {
+    "description": "Agrontology is the Web Ontology Language (OWL) vocabulary providing a set of domain properties to the AGROVOC thesaurus.",
+    "homepage": "https://www.fao.org/agrovoc/agrontology",
+    "keywords": [
+      "ESS",
+      "earth sciences"
+    ],
+    "license": {
+      "name": "CC-BY 4.0",
+      "spdx": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "name": "Agrontology",
+    "uri_format": "http://aims.fao.org/aos/agrontology$1"
+  },
   "amv": {
     "description": "AMV v1.0 was first published on June 16, 2021. This is the revised version dated on February 6, 2023.",
     "extras": {
@@ -631,6 +646,7 @@
     "homepage": "https://climatepolicyatlas.org/index.html",
     "keywords": [
       "NFDI4Energy",
+      "ENERO Foundry",
       "mechanical engineering, energy technology",
       "chemical and environmental engineering"
     ],
@@ -712,7 +728,7 @@
     ],
     "description": "ChEBI (Chemical Entities of Biological Interest) is a free dictionary of small molecular entities, including distinct atoms, molecules, ions, radicals, and complexes. These entities can be natural or synthetic, used in or affecting biological processes. The term \"small\" excludes genome-encoded entities like nucleic acids and proteins. ChEBI also includes classes of molecular entities and their parts, such as substituent groups or atoms.",
     "extras": {
-      "version.iri": "http://purl.obolibrary.org/obo/chebi/257/chebi.owl"
+      "version.iri": "http://purl.obolibrary.org/obo/chebi/258/chebi.owl"
     },
     "homepage": "http://www.ebi.ac.uk/chebi",
     "keywords": [
@@ -813,7 +829,7 @@
     },
     "description": "CHMO, the chemical methods ontology, describes methods used to collect data in chemical experiments, such as mass spectrometry and electron microscopy prepare and separate material for further analysis, such as sample ionisation, chromatography, and electrophoresis synthesise materials, such as epitaxy and continuous vapour deposition It also describes the instruments used in these experiments, such as mass spectrometers and chromatography columns. It is intended to be complementary to the Ontology for Biomedical Investigations (OBI).",
     "extras": {
-      "version.iri": "http://purl.obolibrary.org/obo/chmo/releases/2026-05-27/chmo.owl"
+      "version.iri": "http://purl.obolibrary.org/obo/chmo/releases/2026-10-26/chmo.owl"
     },
     "homepage": "https://github.com/rsc-ontology/rsc-cmo",
     "keywords": [
@@ -856,30 +872,6 @@
     "name": "The CIDOC Conceptual Reference Model (CRM)",
     "tracker": "https://gitlab.isl.ics.forth.gr/cidoc-crm/cidoc_crm_rdf/issues",
     "uri_format": "http://www.cidoc-crm.org/cidoc-crm/$1"
-  },
-  "cito": {
-    "artifacts": [
-      {
-        "type": "xml",
-        "url": "http://purl.org/spar/cito.xml"
-      }
-    ],
-    "description": "The Citation Typing Ontology (CiTO) is an ontology that enables characterization of the nature or type of citations, both factually and rhetorically.",
-    "extras": {
-      "version.iri": "http://purl.org/spar/cito/2026-11-12"
-    },
-    "homepage": "http://www.sparontologies.net/ontologies/cito",
-    "keywords": [
-      "NFDIxCS"
-    ],
-    "license": {
-      "name": "Creative Commons Attribution 4.0 International",
-      "spdx": "CC-BY-4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
-    },
-    "name": "The Citation Typing Ontology (CiTO)",
-    "tracker": "https://github.com/SPAROntologies/cito/issues",
-    "uri_format": "http://purl.org/spar/cito/$1"
   },
   "cmso": {
     "artifacts": [
@@ -985,28 +977,6 @@
     "name": "QUDT VOCAB Physical Constants Release 3.2.1",
     "tracker": "https://github.com/qudt/qudt-public-repo/issues",
     "uri_format": "http://qudt.org/vocab/constant/$1"
-  },
-  "cora": {
-    "artifacts": [
-      {
-        "type": "owl",
-        "url": "https://raw.githubusercontent.com/srfiorini/IEEE1872-owl/master/cora.owl"
-      }
-    ],
-    "description": "This is the OWL implementation of CORA in IEEE 1872-2015. It only includes  the taxonomy of concepts and relations, with some few axioms reggarding disjointness, property characteristics and property ranges/domains. The OWL implementation is an underspecified version of the SUO-KIF implementation in IEEE 1872-2015. That is, the set of allowed models of the SUO-KIF implementation is a proper subset of the allowed models by the OWL implementation. Concept definitions in natural language and othe clarifications can be found in the  IEEE 1872-2015 standard.",
-    "homepage": "https://github.com/srfiorini/IEEE1872-owl",
-    "keywords": [
-      "NFDI4ING",
-      "engineering"
-    ],
-    "license": {
-      "name": "Attribution 4.0 International (CC BY 4.0)",
-      "spdx": "CC-BY-4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    "name": "Core Ontology for Robotics and Automation (CORA)",
-    "tracker": "https://github.com/srfiorini/IEEE1872-owl/issues",
-    "uri_format": "http://purl.org/ieee1872-owl/cora$1"
   },
   "credit": {
     "artifacts": [
@@ -1400,6 +1370,7 @@
       }
     ],
     "description": "SKOS reference vocabulary derived from the DIO/ODI corpus.",
+    "homepage": "https://vocab.danielberanek.cz/dio-odi/",
     "keywords": [
       "NFDIxCS",
       "computer science"
@@ -1810,7 +1781,7 @@
     },
     "description": "The Experimental Factor Ontology (EFO) provides a systematic description of many experimental variables available in EBI databases, and for projects such as the NHGRI-EBI GWAS catalog. It combines parts of several biological ontologies, such as UBERON anatomy, ChEBI chemical compounds, Cell Ontology and the Monarch Disease Ontology (MONDO). The scope of EFO is to support the annotation, analysis and visualization of data handled by many groups at the EBI and as the core ontology for Open Targets.",
     "extras": {
-      "version.iri": "http://www.ebi.ac.uk/efo/releases/v3.96.0/efo.owl"
+      "version.iri": "http://www.ebi.ac.uk/efo/releases/v3.97.0/efo.owl"
     },
     "homepage": "https://www.ebi.ac.uk/efo/",
     "keywords": [
@@ -1865,7 +1836,7 @@
     },
     "description": "The EM Glossary is a widespread community effort to harmonize terminology in the electron and ion microscopies. It is created in a not-for profit collaboration between academic and non-university research institutions including domain and metadata experts. It provides harmonized terminology for application level semantic artifacts to source from and align with.",
     "extras": {
-      "version.iri": "https://purls.helmholtz-metadaten.de/emg/v3.0.0/"
+      "version.iri": "https://purls.helmholtz-metadaten.de/emg/v3.1.0/"
     },
     "homepage": "https://emglossary.helmholtz-metadaten.de/",
     "keywords": [
@@ -2056,6 +2027,9 @@
       }
     ],
     "description": "EnvThes compiles a set of terms in order to describe in a harmonised way data resulting from observations and measurements of ecosystem processes across different domain specific sciences. It is used by DEIMS-SDR for common keywords for annotation and quering metadata purposes.",
+    "extras": {
+      "version.iri": "https://github.com/LTER-Europe/EnvThes/releases/tag/v5.1.0"
+    },
     "homepage": "https://vocabs.lter-europe.net/envthes/en/",
     "keywords": [
       "ESS",
@@ -2074,7 +2048,7 @@
     "artifacts": [
       {
         "type": "owl",
-        "url": "https://terminologies.gfbio.org/terms/ets/pages/ets.owl"
+        "url": "https://raw.githubusercontent.com/EcologicalTraitData/ETS/refs/heads/master/ets.owl"
       }
     ],
     "description": "The Ecological Trait-data Standard defines terms for the use in datasets containing quantitative and qualitative functional traits.",
@@ -2225,7 +2199,7 @@
     },
     "description": "The Flora Phenotype Ontology (FLOPO) is an ontology of phenotypes reported in Floras. The original version was developed at the pro-iBiosphere Hackathon in Leiden. This is the pre-classified version of the ontology. The Flora Phenotype Ontology is generated from the Flora Malesiana, Flora Gabon, Flora of Central Africa, and a collection of Kew's African Floras. Every class in the ontology has at least one taxon annotation. The (draft) taxon annotation are available at http://jagannath.pdn.cam.ac.uk/plant/flora/clean-rerun/ .",
     "extras": {
-      "version.iri": "http://purl.obolibrary.org/obo/flopo/releases/2026-11-24/flopo.owl"
+      "version.iri": "http://purl.obolibrary.org/obo/flopo/releases/2026-12-24/flopo.owl"
     },
     "keywords": [
       "DataPLANT",
@@ -2487,14 +2461,17 @@
     "tracker": "https://github.com/semanticarts/gist/issues",
     "uri_format": "https://w3id.org/semanticarts/ns/ontology/gist/$1"
   },
-  "glass": {
+  "glasso": {
     "artifacts": [
       {
         "type": "rdf",
-        "url": "https://raw.githubusercontent.com/materialdigital/glasdigital-ontology/main/pmd_go.ttl"
+        "url": "https://raw.githubusercontent.com/materialdigital/glasdigital-ontology/refs/heads/main/glasso.ttl"
       }
     ],
-    "description": "The GlasDigital Ontology describes the robotic melting process at Bundesanstalt fuer Materialforschung und -pruefung (BAM), Berlin and also contains terminology from the SciGlass database.",
+    "description": "A domain ontology for glass materials and glass-related processes, developed to support semantic data integration, standardization, and interoperability in digital glass research. The ontology covers glass compositions, raw materials, material properties, process parameters, manufacturing and analysis workflows, and links to SciGlass-derived data. In the GlasAgent project, the ontology is extended with concepts for DIN and ISO standards, testing and characterization procedures, simulation workflows, industrial glass manufacturing, recycling processes, and life-cycle representation. It supports the development of a machine-readable knowledge structure for specification-driven, data-driven, and simulation-supported glass development.",
+    "extras": {
+      "version.iri": "https://w3id.org/pmd/glass-ontology/glasso/releases/2026-12-08/glasso.ttl"
+    },
     "homepage": "https://github.com/materialdigital/glasdigital-ontology",
     "keywords": [
       "NFDI-MatWerk",
@@ -2633,7 +2610,7 @@
     ],
     "description": "Domain-specific ontology for hydrogen electrochemical systems, including PEMFC and PEMWE materials, manufacturing, processes, measurements, instruments, parameter records, datasets, properties, and FAIR provenance.",
     "extras": {
-      "version.iri": "https://w3id.org/h2kg/hydrogen-ontology/releases/2.3.1"
+      "version.iri": "https://w3id.org/h2kg/hydrogen-ontology/releases/2.4.0"
     },
     "homepage": "https://vimilabs.github.io/AIMWORKS/hydrogen-ontology.html",
     "keywords": [
@@ -2715,7 +2692,7 @@
     ],
     "description": "The Human Phenotype Ontology (HPO) provides a standardized vocabulary of phenotypic abnormalities and clinical features encountered in human disease.",
     "extras": {
-      "version.iri": "http://purl.obolibrary.org/obo/hp/releases/2026-09-01/hp.owl"
+      "version.iri": "http://purl.obolibrary.org/obo/hp/releases/2026-12-09/hp.owl"
     },
     "homepage": "https://hpo.jax.org/app/",
     "keywords": [
@@ -2957,7 +2934,7 @@
   "iofcore": {
     "description": "The IOF Core Ontology contains notions found to be common across multiple manufacturing domains. This file is an RDF implementation of these notions. The ontology utilizes the Basic Formal Ontology or BFO as a top-level ontology but also borrows terms from various domain-independent or mid-level ontologies. The purpose of the ontology is to serve as a foundation for ensuring consistency and interoperability across various domain-specific reference ontologies the IOF publishes.",
     "extras": {
-      "version.iri": "https://spec.industrialontologies.org/ontology/202603/core/Core/"
+      "version.iri": "https://spec.industrialontologies.org/ontology/202604/core/Core/"
     },
     "homepage": "https://oagi.org/pages/Released-Ontologies",
     "keywords": [
@@ -3169,6 +3146,12 @@
     "uri_format": "https://w3id.org/listdb/onto#$1"
   },
   "m4i": {
+    "artifacts": [
+      {
+        "type": "rdf",
+        "url": "https://git.rwth-aachen.de/nfdi4ing/metadata4ing/metadata4ing/-/raw/develop/metadata4ing.ttl"
+      }
+    ],
     "contact": {
       "email": "metadata4ing@nfdi4ing.de"
     },
@@ -3191,6 +3174,28 @@
     "name": "Metadata4Ing: An ontology for describing the generation of research data within a scientific activity",
     "tracker": "https://git.rwth-aachen.de/nfdi4ing/metadata4ing/metadata4ing/-/issues",
     "uri_format": "http://w3id.org/nfdi4ing/metadata4ing#$1"
+  },
+  "mambo": {
+    "artifacts": [
+      {
+        "type": "owl",
+        "url": "https://raw.githubusercontent.com/daimoners/MAMBO/refs/heads/master/mambo.owl"
+      }
+    ],
+    "description": "MAMBO is the Molecules And Materials Basic Ontology.",
+    "homepage": "https://github.com/daimoners/MAMBO",
+    "keywords": [
+      "NFDI-MatWerk",
+      "engineering"
+    ],
+    "license": {
+      "name": "GPL-3.0",
+      "spdx": "GPL-3.0",
+      "url": "https://www.gnu.org/licenses/gpl-3.0.en.html"
+    },
+    "name": "Molecules And Materials Basic Ontology (MAMBO)",
+    "tracker": "https://github.com/daimoners/MAMBO/issues",
+    "uri_format": "https://raw.githubusercontent.com/daimoners/MAMBO/master/mambo.owl#$1"
   },
   "mat": {
     "artifacts": [
@@ -3476,7 +3481,7 @@
     },
     "description": "MOP is the molecular process ontology. It contains the molecular processes that underlie the name reaction ontology RXNO, for example cyclization, methylation and demethylation.",
     "extras": {
-      "version.iri": "http://purl.obolibrary.org/obo/mop/releases/2022-05-11/mop.owl"
+      "version.iri": "http://purl.obolibrary.org/obo/mop/releases/2026-10-26/mop.owl"
     },
     "homepage": "https://github.com/rsc-ontology/rxno",
     "keywords": [
@@ -3489,7 +3494,7 @@
       "spdx": "CC-BY-4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
-    "name": "MOP",
+    "name": "Molecular Process Ontology",
     "tracker": "https://github.com/rsc-ontology/rxno/issues"
   },
   "ms": {
@@ -3501,7 +3506,7 @@
     ],
     "description": "A structured controlled vocabulary for the annotation of experiments concerned with proteomics mass spectrometry.",
     "extras": {
-      "version.iri": "http://purl.obolibrary.org/obo/ms/4.2.18/ms.owl"
+      "version.iri": "http://purl.obolibrary.org/obo/ms/4.2.24/ms.owl"
     },
     "homepage": "http://www.psidev.info/groups/controlled-vocabularies",
     "keywords": [
@@ -3560,6 +3565,27 @@
     "name": "Metabolomics Standards Initiative Ontology (MSIO)",
     "tracker": "https://github.com/MSI-Metabolomics-Standards-Initiative/MSIO/issues/",
     "uri_format": "http://purl.obolibrary.org/obo/msio.owl$1"
+  },
+  "msle": {
+    "artifacts": [
+      {
+        "type": "owl",
+        "url": "https://raw.githubusercontent.com/MehrdadJalali-AI/MSLE-Ontology/main/MSLE.owl"
+      }
+    ],
+    "description": "Material Science Lab Equipment Ontology (MSLE).",
+    "homepage": "https://github.com/MehrdadJalali-AI/MSLE-Ontology",
+    "keywords": [
+      "NFDI-MatWerk",
+      "engineering"
+    ],
+    "license": {
+      "spdx": "MIT",
+      "url": "https://github.com/MehrdadJalali-AI/MSLE-Ontology?tab=MIT-1-ov-file"
+    },
+    "name": "Material Science Lab Equipment Ontology (MSLE)",
+    "tracker": "https://github.com/MehrdadJalali-AI/MSLE-Ontology/issues",
+    "uri_format": "http://www.semanticweb.org/mehrdad/ontologies/2021/5/MSLE#$1"
   },
   "mt": {
     "description": "Controlled vocabulary for the classification of the theme for a mobility dataset.",
@@ -3794,6 +3820,31 @@
     "tracker": "https://github.com/nmrML/nmrCV/issues",
     "uri_format": "http://nmrML.org/nmrCV#$1"
   },
+  "oake": {
+    "artifacts": [
+      {
+        "type": "rdf",
+        "url": "https://astrosemantics.github.io/oake/ontology.ttl"
+      }
+    ],
+    "description": "OAKE is a lightweight, modular and reuse-first ontology designed to connect the worldwide astronomy ecosystem. It provides a shared semantic foundation for describing and interlinking actors, organisations, observing networks, infrastructures, instruments, activities, observations and dark sky protection initiatives. It supports semantic interoperability, knowledge graph federation, provenance and temporal traceability across professional, amateur and participatory astronomy.",
+    "extras": {
+      "version.iri": "https://w3id.org/astrosemantics/oake/0.1.4"
+    },
+    "homepage": "https://astrosemantics.github.io/oake/index-en.html",
+    "keywords": [
+      "physics",
+      "other subjects"
+    ],
+    "license": {
+      "name": "CC-BY 4.0",
+      "spdx": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "name": "Ontology for the Astronomical Knowledge Ecosystem",
+    "tracker": "https://github.com/astrosemantics/oake/issues",
+    "uri_format": "https://w3id.org/astrosemantics/oake/$1"
+  },
   "obi": {
     "artifacts": [
       {
@@ -3937,12 +3988,13 @@
     ],
     "description": "The Open Energy Ontology is an ontology for all aspects of the energy modelling domain.\nIt is developed in four main modules: 'oeo-model', a module for all entities related to models and modelling; 'oeo-physical', a module for all entities related to the world of energy and energy generation; 'oeo-social', a module for all relevant social and economic aspects of the energy domain; 'oeo-shared', a module to cover entities and relations needed in all of the modules above to prevent them getting implemented multiple times.\nA supplementary module is the oeo-physical-axioms module, which contains general class axioms.",
     "extras": {
-      "version.iri": "https://openenergyplatform.org/ontology/oeo/releases/2.14.0/oeo.owl"
+      "version.iri": "https://openenergyplatform.org/ontology/oeo/releases/2.15.0/oeo.owl"
     },
     "homepage": "https://openenergyplatform.org/ontology/",
     "keywords": [
       "NFDI4ING",
       "NFDI4Energy",
+      "ENERO Foundry",
       "mechanical engineering, energy technology",
       "engineering"
     ],
@@ -4332,6 +4384,31 @@
     },
     "name": "Ontology for simulation, modelling, and optimization",
     "uri_format": "https://purl.org/vimmp/osmo#$1"
+  },
+  "oso": {
+    "artifacts": [
+      {
+        "type": "rdf",
+        "url": "https://emso-eric.github.io/oso-ontology/ontology.ttl"
+      }
+    ],
+    "description": "Ontology describing coastal and open seas observatories, including all EMSO observatories as part of the European Multidisciplinary Seafloor and Water Column Observatories infrastructure. Not to be confused with the OpenScienceOntology (OSO).",
+    "extras": {
+      "version.iri": "https://w3id.org/earthsemantics/OSO/1.2.3/"
+    },
+    "homepage": "https://emso-eric.github.io/oso-ontology/",
+    "keywords": [
+      "ESS",
+      "earth sciences"
+    ],
+    "license": {
+      "name": "CC-BY 4.0",
+      "spdx": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "name": "Observatories of the Seas Ontology (OSO)",
+    "tracker": "https://github.com/emso-eric/oso-ontology/issues",
+    "uri_format": "https://w3id.org/earthsemantics/OSO#$1"
   },
   "panet": {
     "artifacts": [
@@ -4740,27 +4817,6 @@
     "name": "PROCO: PROcess Chemistry Ontology",
     "tracker": "https://github.com/proco-ontology/PROCO/issues"
   },
-  "pror": {
-    "artifacts": [
-      {
-        "type": "rdf",
-        "url": "http://w3id.org/nfdi4ing/pro-research/ontology.ttl"
-      }
-    ],
-    "description": "PRO Research: An ontology for describing RDM-Policies in a structured way",
-    "keywords": [
-      "NFDI4ING",
-      "engineering"
-    ],
-    "license": {
-      "name": "CC BY 4.0",
-      "spdx": "CC-BY-4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    "name": "PRO Research: An ontology for describing RDM-Policies in a structured way",
-    "tracker": "https://git.rwth-aachen.de/nfdi4ing/pro-research/pro-research-ontology/-/issues",
-    "uri_format": "http://w3id.org/nfdi4ing/pro-research#$1"
-  },
   "prov": {
     "artifacts": [
       {
@@ -5028,9 +5084,9 @@
     "contact": {
       "email": "chemistry-ontologies@googlegroups.com"
     },
-    "description": "RXNO is the name reaction ontology. It contains more than 500 classes representing organic reactions such as the Diels–Alder cyclization.",
+    "description": "RXNO, the name reaction ontology, connects organic name reactions such as the Diels-Alder cyclization and the Cannizzaro reaction to their roles in an organic synthesis.",
     "extras": {
-      "version.iri": "http://purl.obolibrary.org/obo/rxno/releases/2021-12-16/rxno.owl"
+      "version.iri": "http://purl.obolibrary.org/obo/rxno/releases/2026-10-29/rxno.owl"
     },
     "homepage": "https://github.com/rsc-ontology/rxno",
     "keywords": [
@@ -5043,7 +5099,7 @@
       "spdx": "CC-BY-4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
-    "name": "RXNO",
+    "name": "Name Reaction Ontology",
     "tracker": "https://github.com/rsc-ontology/rxno/issues"
   },
   "s4agri": {
@@ -5580,7 +5636,7 @@
     ],
     "description": "The Semanticscience Integrated Ontology (SIO) provides a simple, integrated ontology of types and relations for rich description of objects, processes and their attributes.",
     "extras": {
-      "version.iri": "http://semanticscience.org/ontology/sio/v1.62/sio-release.owl"
+      "version.iri": "http://semanticscience.org/ontology/sio/v1.64/sio-release.owl"
     },
     "homepage": "https://github.com/MaastrichtU-IDS/semanticscience",
     "keywords": [
@@ -5751,6 +5807,24 @@
     "name": "System capabilities, operating ranges, and survival ranges ontology",
     "tracker": "https://github.com/w3c/sdw/issues",
     "uri_format": "http://www.w3.org/ns/ssn/systems/$1"
+  },
+  "sstim": {
+    "description": "The Sensory Stimulation Ontology (SSTIM) is an open, modular OWL ontology for describing structured sensory stimulation across auditory, visual, tactile, and other modalities. It provides standardized concepts for stimulation techniques, stimulus parameters, exposure conditions, protocols, sessions, observations, safety metadata, and evidence-qualified claims. Developed through the W3C Sensory Stimulation Vocabulary Community Group, SSTIM supports semantic interoperability, reproducibility, and evidence-aware representation of sensory stimulation in scientific research and technological applications.",
+    "extras": {
+      "version.iri": "https://w3id.org/sstim/0.22.0"
+    },
+    "homepage": "https://w3id.org/sstim",
+    "keywords": [
+      "life sciences, biology"
+    ],
+    "license": {
+      "name": "CC-BY 4.0",
+      "spdx": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "name": "Sensory Stimulation Ontology (SSTIM)",
+    "tracker": "https://github.com/w3c-cg/sstim/issues",
+    "uri_format": "https://w3id.org/sstim#$1"
   },
   "stato": {
     "artifacts": [
